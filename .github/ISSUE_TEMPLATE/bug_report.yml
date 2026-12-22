@@ -1,0 +1,39 @@
+name: Bug report
+description: Report broken behavior, concurrency errors, or audio capture issues
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove any tokens, local usernames, or private audio clips before submitting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: Describe the expected behavior and what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run ...
+        2. Call tool ...
+        3. See error ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      placeholder: "v0.1.0, Ableton Live 12.3.2 Suite, Windows 11, WASAPI/ASIO"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized doctor output
+      description: Paste output from `uv run ultimate-ableton-mcp doctor --json` with any personal paths removed.
+      render: json

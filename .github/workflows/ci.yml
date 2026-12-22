@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3.11 -m compileall -q remote_script/UltimateAbletonMCP
+      - run: uv sync --python 3.12 --extra dev
+      - run: uv run ruff check src tests remote_script
+      - run: uv run mypy src/ultimate_ableton_mcp
+      - run: uv run pytest -v
+
+  wasapi-sidecar:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: sidecar/wasapi-tap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release
+      - run: ./target/release/wasapi-tap.exe --version
