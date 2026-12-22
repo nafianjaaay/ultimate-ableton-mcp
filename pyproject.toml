@@ -1,0 +1,82 @@
+[project]
+name = "ultimate-ableton-mcp"
+version = "0.1.0"
+description = "Windows-first Ableton Live 12 Suite MCP server with 5-layer AI Ears audio perception, optimistic concurrency, VST3 rack control, offline .als tools, and MixAgent-style critic loops."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.6.0",
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+    "soundfile>=0.12.1",
+    "pyloudnorm>=0.1.1",
+    "matplotlib>=3.8.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+audio-codecs = [
+    "av>=12.0.0",
+]
+ml-gpu = [
+    "torch>=2.3.0",
+    "torchaudio>=2.3.0",
+    "librosa>=0.10.2",
+]
+ml-basic-pitch = [
+    "basic-pitch>=0.3.0",
+]
+ml-demucs = [
+    "demucs>=4.0.1",
+]
+ml-muq = [
+    "muq>=0.1.0",
+    "transformers>=4.44.0",
+]
+psychoacoustics = [
+    "mosqito>=1.2.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/nafianjaaay/UltimateAbletonMCP"
+Repository = "https://github.com/nafianjaaay/UltimateAbletonMCP"
+Issues = "https://github.com/nafianjaaay/UltimateAbletonMCP/issues"
+Changelog = "https://github.com/nafianjaaay/UltimateAbletonMCP/blob/main/CHANGELOG.md"
+
+[project.scripts]
+ultimate-ableton-mcp = "ultimate_ableton_mcp.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ultimate_ableton_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_concurrency_and_bridge.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
