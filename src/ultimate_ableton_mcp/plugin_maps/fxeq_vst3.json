@@ -1,0 +1,765 @@
+{
+ "plugin": "FXEQ",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "56535446584551465845510000000000",
+ "plugin_version": "1.0.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:54:07",
+ "count": 187,
+ "plugin_parameter_count": 187,
+ "missing": [],
+ "probed": 375,
+ "loads": 15,
+ "seconds": 5.7,
+ "parameters": [
+  [
+   "GLBL Amount",
+   0
+  ],
+  [
+   "GLBL Limiter On",
+   1
+  ],
+  [
+   "GLBL FX Only On",
+   2
+  ],
+  [
+   "GLBL Bypass On",
+   3
+  ],
+  [
+   "SAT B1 On",
+   4
+  ],
+  [
+   "SAT B1 Freq",
+   5
+  ],
+  [
+   "SAT B1 Gain",
+   6
+  ],
+  [
+   "SAT B1 Q",
+   7
+  ],
+  [
+   "SAT B1 Shape",
+   8
+  ],
+  [
+   "SAT B2 On",
+   9
+  ],
+  [
+   "SAT B2 Freq",
+   10
+  ],
+  [
+   "SAT B2 Gain",
+   11
+  ],
+  [
+   "SAT B2 Q",
+   12
+  ],
+  [
+   "SAT B2 Shape",
+   13
+  ],
+  [
+   "SAT B3 On",
+   14
+  ],
+  [
+   "SAT B3 Freq",
+   15
+  ],
+  [
+   "SAT B3 Gain",
+   16
+  ],
+  [
+   "SAT B3 Q",
+   17
+  ],
+  [
+   "SAT B3 Shape",
+   18
+  ],
+  [
+   "SAT B4 On",
+   19
+  ],
+  [
+   "SAT B4 Freq",
+   20
+  ],
+  [
+   "SAT B4 Gain",
+   21
+  ],
+  [
+   "SAT B4 Q",
+   22
+  ],
+  [
+   "SAT B4 Shape",
+   23
+  ],
+  [
+   "SAT B5 On",
+   24
+  ],
+  [
+   "SAT B5 Freq",
+   25
+  ],
+  [
+   "SAT B5 Gain",
+   26
+  ],
+  [
+   "SAT B5 Q",
+   27
+  ],
+  [
+   "SAT B5 Shape",
+   28
+  ],
+  [
+   "SAT B6 On",
+   29
+  ],
+  [
+   "SAT B6 Freq",
+   30
+  ],
+  [
+   "SAT B6 Gain",
+   31
+  ],
+  [
+   "SAT B6 Q",
+   32
+  ],
+  [
+   "SAT B6 Shape",
+   33
+  ],
+  [
+   "SAT Drive",
+   34
+  ],
+  [
+   "SAT Tilt",
+   35
+  ],
+  [
+   "SAT On",
+   36
+  ],
+  [
+   "SAT Mode",
+   37
+  ],
+  [
+   "SAT Oversample On",
+   38
+  ],
+  [
+   "RVRB B1 On",
+   39
+  ],
+  [
+   "RVRB B1 Freq",
+   40
+  ],
+  [
+   "RVRB B1 Gain",
+   41
+  ],
+  [
+   "RVRB B1 Q",
+   42
+  ],
+  [
+   "RVRB B1 Shape",
+   43
+  ],
+  [
+   "RVRB B2 On",
+   44
+  ],
+  [
+   "RVRB B2 Freq",
+   45
+  ],
+  [
+   "RVRB B2 Gain",
+   46
+  ],
+  [
+   "RVRB B2 Q",
+   47
+  ],
+  [
+   "RVRB B2 Shape",
+   48
+  ],
+  [
+   "RVRB B3 On",
+   49
+  ],
+  [
+   "RVRB B3 Freq",
+   50
+  ],
+  [
+   "RVRB B3 Gain",
+   51
+  ],
+  [
+   "RVRB B3 Q",
+   52
+  ],
+  [
+   "RVRB B3 Shape",
+   53
+  ],
+  [
+   "RVRB B4 On",
+   54
+  ],
+  [
+   "RVRB B4 Freq",
+   55
+  ],
+  [
+   "RVRB B4 Gain",
+   56
+  ],
+  [
+   "RVRB B4 Q",
+   57
+  ],
+  [
+   "RVRB B4 Shape",
+   58
+  ],
+  [
+   "RVRB B5 On",
+   59
+  ],
+  [
+   "RVRB B5 Freq",
+   60
+  ],
+  [
+   "RVRB B5 Gain",
+   61
+  ],
+  [
+   "RVRB B5 Q",
+   62
+  ],
+  [
+   "RVRB B5 Shape",
+   63
+  ],
+  [
+   "RVRB B6 On",
+   64
+  ],
+  [
+   "RVRB B6 Freq",
+   65
+  ],
+  [
+   "RVRB B6 Gain",
+   66
+  ],
+  [
+   "RVRB B6 Q",
+   67
+  ],
+  [
+   "RVRB B6 Shape",
+   68
+  ],
+  [
+   "RVRB On",
+   69
+  ],
+  [
+   "RVRB Mode",
+   70
+  ],
+  [
+   "RVRB Decay Free",
+   71
+  ],
+  [
+   "RVRB Decay Synced",
+   72
+  ],
+  [
+   "RVRB Decay Sync On",
+   73
+  ],
+  [
+   "RVRB PreDelay Free",
+   74
+  ],
+  [
+   "RVRB PreDelay Synced",
+   75
+  ],
+  [
+   "RVRB PreDelay Sync On",
+   76
+  ],
+  [
+   "DLY B1 On",
+   77
+  ],
+  [
+   "DLY B1 Freq",
+   78
+  ],
+  [
+   "DLY B1 Gain",
+   79
+  ],
+  [
+   "DLY B1 Q",
+   80
+  ],
+  [
+   "DLY B1 Shape",
+   81
+  ],
+  [
+   "DLY B2 On",
+   82
+  ],
+  [
+   "DLY B2 Freq",
+   83
+  ],
+  [
+   "DLY B2 Gain",
+   84
+  ],
+  [
+   "DLY B2 Q",
+   85
+  ],
+  [
+   "DLY B2 Shape",
+   86
+  ],
+  [
+   "DLY B3 On",
+   87
+  ],
+  [
+   "DLY B3 Freq",
+   88
+  ],
+  [
+   "DLY B3 Gain",
+   89
+  ],
+  [
+   "DLY B3 Q",
+   90
+  ],
+  [
+   "DLY B3 Shape",
+   91
+  ],
+  [
+   "DLY B4 On",
+   92
+  ],
+  [
+   "DLY B4 Freq",
+   93
+  ],
+  [
+   "DLY B4 Gain",
+   94
+  ],
+  [
+   "DLY B4 Q",
+   95
+  ],
+  [
+   "DLY B4 Shape",
+   96
+  ],
+  [
+   "DLY B5 On",
+   97
+  ],
+  [
+   "DLY B5 Freq",
+   98
+  ],
+  [
+   "DLY B5 Gain",
+   99
+  ],
+  [
+   "DLY B5 Q",
+   100
+  ],
+  [
+   "DLY B5 Shape",
+   101
+  ],
+  [
+   "DLY B6 On",
+   102
+  ],
+  [
+   "DLY B6 Freq",
+   103
+  ],
+  [
+   "DLY B6 Gain",
+   104
+  ],
+  [
+   "DLY B6 Q",
+   105
+  ],
+  [
+   "DLY B6 Shape",
+   106
+  ],
+  [
+   "DLY Time Free",
+   107
+  ],
+  [
+   "DLY Time Synced",
+   108
+  ],
+  [
+   "DLY Time Sync On",
+   109
+  ],
+  [
+   "DLY Feedback",
+   110
+  ],
+  [
+   "DLY On",
+   111
+  ],
+  [
+   "DLY Ping-Pong On",
+   112
+  ],
+  [
+   "DLY Mode",
+   113
+  ],
+  [
+   "MOD B1 On",
+   114
+  ],
+  [
+   "MOD B1 Freq",
+   115
+  ],
+  [
+   "MOD B1 Gain",
+   116
+  ],
+  [
+   "MOD B1 Q",
+   117
+  ],
+  [
+   "MOD B1 Shape",
+   118
+  ],
+  [
+   "MOD B2 On",
+   119
+  ],
+  [
+   "MOD B2 Freq",
+   120
+  ],
+  [
+   "MOD B2 Gain",
+   121
+  ],
+  [
+   "MOD B2 Q",
+   122
+  ],
+  [
+   "MOD B2 Shape",
+   123
+  ],
+  [
+   "MOD B3 On",
+   124
+  ],
+  [
+   "MOD B3 Freq",
+   125
+  ],
+  [
+   "MOD B3 Gain",
+   126
+  ],
+  [
+   "MOD B3 Q",
+   127
+  ],
+  [
+   "MOD B3 Shape",
+   128
+  ],
+  [
+   "MOD B4 On",
+   129
+  ],
+  [
+   "MOD B4 Freq",
+   130
+  ],
+  [
+   "MOD B4 Gain",
+   131
+  ],
+  [
+   "MOD B4 Q",
+   132
+  ],
+  [
+   "MOD B4 Shape",
+   133
+  ],
+  [
+   "MOD B5 On",
+   134
+  ],
+  [
+   "MOD B5 Freq",
+   135
+  ],
+  [
+   "MOD B5 Gain",
+   136
+  ],
+  [
+   "MOD B5 Q",
+   137
+  ],
+  [
+   "MOD B5 Shape",
+   138
+  ],
+  [
+   "MOD B6 On",
+   139
+  ],
+  [
+   "MOD B6 Freq",
+   140
+  ],
+  [
+   "MOD B6 Gain",
+   141
+  ],
+  [
+   "MOD B6 Q",
+   142
+  ],
+  [
+   "MOD B6 Shape",
+   143
+  ],
+  [
+   "MOD On",
+   144
+  ],
+  [
+   "MOD Mode",
+   145
+  ],
+  [
+   "MOD Depth",
+   146
+  ],
+  [
+   "MOD Rate Free",
+   147
+  ],
+  [
+   "MOD Rate Synced",
+   148
+  ],
+  [
+   "MOD Rate Sync On",
+   149
+  ],
+  [
+   "MOD Variation",
+   150
+  ],
+  [
+   "MOD Separation",
+   151
+  ],
+  [
+   "LO-FI B1 On",
+   152
+  ],
+  [
+   "LO-FI B1 Freq",
+   153
+  ],
+  [
+   "LO-FI B1 Gain",
+   154
+  ],
+  [
+   "LO-FI B1 Q",
+   155
+  ],
+  [
+   "LO-FI B1 Shape",
+   156
+  ],
+  [
+   "LO-FI B2 On",
+   157
+  ],
+  [
+   "LO-FI B2 Freq",
+   158
+  ],
+  [
+   "LO-FI B2 Gain",
+   159
+  ],
+  [
+   "LO-FI B2 Q",
+   160
+  ],
+  [
+   "LO-FI B2 Shape",
+   161
+  ],
+  [
+   "LO-FI B3 On",
+   162
+  ],
+  [
+   "LO-FI B3 Freq",
+   163
+  ],
+  [
+   "LO-FI B3 Gain",
+   164
+  ],
+  [
+   "LO-FI B3 Q",
+   165
+  ],
+  [
+   "LO-FI B3 Shape",
+   166
+  ],
+  [
+   "LO-FI B4 On",
+   167
+  ],
+  [
+   "LO-FI B4 Freq",
+   168
+  ],
+  [
+   "LO-FI B4 Gain",
+   169
+  ],
+  [
+   "LO-FI B4 Q",
+   170
+  ],
+  [
+   "LO-FI B4 Shape",
+   171
+  ],
+  [
+   "LO-FI B5 On",
+   172
+  ],
+  [
+   "LO-FI B5 Freq",
+   173
+  ],
+  [
+   "LO-FI B5 Gain",
+   174
+  ],
+  [
+   "LO-FI B5 Q",
+   175
+  ],
+  [
+   "LO-FI B5 Shape",
+   176
+  ],
+  [
+   "LO-FI B6 On",
+   177
+  ],
+  [
+   "LO-FI B6 Freq",
+   178
+  ],
+  [
+   "LO-FI B6 Gain",
+   179
+  ],
+  [
+   "LO-FI B6 Q",
+   180
+  ],
+  [
+   "LO-FI B6 Shape",
+   181
+  ],
+  [
+   "LO-FI Crush On",
+   182
+  ],
+  [
+   "LO-FI On",
+   183
+  ],
+  [
+   "LO-FI Mode",
+   184
+  ],
+  [
+   "LO-FI Wear",
+   185
+  ],
+  [
+   "LO-FI Wobble",
+   186
+  ]
+ ]
+}

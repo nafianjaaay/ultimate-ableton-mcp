@@ -1,0 +1,185 @@
+{
+ "plugin": "Neutron 5 Gate",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A4E47354E657574726F6E2035",
+ "plugin_version": "5.1.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:28",
+ "count": 42,
+ "plugin_parameter_count": 42,
+ "missing": [],
+ "probed": 230,
+ "loads": 6,
+ "seconds": 2.3,
+ "parameters": [
+  [
+   "Global Bypass",
+   0
+  ],
+  [
+   "Global Input Gain",
+   1
+  ],
+  [
+   "Global Output Gain",
+   2
+  ],
+  [
+   "Pan",
+   3
+  ],
+  [
+   "Width",
+   4
+  ],
+  [
+   "Sum to Mono",
+   5
+  ],
+  [
+   "Swap Channels",
+   6
+  ],
+  [
+   "Invert Phase",
+   7
+  ],
+  [
+   "Delay (L)",
+   8
+  ],
+  [
+   "Delay (R)",
+   9
+  ],
+  [
+   "G1 B1 Bypass",
+   10
+  ],
+  [
+   "G1 B1 Attack",
+   11
+  ],
+  [
+   "G1 B1 Ratio",
+   12
+  ],
+  [
+   "G1 B1 Release",
+   13
+  ],
+  [
+   "G1 B1 Open",
+   14
+  ],
+  [
+   "G1 B1 Close",
+   15
+  ],
+  [
+   "G1 B1 Hold",
+   16
+  ],
+  [
+   "G1 B2 Bypass",
+   17
+  ],
+  [
+   "G1 B2 Attack",
+   18
+  ],
+  [
+   "G1 B2 Ratio",
+   19
+  ],
+  [
+   "G1 B2 Release",
+   20
+  ],
+  [
+   "G1 B2 Open",
+   21
+  ],
+  [
+   "G1 B2 Close",
+   22
+  ],
+  [
+   "G1 B2 Hold",
+   23
+  ],
+  [
+   "G1 B3 Bypass",
+   24
+  ],
+  [
+   "G1 B3 Attack",
+   25
+  ],
+  [
+   "G1 B3 Ratio",
+   26
+  ],
+  [
+   "G1 B3 Release",
+   27
+  ],
+  [
+   "G1 B3 Open",
+   28
+  ],
+  [
+   "G1 B3 Close",
+   29
+  ],
+  [
+   "G1 B3 Hold",
+   30
+  ],
+  [
+   "G1 SC Filter HP Freq",
+   31
+  ],
+  [
+   "G1 SC Filter HP Q",
+   32
+  ],
+  [
+   "G1 SC Filter LP Freq",
+   33
+  ],
+  [
+   "G1 SC Filter LP Q",
+   34
+  ],
+  [
+   "G1 Global Mix",
+   35
+  ],
+  [
+   "G1 Process LFE",
+   36
+  ],
+  [
+   "G1 Delta",
+   37
+  ],
+  [
+   "Nectar Unmask Bypass",
+   38
+  ],
+  [
+   "Nectar Unmask Amount",
+   39
+  ],
+  [
+   "Nectar Unmask Enable Dynamics",
+   40
+  ],
+  [
+   "Nectar Unmask SC",
+   41
+  ]
+ ]
+}

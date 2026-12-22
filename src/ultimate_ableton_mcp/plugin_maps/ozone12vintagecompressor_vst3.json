@@ -1,0 +1,153 @@
+{
+ "plugin": "Ozone 12 Vintage Compressor",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A425A434F7A6F6E652050726F",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:53:56",
+ "count": 34,
+ "plugin_parameter_count": 34,
+ "missing": [],
+ "probed": 222,
+ "loads": 5,
+ "seconds": 2.1,
+ "parameters": [
+  [
+   "GAIN: Input L (Locked)",
+   0
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   1
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   2
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   3
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   4
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   5
+  ],
+  [
+   "Global Bypass",
+   6
+  ],
+  [
+   "VCOMP: Bypass",
+   7
+  ],
+  [
+   "VCOMP: Stereo/Main Threshold",
+   8
+  ],
+  [
+   "VCOMP: Stereo/Main Ratio",
+   9
+  ],
+  [
+   "VCOMP: Stereo/Main Attack",
+   10
+  ],
+  [
+   "VCOMP: Stereo/Main Release",
+   11
+  ],
+  [
+   "VCOMP: Stereo/Main Mode",
+   12
+  ],
+  [
+   "VCOMP: Stereo/Main Output Gain",
+   13
+  ],
+  [
+   "VCOMP: Stereo/Main Auto Gain",
+   14
+  ],
+  [
+   "VCOMP: Stereo/Main Det. Filt. HP Frequency",
+   15
+  ],
+  [
+   "VCOMP: Stereo/Main Det. Filt. Bell Frequency",
+   16
+  ],
+  [
+   "VCOMP: Stereo/Main Det. Filt. Bell Gain",
+   17
+  ],
+  [
+   "VCOMP: Stereo/Main Det. Filt. High Shelf Frequency",
+   18
+  ],
+  [
+   "VCOMP: Stereo/Main Det. Filt. High Shelf Gain",
+   19
+  ],
+  [
+   "VCOMP: Stereo/Main Bypass",
+   20
+  ],
+  [
+   "VCOMP: Aux Threshold",
+   21
+  ],
+  [
+   "VCOMP: Aux Ratio",
+   22
+  ],
+  [
+   "VCOMP: Aux Attack",
+   23
+  ],
+  [
+   "VCOMP: Aux Release",
+   24
+  ],
+  [
+   "VCOMP: Aux Mode",
+   25
+  ],
+  [
+   "VCOMP: Aux Output Gain",
+   26
+  ],
+  [
+   "VCOMP: Aux Auto Gain",
+   27
+  ],
+  [
+   "VCOMP: Aux Det. Filt. HP Frequency",
+   28
+  ],
+  [
+   "VCOMP: Aux Det. Filt. Bell Frequency",
+   29
+  ],
+  [
+   "VCOMP: Aux Det. Filt. Bell Gain",
+   30
+  ],
+  [
+   "VCOMP: Aux Det. Filt. High Shelf Frequency",
+   31
+  ],
+  [
+   "VCOMP: Aux Det. Filt. High Shelf Gain",
+   32
+  ],
+  [
+   "VCOMP: Aux Bypass",
+   33
+  ]
+ ]
+}

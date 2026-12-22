@@ -13,6 +13,7 @@ from .dsp import (
 )
 from .ml_client import PrivacyConsentError, check_cloud_audio_allowed, probe_ml_capabilities
 from .psychoacoustics import detect_stem_masking, hz_to_bark, hz_to_erb_rate, psychoacoustic_profile
+from .reference import compare_to_reference, estimate_key_and_bpm
 from .room_sim import simulate_translation
 from .sanity import check_track_sanity
 from .spectrogram import render_spectrogram_b64, render_spectrogram_png
@@ -25,8 +26,10 @@ __all__ = [
     "capture_ableton_wasapi",
     "check_cloud_audio_allowed",
     "check_track_sanity",
+    "compare_to_reference",
     "critique_mix",
     "detect_stem_masking",
+    "estimate_key_and_bpm",
     "hear_diff",
     "hz_to_bark",
     "hz_to_erb_rate",

@@ -1,0 +1,721 @@
+{
+ "plugin": "Ozone 12 Stem EQ",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A4253514F7A6F6E652050726F",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:53:51",
+ "count": 176,
+ "plugin_parameter_count": 176,
+ "missing": [],
+ "probed": 364,
+ "loads": 14,
+ "seconds": 5.1,
+ "parameters": [
+  [
+   "GAIN: Input L (Locked)",
+   0
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   1
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   2
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   3
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   4
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   5
+  ],
+  [
+   "Global Bypass",
+   6
+  ],
+  [
+   "STEMEQ: Bypass",
+   7
+  ],
+  [
+   "STEMEQ: Vocals Gain",
+   8
+  ],
+  [
+   "STEMEQ: Vocals Power",
+   9
+  ],
+  [
+   "STEMEQ: Vocals Frequency 1",
+   10
+  ],
+  [
+   "STEMEQ: Vocals Frequency 2",
+   11
+  ],
+  [
+   "STEMEQ: Vocals Frequency 3",
+   12
+  ],
+  [
+   "STEMEQ: Vocals Frequency 4",
+   13
+  ],
+  [
+   "STEMEQ: Vocals Frequency 5",
+   14
+  ],
+  [
+   "STEMEQ: Vocals Frequency 6",
+   15
+  ],
+  [
+   "STEMEQ: Vocals Frequency 7",
+   16
+  ],
+  [
+   "STEMEQ: Vocals Frequency 8",
+   17
+  ],
+  [
+   "STEMEQ: Vocals Gain 1",
+   18
+  ],
+  [
+   "STEMEQ: Vocals Gain 2",
+   19
+  ],
+  [
+   "STEMEQ: Vocals Gain 3",
+   20
+  ],
+  [
+   "STEMEQ: Vocals Gain 4",
+   21
+  ],
+  [
+   "STEMEQ: Vocals Gain 5",
+   22
+  ],
+  [
+   "STEMEQ: Vocals Gain 6",
+   23
+  ],
+  [
+   "STEMEQ: Vocals Gain 7",
+   24
+  ],
+  [
+   "STEMEQ: Vocals Gain 8",
+   25
+  ],
+  [
+   "STEMEQ: Vocals Q 1",
+   26
+  ],
+  [
+   "STEMEQ: Vocals Q 2",
+   27
+  ],
+  [
+   "STEMEQ: Vocals Q 3",
+   28
+  ],
+  [
+   "STEMEQ: Vocals Q 4",
+   29
+  ],
+  [
+   "STEMEQ: Vocals Q 5",
+   30
+  ],
+  [
+   "STEMEQ: Vocals Q 6",
+   31
+  ],
+  [
+   "STEMEQ: Vocals Q 7",
+   32
+  ],
+  [
+   "STEMEQ: Vocals Q 8",
+   33
+  ],
+  [
+   "STEMEQ: Vocals Enable 1",
+   34
+  ],
+  [
+   "STEMEQ: Vocals Enable 2",
+   35
+  ],
+  [
+   "STEMEQ: Vocals Enable 3",
+   36
+  ],
+  [
+   "STEMEQ: Vocals Enable 4",
+   37
+  ],
+  [
+   "STEMEQ: Vocals Enable 5",
+   38
+  ],
+  [
+   "STEMEQ: Vocals Enable 6",
+   39
+  ],
+  [
+   "STEMEQ: Vocals Enable 7",
+   40
+  ],
+  [
+   "STEMEQ: Vocals Enable 8",
+   41
+  ],
+  [
+   "STEMEQ: Vocals Shape 1",
+   42
+  ],
+  [
+   "STEMEQ: Vocals Shape 2",
+   43
+  ],
+  [
+   "STEMEQ: Vocals Shape 3",
+   44
+  ],
+  [
+   "STEMEQ: Vocals Shape 4",
+   45
+  ],
+  [
+   "STEMEQ: Vocals Shape 5",
+   46
+  ],
+  [
+   "STEMEQ: Vocals Shape 6",
+   47
+  ],
+  [
+   "STEMEQ: Vocals Shape 7",
+   48
+  ],
+  [
+   "STEMEQ: Vocals Shape 8",
+   49
+  ],
+  [
+   "STEMEQ: Bass Gain",
+   50
+  ],
+  [
+   "STEMEQ: Bass Power",
+   51
+  ],
+  [
+   "STEMEQ: Bass Frequency 1",
+   52
+  ],
+  [
+   "STEMEQ: Bass Frequency 2",
+   53
+  ],
+  [
+   "STEMEQ: Bass Frequency 3",
+   54
+  ],
+  [
+   "STEMEQ: Bass Frequency 4",
+   55
+  ],
+  [
+   "STEMEQ: Bass Frequency 5",
+   56
+  ],
+  [
+   "STEMEQ: Bass Frequency 6",
+   57
+  ],
+  [
+   "STEMEQ: Bass Frequency 7",
+   58
+  ],
+  [
+   "STEMEQ: Bass Frequency 8",
+   59
+  ],
+  [
+   "STEMEQ: Bass Gain 1",
+   60
+  ],
+  [
+   "STEMEQ: Bass Gain 2",
+   61
+  ],
+  [
+   "STEMEQ: Bass Gain 3",
+   62
+  ],
+  [
+   "STEMEQ: Bass Gain 4",
+   63
+  ],
+  [
+   "STEMEQ: Bass Gain 5",
+   64
+  ],
+  [
+   "STEMEQ: Bass Gain 6",
+   65
+  ],
+  [
+   "STEMEQ: Bass Gain 7",
+   66
+  ],
+  [
+   "STEMEQ: Bass Gain 8",
+   67
+  ],
+  [
+   "STEMEQ: Bass Q 1",
+   68
+  ],
+  [
+   "STEMEQ: Bass Q 2",
+   69
+  ],
+  [
+   "STEMEQ: Bass Q 3",
+   70
+  ],
+  [
+   "STEMEQ: Bass Q 4",
+   71
+  ],
+  [
+   "STEMEQ: Bass Q 5",
+   72
+  ],
+  [
+   "STEMEQ: Bass Q 6",
+   73
+  ],
+  [
+   "STEMEQ: Bass Q 7",
+   74
+  ],
+  [
+   "STEMEQ: Bass Q 8",
+   75
+  ],
+  [
+   "STEMEQ: Bass Enable 1",
+   76
+  ],
+  [
+   "STEMEQ: Bass Enable 2",
+   77
+  ],
+  [
+   "STEMEQ: Bass Enable 3",
+   78
+  ],
+  [
+   "STEMEQ: Bass Enable 4",
+   79
+  ],
+  [
+   "STEMEQ: Bass Enable 5",
+   80
+  ],
+  [
+   "STEMEQ: Bass Enable 6",
+   81
+  ],
+  [
+   "STEMEQ: Bass Enable 7",
+   82
+  ],
+  [
+   "STEMEQ: Bass Enable 8",
+   83
+  ],
+  [
+   "STEMEQ: Bass Shape 1",
+   84
+  ],
+  [
+   "STEMEQ: Bass Shape 2",
+   85
+  ],
+  [
+   "STEMEQ: Bass Shape 3",
+   86
+  ],
+  [
+   "STEMEQ: Bass Shape 4",
+   87
+  ],
+  [
+   "STEMEQ: Bass Shape 5",
+   88
+  ],
+  [
+   "STEMEQ: Bass Shape 6",
+   89
+  ],
+  [
+   "STEMEQ: Bass Shape 7",
+   90
+  ],
+  [
+   "STEMEQ: Bass Shape 8",
+   91
+  ],
+  [
+   "STEMEQ: Drums Gain",
+   92
+  ],
+  [
+   "STEMEQ: Drums Power",
+   93
+  ],
+  [
+   "STEMEQ: Drums Frequency 1",
+   94
+  ],
+  [
+   "STEMEQ: Drums Frequency 2",
+   95
+  ],
+  [
+   "STEMEQ: Drums Frequency 3",
+   96
+  ],
+  [
+   "STEMEQ: Drums Frequency 4",
+   97
+  ],
+  [
+   "STEMEQ: Drums Frequency 5",
+   98
+  ],
+  [
+   "STEMEQ: Drums Frequency 6",
+   99
+  ],
+  [
+   "STEMEQ: Drums Frequency 7",
+   100
+  ],
+  [
+   "STEMEQ: Drums Frequency 8",
+   101
+  ],
+  [
+   "STEMEQ: Drums Gain 1",
+   102
+  ],
+  [
+   "STEMEQ: Drums Gain 2",
+   103
+  ],
+  [
+   "STEMEQ: Drums Gain 3",
+   104
+  ],
+  [
+   "STEMEQ: Drums Gain 4",
+   105
+  ],
+  [
+   "STEMEQ: Drums Gain 5",
+   106
+  ],
+  [
+   "STEMEQ: Drums Gain 6",
+   107
+  ],
+  [
+   "STEMEQ: Drums Gain 7",
+   108
+  ],
+  [
+   "STEMEQ: Drums Gain 8",
+   109
+  ],
+  [
+   "STEMEQ: Drums Q 1",
+   110
+  ],
+  [
+   "STEMEQ: Drums Q 2",
+   111
+  ],
+  [
+   "STEMEQ: Drums Q 3",
+   112
+  ],
+  [
+   "STEMEQ: Drums Q 4",
+   113
+  ],
+  [
+   "STEMEQ: Drums Q 5",
+   114
+  ],
+  [
+   "STEMEQ: Drums Q 6",
+   115
+  ],
+  [
+   "STEMEQ: Drums Q 7",
+   116
+  ],
+  [
+   "STEMEQ: Drums Q 8",
+   117
+  ],
+  [
+   "STEMEQ: Drums Enable 1",
+   118
+  ],
+  [
+   "STEMEQ: Drums Enable 2",
+   119
+  ],
+  [
+   "STEMEQ: Drums Enable 3",
+   120
+  ],
+  [
+   "STEMEQ: Drums Enable 4",
+   121
+  ],
+  [
+   "STEMEQ: Drums Enable 5",
+   122
+  ],
+  [
+   "STEMEQ: Drums Enable 6",
+   123
+  ],
+  [
+   "STEMEQ: Drums Enable 7",
+   124
+  ],
+  [
+   "STEMEQ: Drums Enable 8",
+   125
+  ],
+  [
+   "STEMEQ: Drums Shape 1",
+   126
+  ],
+  [
+   "STEMEQ: Drums Shape 2",
+   127
+  ],
+  [
+   "STEMEQ: Drums Shape 3",
+   128
+  ],
+  [
+   "STEMEQ: Drums Shape 4",
+   129
+  ],
+  [
+   "STEMEQ: Drums Shape 5",
+   130
+  ],
+  [
+   "STEMEQ: Drums Shape 6",
+   131
+  ],
+  [
+   "STEMEQ: Drums Shape 7",
+   132
+  ],
+  [
+   "STEMEQ: Drums Shape 8",
+   133
+  ],
+  [
+   "STEMEQ: Other Gain",
+   134
+  ],
+  [
+   "STEMEQ: Other Power",
+   135
+  ],
+  [
+   "STEMEQ: Other Frequency 1",
+   136
+  ],
+  [
+   "STEMEQ: Other Frequency 2",
+   137
+  ],
+  [
+   "STEMEQ: Other Frequency 3",
+   138
+  ],
+  [
+   "STEMEQ: Other Frequency 4",
+   139
+  ],
+  [
+   "STEMEQ: Other Frequency 5",
+   140
+  ],
+  [
+   "STEMEQ: Other Frequency 6",
+   141
+  ],
+  [
+   "STEMEQ: Other Frequency 7",
+   142
+  ],
+  [
+   "STEMEQ: Other Frequency 8",
+   143
+  ],
+  [
+   "STEMEQ: Other Gain 1",
+   144
+  ],
+  [
+   "STEMEQ: Other Gain 2",
+   145
+  ],
+  [
+   "STEMEQ: Other Gain 3",
+   146
+  ],
+  [
+   "STEMEQ: Other Gain 4",
+   147
+  ],
+  [
+   "STEMEQ: Other Gain 5",
+   148
+  ],
+  [
+   "STEMEQ: Other Gain 6",
+   149
+  ],
+  [
+   "STEMEQ: Other Gain 7",
+   150
+  ],
+  [
+   "STEMEQ: Other Gain 8",
+   151
+  ],
+  [
+   "STEMEQ: Other Q 1",
+   152
+  ],
+  [
+   "STEMEQ: Other Q 2",
+   153
+  ],
+  [
+   "STEMEQ: Other Q 3",
+   154
+  ],
+  [
+   "STEMEQ: Other Q 4",
+   155
+  ],
+  [
+   "STEMEQ: Other Q 5",
+   156
+  ],
+  [
+   "STEMEQ: Other Q 6",
+   157
+  ],
+  [
+   "STEMEQ: Other Q 7",
+   158
+  ],
+  [
+   "STEMEQ: Other Q 8",
+   159
+  ],
+  [
+   "STEMEQ: Other Enable 1",
+   160
+  ],
+  [
+   "STEMEQ: Other Enable 2",
+   161
+  ],
+  [
+   "STEMEQ: Other Enable 3",
+   162
+  ],
+  [
+   "STEMEQ: Other Enable 4",
+   163
+  ],
+  [
+   "STEMEQ: Other Enable 5",
+   164
+  ],
+  [
+   "STEMEQ: Other Enable 6",
+   165
+  ],
+  [
+   "STEMEQ: Other Enable 7",
+   166
+  ],
+  [
+   "STEMEQ: Other Enable 8",
+   167
+  ],
+  [
+   "STEMEQ: Other Shape 1",
+   168
+  ],
+  [
+   "STEMEQ: Other Shape 2",
+   169
+  ],
+  [
+   "STEMEQ: Other Shape 3",
+   170
+  ],
+  [
+   "STEMEQ: Other Shape 4",
+   171
+  ],
+  [
+   "STEMEQ: Other Shape 5",
+   172
+  ],
+  [
+   "STEMEQ: Other Shape 6",
+   173
+  ],
+  [
+   "STEMEQ: Other Shape 7",
+   174
+  ],
+  [
+   "STEMEQ: Other Shape 8",
+   175
+  ]
+ ]
+}

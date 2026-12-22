@@ -8,12 +8,20 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .plugin_racks import vst3_uid_to_int32_tuple
+from .plugin_racks import vst3_uid_to_int32_tuple, write_plugin_rack_adg
 
-SERUM2_MAP_PATH = Path(__file__).resolve().parents[1] / "plugin_maps" / "serum2_vst3.json"
-SERUM2FX_MAP_PATH = Path(__file__).resolve().parents[1] / "plugin_maps" / "serum2fx_vst3.json"
+PLUGIN_MAPS_DIR = Path(__file__).resolve().parents[1] / "plugin_maps"
+MIDI_CC_MAPS_DIR = PLUGIN_MAPS_DIR / "midi_cc"
+SERUM2_MAP_PATH = PLUGIN_MAPS_DIR / "serum2_vst3.json"
+SERUM2FX_MAP_PATH = PLUGIN_MAPS_DIR / "serum2fx_vst3.json"
 
 _TRAILING_COMMA_RE = re.compile(r'("(?:\\.|[^"\\])*")|,\s*([}\]])')
+_VST3_INDEX_CACHE: dict[str, Path] | None = None
+_CC_INDEX_CACHE: list[tuple[list[str], Path]] | None = None
+
+
+def _norm_key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", name.lower())
 
 
 def _parse_lenient_json(raw: str) -> dict[str, Any]:
@@ -146,14 +154,173 @@ def scan_installed_vst3s(roots: list[Path] | None = None, *, query: str = "") ->
     return found
 
 
+def _build_vst3_index() -> dict[str, Path]:
+    global _VST3_INDEX_CACHE
+    if _VST3_INDEX_CACHE is not None:
+        return _VST3_INDEX_CACHE
+    idx: dict[str, Path] = {}
+    if PLUGIN_MAPS_DIR.exists():
+        for fp in sorted(PLUGIN_MAPS_DIR.glob("*.json")):
+            stem = fp.stem.replace("_vst3", "")
+            idx[_norm_key(stem)] = fp
+            try:
+                meta = json.loads(fp.read_text(encoding="utf-8"))
+                pname = str(meta.get("plugin", ""))
+                vendor = str(meta.get("vendor", ""))
+                if pname:
+                    idx[_norm_key(pname)] = fp
+                    if vendor:
+                        idx[_norm_key(vendor + pname)] = fp
+            except (OSError, ValueError):
+                continue
+    _VST3_INDEX_CACHE = idx
+    return idx
+
+
+def _build_cc_index() -> list[tuple[list[str], Path]]:
+    global _CC_INDEX_CACHE
+    if _CC_INDEX_CACHE is not None:
+        return _CC_INDEX_CACHE
+    entries: list[tuple[list[str], Path]] = []
+    if MIDI_CC_MAPS_DIR.exists():
+        for fp in sorted(MIDI_CC_MAPS_DIR.glob("*.json")):
+            try:
+                meta = json.loads(fp.read_text(encoding="utf-8"))
+                pats = [_norm_key(fp.stem), _norm_key(str(meta.get("plugin_name", "")))]
+                for mp in meta.get("match_patterns", []):
+                    pats.append(_norm_key(str(mp)))
+                entries.append(([p for p in pats if p], fp))
+            except (OSError, ValueError):
+                continue
+    _CC_INDEX_CACHE = entries
+    return entries
+
+
+def list_shipped_plugin_maps() -> dict[str, Any]:
+    """List all bundled MIT-licensed VST3 parameter maps and MIDI CC maps."""
+    vst3_list: list[dict[str, Any]] = []
+    if PLUGIN_MAPS_DIR.exists():
+        for fp in sorted(PLUGIN_MAPS_DIR.glob("*.json")):
+            try:
+                data = json.loads(fp.read_text(encoding="utf-8"))
+                vst3_list.append({
+                    "plugin": data.get("plugin", fp.stem),
+                    "vendor": data.get("vendor", ""),
+                    "class_id": data.get("class_id", ""),
+                    "count": data.get("count", len(data.get("parameters", []))),
+                    "has_groups": bool(data.get("groups")),
+                    "file": fp.name,
+                })
+            except (OSError, ValueError):
+                continue
+    cc_list: list[str] = []
+    if MIDI_CC_MAPS_DIR.exists():
+        cc_list = [fp.stem for fp in sorted(MIDI_CC_MAPS_DIR.glob("*.json"))]
+    return {
+        "vst3_count": len(vst3_list),
+        "midi_cc_count": len(cc_list),
+        "vst3_maps": vst3_list,
+        "midi_cc_maps": cc_list,
+    }
+
+
 def load_shipped_plugin_map(plugin: str) -> dict[str, Any] | None:
-    """Load bundled MIT-licensed parameter maps (Serum 2, Serum 2 FX)."""
-    key = plugin.lower().replace(" ", "").replace("-", "").replace("_", "")
-    path = None
-    if key in ("serum2", "xferrecordsserum2"):
-        path = SERUM2_MAP_PATH
-    elif key in ("serum2fx", "xferrecordsserum2fx"):
-        path = SERUM2FX_MAP_PATH
+    """Load any bundled MIT VST3 parameter map (45 plugins: Serum 2, Pro-Q 4, Ozone 12, ShaperBox 3, ...)."""
+    key = _norm_key(plugin)
+    if not key:
+        return None
+    idx = _build_vst3_index()
+    path = idx.get(key)
+    if path is None:
+        for k, fp in idx.items():
+            if key in k or k in key:
+                path = fp
+                break
     if path is None or not path.exists():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_midi_cc_map(plugin: str) -> dict[str, Any] | None:
+    """Load any bundled MIT MIDI CC map (100 synths/samplers: Kontakt 8, Arturia V, Massive X, ...)."""
+    key = _norm_key(plugin)
+    if not key:
+        return None
+    for pats, fp in _build_cc_index():
+        if any(key == p or key in p or p in key for p in pats):
+            return json.loads(fp.read_text(encoding="utf-8"))
+    return None
+
+
+def flatten_plugin_map_params(data: dict[str, Any]) -> list[tuple[str, int]]:
+    """Normalize both group-based (Serum 2) and flat-list (Pro-Q 4, ShaperBox 3) maps to [(name, id)]."""
+    out: list[tuple[str, int]] = []
+    raw_params = data.get("parameters")
+    if isinstance(raw_params, list):
+        for item in raw_params:
+            if isinstance(item, list) and len(item) >= 2:
+                out.append((str(item[0]), int(item[1])))
+            elif isinstance(item, dict) and "name" in item and "id" in item:
+                out.append((str(item["name"]), int(item["id"])))
+    groups = data.get("groups")
+    if isinstance(groups, dict):
+        for items in groups.values():
+            if isinstance(items, list):
+                for item in items:
+                    if isinstance(item, list) and len(item) >= 2:
+                        out.append((str(item[0]), int(item[1])))
+                    elif isinstance(item, dict) and "name" in item and "id" in item:
+                        out.append((str(item["name"]), int(item["id"])))
+    return out
+
+
+def build_plugin_rack_from_map(
+    plugin: str,
+    output_path: Path,
+    *,
+    param_query: str = "",
+    rack_type: str = "auto",
+    max_params: int = 128,
+) -> dict[str, Any]:
+    """Generate an Ableton .adg rack exposing up to 128 mapped VST3 parameters automatically."""
+    data = load_shipped_plugin_map(plugin)
+    if data is None:
+        raise ValueError(f"No bundled VST3 parameter map for '{plugin}'")
+    cid = str(data.get("class_id", ""))
+    if not cid:
+        raise ValueError(f"Map for '{plugin}' has no class_id")
+    all_params = flatten_plugin_map_params(data)
+    q = param_query.strip().lower()
+    if q:
+        tokens = [t.strip() for t in q.split(",") if t.strip()]
+        selected = [(n, pid) for n, pid in all_params if any(t in n.lower() for t in tokens)]
+    else:
+        selected = all_params
+    selected = selected[: max(1, min(128, max_params))]
+    if not selected:
+        raise ValueError(f"No parameters matched query '{param_query}' in '{plugin}'")
+
+    resolved_type = rack_type
+    if resolved_type == "auto":
+        pname_l = str(data.get("plugin", plugin)).lower()
+        is_inst = any(tok in pname_l for tok in ("serum 2", "massive", "surge")) and "fx" not in pname_l
+        resolved_type = "instrument" if is_inst else "audio_effect"
+
+    ids = [pid for _n, pid in selected]
+    write_plugin_rack_adg(
+        output_path,
+        str(data.get("plugin", plugin)),
+        cid,
+        ids,
+        rack_type=resolved_type,
+        macro_names=[n for n, _pid in selected[:16]],
+    )
+    return {
+        "plugin": data.get("plugin", plugin),
+        "vendor": data.get("vendor", ""),
+        "class_id": cid,
+        "rack_type": resolved_type,
+        "output_path": str(output_path),
+        "exposed_count": len(selected),
+        "exposed_params": [n for n, _pid in selected[:32]],
+    }

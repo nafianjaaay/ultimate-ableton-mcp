@@ -80,8 +80,15 @@ def write_plugin_rack_adg(
     parameter_ids: list[int],
     *,
     rack_type: str = "instrument",
+    macro_names: list[str] | None = None,
 ) -> Path:
-    data = build_plugin_rack_adg_xml(plugin_name, vst3_cid_hex, parameter_ids, rack_type=rack_type)
+    data = build_plugin_rack_adg_xml(
+        plugin_name,
+        vst3_cid_hex,
+        parameter_ids,
+        rack_type=rack_type,
+        macro_names=macro_names,
+    )
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_bytes(data)
     return output_path

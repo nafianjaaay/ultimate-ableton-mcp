@@ -8,6 +8,8 @@ from typing import Any
 
 from .concurrency import ConcurrencyError, ConcurrencyStore, compact_note, normalize_note
 from .handlers_ext import ExtendedHandlersMixin
+from .handlers_p0 import P0HandlersMixin
+from .handlers_p1 import P1HandlersMixin
 from .protocol import (
     CAPABILITIES,
     PROTOCOL_VERSION,
@@ -185,7 +187,7 @@ def _run_undo_step(song: Any, fn: Any) -> Any:
             song.end_undo_step()
 
 
-class LiveCommandDispatcher(ExtendedHandlersMixin):
+class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMixin):
     """Executes protocol v2 commands synchronously on Live's main thread."""
 
     def __init__(self, song: Any, application: Any = None, browser: Any = None):

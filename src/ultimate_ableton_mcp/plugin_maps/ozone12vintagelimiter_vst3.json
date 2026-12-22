@@ -1,0 +1,69 @@
+{
+ "plugin": "Ozone 12 Vintage Limiter",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A425A564F7A6F6E652050726F",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:54:02",
+ "count": 13,
+ "plugin_parameter_count": 13,
+ "missing": [],
+ "probed": 201,
+ "loads": 4,
+ "seconds": 2.9,
+ "parameters": [
+  [
+   "GAIN: Input L (Locked)",
+   0
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   1
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   2
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   3
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   4
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   5
+  ],
+  [
+   "Global Bypass",
+   6
+  ],
+  [
+   "VLIM: Bypass",
+   7
+  ],
+  [
+   "VLIM: Tube Type",
+   8
+  ],
+  [
+   "VLIM: Threshold",
+   9
+  ],
+  [
+   "VLIM: Ceiling",
+   10
+  ],
+  [
+   "VLIM: Link Threshold and Ceiling",
+   11
+  ],
+  [
+   "VLIM: Character",
+   12
+  ]
+ ]
+}

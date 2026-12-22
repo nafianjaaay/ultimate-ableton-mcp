@@ -1,0 +1,189 @@
+{
+ "plugin": "Neutron 5 Density",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A4E59354E657574726F6E2035",
+ "plugin_version": "5.1.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:20",
+ "count": 43,
+ "plugin_parameter_count": 43,
+ "missing": [],
+ "probed": 231,
+ "loads": 6,
+ "seconds": 2.3,
+ "parameters": [
+  [
+   "Global Bypass",
+   0
+  ],
+  [
+   "Global Input Gain",
+   1
+  ],
+  [
+   "Global Output Gain",
+   2
+  ],
+  [
+   "Pan",
+   3
+  ],
+  [
+   "Width",
+   4
+  ],
+  [
+   "Sum to Mono",
+   5
+  ],
+  [
+   "Swap Channels",
+   6
+  ],
+  [
+   "Invert Phase",
+   7
+  ],
+  [
+   "Delay (L)",
+   8
+  ],
+  [
+   "Delay (R)",
+   9
+  ],
+  [
+   "Density B1 Bypass",
+   10
+  ],
+  [
+   "Density B2 Bypass",
+   11
+  ],
+  [
+   "Density B3 Bypass",
+   12
+  ],
+  [
+   "Density B1 Range",
+   13
+  ],
+  [
+   "Density B1 Ratio",
+   14
+  ],
+  [
+   "Density B1 Threshold",
+   15
+  ],
+  [
+   "Density B1 Speed",
+   16
+  ],
+  [
+   "Density B2 Range",
+   17
+  ],
+  [
+   "Density B2 Ratio",
+   18
+  ],
+  [
+   "Density B2 Threshold",
+   19
+  ],
+  [
+   "Density B2 Speed",
+   20
+  ],
+  [
+   "Density B3 Range",
+   21
+  ],
+  [
+   "Density B3 Ratio",
+   22
+  ],
+  [
+   "Density B3 Threshold",
+   23
+  ],
+  [
+   "Density B3 Speed",
+   24
+  ],
+  [
+   "Density Aux B1 Range",
+   25
+  ],
+  [
+   "Density Aux B1 Ratio",
+   26
+  ],
+  [
+   "Density Aux B1 Threshold",
+   27
+  ],
+  [
+   "Density Aux B1 Speed",
+   28
+  ],
+  [
+   "Density Aux B2 Range",
+   29
+  ],
+  [
+   "Density Aux B2 Ratio",
+   30
+  ],
+  [
+   "Density Aux B2 Threshold",
+   31
+  ],
+  [
+   "Density Aux B2 Speed",
+   32
+  ],
+  [
+   "Density Aux B3 Range",
+   33
+  ],
+  [
+   "Density Aux B3 Ratio",
+   34
+  ],
+  [
+   "Density Aux B3 Threshold",
+   35
+  ],
+  [
+   "Density Aux B3 Speed",
+   36
+  ],
+  [
+   "Density Global Mix",
+   37
+  ],
+  [
+   "Density Process LFE",
+   38
+  ],
+  [
+   "Nectar Unmask Bypass",
+   39
+  ],
+  [
+   "Nectar Unmask Amount",
+   40
+  ],
+  [
+   "Nectar Unmask Enable Dynamics",
+   41
+  ],
+  [
+   "Nectar Unmask SC",
+   42
+  ]
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "plugin": "Neutron 5 Sculptor",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A4E53354E657574726F6E2035",
+ "plugin_version": "5.1.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:33",
+ "count": 28,
+ "plugin_parameter_count": 28,
+ "missing": [],
+ "probed": 216,
+ "loads": 5,
+ "seconds": 2.9,
+ "parameters": [
+  [
+   "Global Bypass",
+   0
+  ],
+  [
+   "Global Input Gain",
+   1
+  ],
+  [
+   "Global Output Gain",
+   2
+  ],
+  [
+   "Pan",
+   3
+  ],
+  [
+   "Width",
+   4
+  ],
+  [
+   "Sum to Mono",
+   5
+  ],
+  [
+   "Swap Channels",
+   6
+  ],
+  [
+   "Invert Phase",
+   7
+  ],
+  [
+   "Delay (L)",
+   8
+  ],
+  [
+   "Delay (R)",
+   9
+  ],
+  [
+   "SC Amount",
+   10
+  ],
+  [
+   "SC Tone",
+   11
+  ],
+  [
+   "SC Speed",
+   12
+  ],
+  [
+   "SC Target",
+   13
+  ],
+  [
+   "SC Action Region Low Freq",
+   14
+  ],
+  [
+   "SC Action Region High Freq",
+   15
+  ],
+  [
+   "SC Global Mix",
+   16
+  ],
+  [
+   "SC Process LFE",
+   17
+  ],
+  [
+   "SC Delta",
+   18
+  ],
+  [
+   "SC Aux Amount",
+   19
+  ],
+  [
+   "SC Aux Tone",
+   20
+  ],
+  [
+   "SC Aux Speed",
+   21
+  ],
+  [
+   "SC Aux Action Region Low Freq",
+   22
+  ],
+  [
+   "SC Aux Action Region High Freq",
+   23
+  ],
+  [
+   "Nectar Unmask Bypass",
+   24
+  ],
+  [
+   "Nectar Unmask Amount",
+   25
+  ],
+  [
+   "Nectar Unmask Enable Dynamics",
+   26
+  ],
+  [
+   "Nectar Unmask SC",
+   27
+  ]
+ ]
+}

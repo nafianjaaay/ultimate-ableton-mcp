@@ -1,0 +1,169 @@
+{
+ "plugin": "Ozone 12 Vintage EQ",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A425A514F7A6F6E652050726F",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:53:59",
+ "count": 38,
+ "plugin_parameter_count": 38,
+ "missing": [],
+ "probed": 226,
+ "loads": 6,
+ "seconds": 2.2,
+ "parameters": [
+  [
+   "GAIN: Input L (Locked)",
+   0
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   1
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   2
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   3
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   4
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   5
+  ],
+  [
+   "Global Bypass",
+   6
+  ],
+  [
+   "VEQ: Bypass",
+   7
+  ],
+  [
+   "VEQ: Stereo/Main Low Frequency",
+   8
+  ],
+  [
+   "VEQ: Stereo/Main Low Boost Amount",
+   9
+  ],
+  [
+   "VEQ: Stereo/Main Low Cut Amount",
+   10
+  ],
+  [
+   "VEQ: Stereo/Main High Boost Frequency",
+   11
+  ],
+  [
+   "VEQ: Stereo/Main High Boost Amount",
+   12
+  ],
+  [
+   "VEQ: Stereo/Main High Q",
+   13
+  ],
+  [
+   "VEQ: Stereo/Main High Cut Frequency",
+   14
+  ],
+  [
+   "VEQ: Stereo/Main High Cut Amount",
+   15
+  ],
+  [
+   "VEQ: Stereo/Main Low-Mid Frequency",
+   16
+  ],
+  [
+   "VEQ: Stereo/Main Low-Mid Boost Amount",
+   17
+  ],
+  [
+   "VEQ: Stereo/Main Mid Frequency",
+   18
+  ],
+  [
+   "VEQ: Stereo/Main Mid Cut Amount",
+   19
+  ],
+  [
+   "VEQ: Stereo/Main High-Mid Frequency",
+   20
+  ],
+  [
+   "VEQ: Stereo/Main High-Mid Boost Amount",
+   21
+  ],
+  [
+   "VEQ: Stereo/Main Bypass",
+   22
+  ],
+  [
+   "VEQ: Aux Low Frequency",
+   23
+  ],
+  [
+   "VEQ: Aux Low Boost Amount",
+   24
+  ],
+  [
+   "VEQ: Aux Low Cut Amount",
+   25
+  ],
+  [
+   "VEQ: Aux High Boost Frequency",
+   26
+  ],
+  [
+   "VEQ: Aux High Boost Amount",
+   27
+  ],
+  [
+   "VEQ: Aux High Q",
+   28
+  ],
+  [
+   "VEQ: Aux High Cut Frequency",
+   29
+  ],
+  [
+   "VEQ: Aux High Cut Amount",
+   30
+  ],
+  [
+   "VEQ: Aux Low-Mid Frequency",
+   31
+  ],
+  [
+   "VEQ: Aux Low-Mid Boost Amount",
+   32
+  ],
+  [
+   "VEQ: Aux Mid Frequency",
+   33
+  ],
+  [
+   "VEQ: Aux Mid Cut Amount",
+   34
+  ],
+  [
+   "VEQ: Aux High-Mid Frequency",
+   35
+  ],
+  [
+   "VEQ: Aux High-Mid Boost Amount",
+   36
+  ],
+  [
+   "VEQ: Aux Bypass",
+   37
+  ]
+ ]
+}

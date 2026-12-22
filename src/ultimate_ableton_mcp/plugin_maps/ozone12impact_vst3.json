@@ -1,0 +1,113 @@
+{
+ "plugin": "Ozone 12 Impact",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A424F494F7A6F6E652050726F",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:53:22",
+ "count": 24,
+ "plugin_parameter_count": 24,
+ "missing": [],
+ "probed": 212,
+ "loads": 5,
+ "seconds": 3.2,
+ "parameters": [
+  [
+   "GAIN: Input L (Locked)",
+   0
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   1
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   2
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   3
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   4
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   5
+  ],
+  [
+   "Global Bypass",
+   6
+  ],
+  [
+   "IMP: Bypass",
+   7
+  ],
+  [
+   "IMP: Global Amount",
+   8
+  ],
+  [
+   "IMP: Auto Gain On/Off",
+   9
+  ],
+  [
+   "IMP: Stereo/Main Band 1 Amount",
+   10
+  ],
+  [
+   "IMP: Stereo/Main Band 2 Amount",
+   11
+  ],
+  [
+   "IMP: Stereo/Main Band 3 Amount",
+   12
+  ],
+  [
+   "IMP: Stereo/Main Band 4 Amount",
+   13
+  ],
+  [
+   "IMP: Stereo/Main Envelope (ms)",
+   14
+  ],
+  [
+   "IMP: Stereo/Main Envelope (Tempo synced)",
+   15
+  ],
+  [
+   "IMP: Stereo/Main Bypass",
+   16
+  ],
+  [
+   "IMP: Aux Band 1 Amount",
+   17
+  ],
+  [
+   "IMP: Aux Band 2 Amount",
+   18
+  ],
+  [
+   "IMP: Aux Band 3 Amount",
+   19
+  ],
+  [
+   "IMP: Aux Band 4 Amount",
+   20
+  ],
+  [
+   "IMP: Aux Envelope (ms)",
+   21
+  ],
+  [
+   "IMP: Aux Envelope (Tempo synced)",
+   22
+  ],
+  [
+   "IMP: Aux Bypass",
+   23
+  ]
+ ]
+}

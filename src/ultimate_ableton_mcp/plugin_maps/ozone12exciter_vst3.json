@@ -1,0 +1,169 @@
+{
+ "plugin": "Ozone 12 Exciter",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A425A584F7A6F6E652050726F",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:53:18",
+ "count": 38,
+ "plugin_parameter_count": 38,
+ "missing": [],
+ "probed": 226,
+ "loads": 6,
+ "seconds": 14.3,
+ "parameters": [
+  [
+   "GAIN: Input L (Locked)",
+   0
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   1
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   2
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   3
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   4
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   5
+  ],
+  [
+   "Global Bypass",
+   6
+  ],
+  [
+   "EXC: Bypass",
+   7
+  ],
+  [
+   "EXC: Stereo/Main Band 1 Amount",
+   8
+  ],
+  [
+   "EXC: Stereo/Main Band 1 Mix",
+   9
+  ],
+  [
+   "EXC: Stereo/Main Band 1 Mode",
+   10
+  ],
+  [
+   "EXC: Stereo/Main Band 2 Amount",
+   11
+  ],
+  [
+   "EXC: Stereo/Main Band 2 Mix",
+   12
+  ],
+  [
+   "EXC: Stereo/Main Band 2 Mode",
+   13
+  ],
+  [
+   "EXC: Stereo/Main Band 3 Amount",
+   14
+  ],
+  [
+   "EXC: Stereo/Main Band 3 Mix",
+   15
+  ],
+  [
+   "EXC: Stereo/Main Band 3 Mode",
+   16
+  ],
+  [
+   "EXC: Stereo/Main Band 4 Amount",
+   17
+  ],
+  [
+   "EXC: Stereo/Main Band 4 Mix",
+   18
+  ],
+  [
+   "EXC: Stereo/Main Band 4 Mode",
+   19
+  ],
+  [
+   "EXC: Stereo/Main Filter Frequency",
+   20
+  ],
+  [
+   "EXC: Stereo/Main Filter Gain",
+   21
+  ],
+  [
+   "EXC: Stereo/Main Bypass",
+   22
+  ],
+  [
+   "EXC: Aux Band 1 Amount",
+   23
+  ],
+  [
+   "EXC: Aux Band 1 Mix",
+   24
+  ],
+  [
+   "EXC: Aux Band 1 Mode",
+   25
+  ],
+  [
+   "EXC: Aux Band 2 Amount",
+   26
+  ],
+  [
+   "EXC: Aux Band 2 Mix",
+   27
+  ],
+  [
+   "EXC: Aux Band 2 Mode",
+   28
+  ],
+  [
+   "EXC: Aux Band 3 Amount",
+   29
+  ],
+  [
+   "EXC: Aux Band 3 Mix",
+   30
+  ],
+  [
+   "EXC: Aux Band 3 Mode",
+   31
+  ],
+  [
+   "EXC: Aux Band 4 Amount",
+   32
+  ],
+  [
+   "EXC: Aux Band 4 Mix",
+   33
+  ],
+  [
+   "EXC: Aux Band 4 Mode",
+   34
+  ],
+  [
+   "EXC: Aux Filter Frequency",
+   35
+  ],
+  [
+   "EXC: Aux Filter Gain",
+   36
+  ],
+  [
+   "EXC: Aux Bypass",
+   37
+  ]
+ ]
+}

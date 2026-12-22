@@ -1,0 +1,465 @@
+{
+ "plugin": "RC-20 Retro Color v2",
+ "vendor": "XLN Audio",
+ "format": "VST3",
+ "class_id": "ABCDEF019182FAEB786C6E4178524332",
+ "plugin_version": "2.0.1",
+ "source": "ParameterIds read from a rack saved after a manual Configure in Live 12.4.6 (hashed ids cannot be probed)",
+ "created": "2026-12-15 16:37:02",
+ "count": 112,
+ "plugin_parameter_count": 113,
+ "missing": [],
+ "probed": 128,
+ "loads": 1,
+ "seconds": 3.7,
+ "parameters": [
+  [
+   "NOISE Amount",
+   392988766
+  ],
+  [
+   "WOBBLE Amount",
+   1646735079
+  ],
+  [
+   "DISTORT Amount",
+   1682473677
+  ],
+  [
+   "DIGITAL Amount",
+   1341883296
+  ],
+  [
+   "SPACE Amount",
+   1815543026
+  ],
+  [
+   "LOSS Amount",
+   1755785237
+  ],
+  [
+   "ECHO Amount",
+   1686077139
+  ],
+  [
+   "Magnitude",
+   2134667760
+  ],
+  [
+   "NOISE Tone",
+   1828907768
+  ],
+  [
+   "WOBBLE Wow<>Flutter",
+   952377290
+  ],
+  [
+   "WOBBLE Wow Rate",
+   1428776624
+  ],
+  [
+   "DIGITAL Rate<>Bits",
+   1070760912
+  ],
+  [
+   "MASTER EQ Tone",
+   2024507592
+  ],
+  [
+   "MASTER In Gain",
+   2109399516
+  ],
+  [
+   "MASTER Out Gain",
+   676959567
+  ],
+  [
+   "SPACE Width",
+   1879868908
+  ],
+  [
+   "SPACE Pan",
+   1832114755
+  ],
+  [
+   "MASTER EQ Cut Lo",
+   1598054935
+  ],
+  [
+   "MASTER EQ Cut Hi",
+   1598054805
+  ],
+  [
+   "WOBBLE Mix",
+   923331117
+  ],
+  [
+   "NOISE Follow",
+   537883575
+  ],
+  [
+   "NOISE Duck",
+   1828436543
+  ],
+  [
+   "NOISE Flux",
+   1828488047
+  ],
+  [
+   "NOISE Cut Lo",
+   457701447
+  ],
+  [
+   "NOISE Cut Hi",
+   457701317
+  ],
+  [
+   "WOBBLE Filter Hi",
+   1387644378
+  ],
+  [
+   "WOBBLE Filter Lo",
+   1387644508
+  ],
+  [
+   "DISTORT Filter Lo",
+   924328118
+  ],
+  [
+   "DISTORT Filter Hi",
+   924327988
+  ],
+  [
+   "DISTORT Filter Mode",
+   1368607766
+  ],
+  [
+   "DISTORT Flux",
+   1814187422
+  ],
+  [
+   "DISTORT Mix",
+   1097633799
+  ],
+  [
+   "DISTORT Overload",
+   1835000047
+  ],
+  [
+   "DISTORT Type",
+   1814616815
+  ],
+  [
+   "WOBBLE Wow Stereo Mode",
+   1213365531
+  ],
+  [
+   "DIGITAL Bits Sputter",
+   645147891
+  ],
+  [
+   "DIGITAL Smooth",
+   1857202422
+  ],
+  [
+   "DIGITAL Drive",
+   1985862978
+  ],
+  [
+   "DIGITAL Mix",
+   1117157396
+  ],
+  [
+   "DIGITAL Flux",
+   271935281
+  ],
+  [
+   "DIGITAL Filter Lo",
+   1256524547
+  ],
+  [
+   "DIGITAL Filter Hi",
+   1256524417
+  ],
+  [
+   "DIGITAL Filter Mode",
+   634312483
+  ],
+  [
+   "ECHO Loss Amount",
+   1581958778
+  ],
+  [
+   "ECHO Space Amount",
+   657245965
+  ],
+  [
+   "ECHO Digital Amount",
+   693808891
+  ],
+  [
+   "ECHO Distort Amount",
+   1034399272
+  ],
+  [
+   "ECHO Wobble Amount",
+   34620428
+  ],
+  [
+   "LOSS Magnetic Volume<>Filter",
+   132681299
+  ],
+  [
+   "LOSS Dropouts",
+   458897105
+  ],
+  [
+   "LOSS Magnetic Wear Stereo Mode",
+   1417039241
+  ],
+  [
+   "LOSS Mode Xfade",
+   1114628948
+  ],
+  [
+   "LOSS Magnetic Flutter Rate",
+   830296547
+  ],
+  [
+   "LOSS Magnetic Flutter Sync Mode",
+   50499845
+  ],
+  [
+   "LOSS Magn. Flutter Rate Synced",
+   1357806892
+  ],
+  [
+   "LOSS Magnetic Shape Warp",
+   1787016934
+  ],
+  [
+   "LOSS Magnetic Shape Morph",
+   1701615722
+  ],
+  [
+   "LOSS Flux",
+   1224320230
+  ],
+  [
+   "LOSS Filter Hi",
+   958141932
+  ],
+  [
+   "LOSS Filter Lo",
+   958142062
+  ],
+  [
+   "ECHO Grains Amount",
+   552305509
+  ],
+  [
+   "ECHO Grains Reverse",
+   1921220981
+  ],
+  [
+   "ECHO Grains Invert",
+   782455523
+  ],
+  [
+   "ECHO Grains Pitch",
+   31554195
+  ],
+  [
+   "ECHO Flux",
+   265589540
+  ],
+  [
+   "ECHO Filter Hi",
+   900882030
+  ],
+  [
+   "ECHO Filter Lo",
+   900882160
+  ],
+  [
+   "ECHO Smooth",
+   53912617
+  ],
+  [
+   "ECHO Duck",
+   265538036
+  ],
+  [
+   "ECHO PingPong",
+   44826693
+  ],
+  [
+   "ECHO Width",
+   1806418923
+  ],
+  [
+   "ECHO Delay Scrub",
+   2061066135
+  ],
+  [
+   "ECHO Delay Sync Mode L",
+   497085884
+  ],
+  [
+   "ECHO Delay Time L",
+   1650028369
+  ],
+  [
+   "ECHO Delay Time Synced R",
+   294432679
+  ],
+  [
+   "ECHO Delay Time Link L/R",
+   1817298852
+  ],
+  [
+   "ECHO Delay Time R",
+   1650028375
+  ],
+  [
+   "ECHO Feedback Clear",
+   736940365
+  ],
+  [
+   "ECHO Feedback",
+   281634624
+  ],
+  [
+   "ECHO Solo",
+   265979418
+  ],
+  [
+   "ECHO Delay Sync Mode R",
+   497085890
+  ],
+  [
+   "MASTER EQ Enable",
+   1648346969
+  ],
+  [
+   "MASTER EQ Cut Lo Mode",
+   215216684
+  ],
+  [
+   "MASTER EQ Cut Hi Mode",
+   788394350
+  ],
+  [
+   "MASTER Varispeed Speed",
+   140523982
+  ],
+  [
+   "MASTER In Width",
+   981885705
+  ],
+  [
+   "MASTER Varispeed Resync Rate",
+   1979052761
+  ],
+  [
+   "MASTER Varispeed Mix",
+   261592483
+  ],
+  [
+   "MASTER EQ Tone Mode",
+   611996187
+  ],
+  [
+   "MASTER Compress",
+   82780032
+  ],
+  [
+   "MASTER Out Width",
+   1673403894
+  ],
+  [
+   "Bypass",
+   2004703496
+  ],
+  [
+   "WOBBLE Shape Warp",
+   147407574
+  ],
+  [
+   "WOBBLE Shape Morph",
+   265849466
+  ],
+  [
+   "SPACE Flux",
+   960695555
+  ],
+  [
+   "SPACE Duck",
+   960644051
+  ],
+  [
+   "SPACE PreDelay",
+   1163211450
+  ],
+  [
+   "NOISE Pre<>Post",
+   562295263
+  ],
+  [
+   "WOBBLE Flutter Rate",
+   1418699219
+  ],
+  [
+   "WOBBLE Flux",
+   705771576
+  ],
+  [
+   "WOBBLE Wow Sync Mode",
+   1234465880
+  ],
+  [
+   "WOBBLE Wow Rate Synced",
+   246215690
+  ],
+  [
+   "WOBBLE Flutter Sync Mode",
+   1670690581
+  ],
+  [
+   "WOBBLE Flutter Rate Synced",
+   698841991
+  ],
+  [
+   "SPACE Filter Lo",
+   938489969
+  ],
+  [
+   "SPACE Filter Hi",
+   938489839
+  ],
+  [
+   "LOSS Codec Stretch",
+   1378688638
+  ],
+  [
+   "LOSS Codec Blur",
+   650171278
+  ],
+  [
+   "LOSS Codec Mix",
+   713720405
+  ],
+  [
+   "LOSS Codec Dropouts Mode",
+   562532552
+  ],
+  [
+   "LOSS Codec Filter Mode",
+   729354340
+  ],
+  [
+   "ECHO Delay Time Synced L",
+   294432673
+  ]
+ ]
+}

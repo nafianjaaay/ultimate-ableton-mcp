@@ -91,6 +91,7 @@ Use `--profile default` to advertise a smaller core tool list, or `--profile ful
 | Memory and graph | Read-only Cypher-like `MATCH` queries over Live Set topology, project memory inside `.als` via `Song.set_data`, and a local A/B audition taste ledger. |
 | Arrangement and mixing (v0.2) | Browser search/load, device reorder/enable/delete/open window, display-unit parameter setting (`"800 Hz"`, `"-6 dB"`, `"High Pass 48dB"`), 8 native Live 12 chains (`vocal`, `drum_bus`, `bass`, `pad`, `lead`, `master`, `master_club`, `sidechain_duck`), Rack chains, Drum Rack pads, macros, track routing, sidechain source, scene control, section arrangement builder, and snare-roll/sweep transitions. |
 | VST3 and presets (v0.2) | Non-executing VST3 scanner (both `moduleinfo.json` layouts, trailing-comma tolerant, multi-class bundles), bundled MIT Serum 2 (541 params) and Serum 2 FX maps, Steinberg `.vstpreset` reader/writer, `.vital` JSON editor, and read-only `.ffp` header inspector. |
+| P0-P2 completeness (v0.3) | 45 VST3 maps + 100 MIDI CC maps, `expose_plugin_rack`, audio clip warp/markers/gain/pitch, duplicate track/scene/clip, colors, follow actions, native undo/redo/tap tempo, scene tempo/signature, quantization, device snapshot + morph, Return CRUD + send dB, sub-routing channels, track delay, groove pool, song scale, cue points CRUD, Simpler slicing, macro variations, chain selector, allowlisted `lom_set`/`lom_call`, stdlib `.mid` codec, MIDI transforms, 8 genre blueprints, reference-track EQ/LUFS matcher, key/BPM detector, `.adv`/`.alc`/`.fxp`/`.fxb`/`.nksf`/`.h2p` inspectors, safe `.als` patcher, M4L `.maxpat` generator, hardware profiles, multi-agent roles, and local BM25 producer KB. |
 | Opt-in Windows UI bridge (v0.2) | Foreground-verified hotkey bridge disabled by default (`ULTIMATE_ABLETON_ENABLE_UI_BRIDGE=1`) for Live actions blocked from Python (`group_tracks`, `ungroup_tracks`, `save_set`, `export_audio_dialog`, `toggle_browser`, `toggle_view`). |
 
 ## Quick comparison
@@ -128,6 +129,15 @@ uv run ultimate-ableton-mcp als v1.als --action diff --compare v2.als
 uv run ultimate-ableton-mcp vst3-scan --query serum
 uv run ultimate-ableton-mcp preset-inspect path\to\patch.vstpreset
 uv run ultimate-ableton-mcp chains
+uv run ultimate-ableton-mcp plugin-maps
+uv run ultimate-ableton-mcp expose-rack "Pro-Q 4" out.adg --query "Band 1"
+uv run ultimate-ableton-mcp samples --query kick
+uv run ultimate-ableton-mcp reference mix.wav ref.wav
+uv run ultimate-ableton-mcp key-bpm mix.wav
+uv run ultimate-ableton-mcp genre house
+uv run ultimate-ableton-mcp kb "sidechain duck"
+uv run ultimate-ableton-mcp m4l-tap tap.maxpat
+uv run ultimate-ableton-mcp als-patch in.als out.als --tempo 128
 ```
 
 ## Development
@@ -151,6 +161,11 @@ docs/                               Design contract and generated demo media
 
 ## Third-party attribution
 
-Bundled Serum 2 and Serum 2 FX parameter maps in `src/ultimate_ableton_mcp/plugin_maps/` originate from [valentijnh/livebridge-ableton-mcp](https://github.com/valentijnh/livebridge-ableton-mcp) under the MIT License (`LIVEBRIDGE_LICENSE.txt`).
+Bundled MIT-licensed plugin parameter maps and MIDI CC maps under `src/ultimate_ableton_mcp/plugin_maps/` originate from:
+
+- [valentijnh/livebridge-ableton-mcp](https://github.com/valentijnh/livebridge-ableton-mcp) (`LIVEBRIDGE_LICENSE.txt`)
+- [Vilenchik/ableton-mcp-darklive](https://github.com/Vilenchik/ableton-mcp-darklive) (`DARKLIVE_LICENSE.txt`)
+- [morpheasgr/livebridge-ableton-mcp](https://github.com/morpheasgr/livebridge-ableton-mcp) (`LIVEBRIDGE_LICENSE.txt`)
+- [BAMBAM030/ableton-bridge-backup](https://github.com/BAMBAM030/ableton-bridge-backup) (`midi_cc/ABLETON_BRIDGE_LICENSE.txt`)
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Released under the [MIT License](LICENSE).

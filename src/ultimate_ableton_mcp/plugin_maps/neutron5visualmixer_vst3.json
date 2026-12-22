@@ -1,0 +1,16 @@
+{
+ "plugin": "Neutron 5 Visual Mixer",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A4E56354E657574726F6E2035",
+ "plugin_version": "5.1.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:38",
+ "count": 0,
+ "plugin_parameter_count": 0,
+ "missing": [],
+ "probed": 128,
+ "loads": 1,
+ "seconds": 1.8,
+ "parameters": []
+}

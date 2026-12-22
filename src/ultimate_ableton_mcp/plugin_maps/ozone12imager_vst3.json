@@ -1,0 +1,117 @@
+{
+ "plugin": "Ozone 12 Imager",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A42495A4F7A6F6E652050726F",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:00",
+ "count": 25,
+ "plugin_parameter_count": 25,
+ "missing": [],
+ "probed": 213,
+ "loads": 5,
+ "seconds": 3.2,
+ "parameters": [
+  [
+   "GAIN: Input L (Locked)",
+   0
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   1
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   2
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   3
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   4
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   5
+  ],
+  [
+   "Global Bypass",
+   6
+  ],
+  [
+   "IMG: Bypass",
+   7
+  ],
+  [
+   "IMG: Global Amount",
+   8
+  ],
+  [
+   "IMG: Stereo/Main Enable Stereoizer",
+   9
+  ],
+  [
+   "IMG: Stereo/Main Stereoizer Delay",
+   10
+  ],
+  [
+   "IMG: Stereo/Main Band 1 Width Percent",
+   11
+  ],
+  [
+   "IMG: Stereo/Main Band 2 Width Percent",
+   12
+  ],
+  [
+   "IMG: Stereo/Main Band 3 Width Percent",
+   13
+  ],
+  [
+   "IMG: Stereo/Main Band 4 Width Percent",
+   14
+  ],
+  [
+   "IMG: Stereo/Main Recover Sides Gain",
+   15
+  ],
+  [
+   "IMG: Stereo/Main Bypass",
+   16
+  ],
+  [
+   "IMG: Aux Enable Stereoizer",
+   17
+  ],
+  [
+   "IMG: Aux Stereoizer Delay",
+   18
+  ],
+  [
+   "IMG: Aux Band 1 Width Percent",
+   19
+  ],
+  [
+   "IMG: Aux Band 2 Width Percent",
+   20
+  ],
+  [
+   "IMG: Aux Band 3 Width Percent",
+   21
+  ],
+  [
+   "IMG: Aux Band 4 Width Percent",
+   22
+  ],
+  [
+   "IMG: Aux Recover Sides Gain",
+   23
+  ],
+  [
+   "IMG: Aux Bypass",
+   24
+  ]
+ ]
+}

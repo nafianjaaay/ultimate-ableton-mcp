@@ -1,0 +1,857 @@
+{
+ "plugin": "Neutron 5 Equalizer",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A4E45354E657574726F6E2035",
+ "plugin_version": "5.1.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:26",
+ "count": 210,
+ "plugin_parameter_count": 210,
+ "missing": [],
+ "probed": 398,
+ "loads": 16,
+ "seconds": 5.5,
+ "parameters": [
+  [
+   "Global Bypass",
+   0
+  ],
+  [
+   "Global Input Gain",
+   1
+  ],
+  [
+   "Global Output Gain",
+   2
+  ],
+  [
+   "Pan",
+   3
+  ],
+  [
+   "Width",
+   4
+  ],
+  [
+   "Sum to Mono",
+   5
+  ],
+  [
+   "Swap Channels",
+   6
+  ],
+  [
+   "Invert Phase",
+   7
+  ],
+  [
+   "Delay (L)",
+   8
+  ],
+  [
+   "Delay (R)",
+   9
+  ],
+  [
+   "EQ Stereo/Main B1 Frequency",
+   10
+  ],
+  [
+   "EQ Stereo/Main B2 Frequency",
+   11
+  ],
+  [
+   "EQ Stereo/Main B3 Frequency",
+   12
+  ],
+  [
+   "EQ Stereo/Main B4 Frequency",
+   13
+  ],
+  [
+   "EQ Stereo/Main B5 Frequency",
+   14
+  ],
+  [
+   "EQ Stereo/Main B6 Frequency",
+   15
+  ],
+  [
+   "EQ Stereo/Main B7 Frequency",
+   16
+  ],
+  [
+   "EQ Stereo/Main B8 Frequency",
+   17
+  ],
+  [
+   "EQ Stereo/Main B9 Frequency",
+   18
+  ],
+  [
+   "EQ Stereo/Main B10 Frequency",
+   19
+  ],
+  [
+   "EQ Stereo/Main B11 Frequency",
+   20
+  ],
+  [
+   "EQ Stereo/Main B12 Frequency",
+   21
+  ],
+  [
+   "EQ Stereo/Main B1 Gain",
+   22
+  ],
+  [
+   "EQ Stereo/Main B2 Gain",
+   23
+  ],
+  [
+   "EQ Stereo/Main B3 Gain",
+   24
+  ],
+  [
+   "EQ Stereo/Main B4 Gain",
+   25
+  ],
+  [
+   "EQ Stereo/Main B5 Gain",
+   26
+  ],
+  [
+   "EQ Stereo/Main B6 Gain",
+   27
+  ],
+  [
+   "EQ Stereo/Main B7 Gain",
+   28
+  ],
+  [
+   "EQ Stereo/Main B8 Gain",
+   29
+  ],
+  [
+   "EQ Stereo/Main B9 Gain",
+   30
+  ],
+  [
+   "EQ Stereo/Main B10 Gain",
+   31
+  ],
+  [
+   "EQ Stereo/Main B11 Gain",
+   32
+  ],
+  [
+   "EQ Stereo/Main B12 Gain",
+   33
+  ],
+  [
+   "EQ Stereo/Main B1 Q",
+   34
+  ],
+  [
+   "EQ Stereo/Main B2 Q",
+   35
+  ],
+  [
+   "EQ Stereo/Main B3 Q",
+   36
+  ],
+  [
+   "EQ Stereo/Main B4 Q",
+   37
+  ],
+  [
+   "EQ Stereo/Main B5 Q",
+   38
+  ],
+  [
+   "EQ Stereo/Main B6 Q",
+   39
+  ],
+  [
+   "EQ Stereo/Main B7 Q",
+   40
+  ],
+  [
+   "EQ Stereo/Main B8 Q",
+   41
+  ],
+  [
+   "EQ Stereo/Main B9 Q",
+   42
+  ],
+  [
+   "EQ Stereo/Main B10 Q",
+   43
+  ],
+  [
+   "EQ Stereo/Main B11 Q",
+   44
+  ],
+  [
+   "EQ Stereo/Main B12 Q",
+   45
+  ],
+  [
+   "EQ Stereo/Main B1 Threshold",
+   46
+  ],
+  [
+   "EQ Stereo/Main B2 Threshold",
+   47
+  ],
+  [
+   "EQ Stereo/Main B3 Threshold",
+   48
+  ],
+  [
+   "EQ Stereo/Main B4 Threshold",
+   49
+  ],
+  [
+   "EQ Stereo/Main B5 Threshold",
+   50
+  ],
+  [
+   "EQ Stereo/Main B6 Threshold",
+   51
+  ],
+  [
+   "EQ Stereo/Main B7 Threshold",
+   52
+  ],
+  [
+   "EQ Stereo/Main B8 Threshold",
+   53
+  ],
+  [
+   "EQ Stereo/Main B9 Threshold",
+   54
+  ],
+  [
+   "EQ Stereo/Main B10 Threshold",
+   55
+  ],
+  [
+   "EQ Stereo/Main B11 Threshold",
+   56
+  ],
+  [
+   "EQ Stereo/Main B12 Threshold",
+   57
+  ],
+  [
+   "EQ Stereo/Main B1 Shape",
+   58
+  ],
+  [
+   "EQ Stereo/Main B2 Shape",
+   59
+  ],
+  [
+   "EQ Stereo/Main B3 Shape",
+   60
+  ],
+  [
+   "EQ Stereo/Main B4 Shape",
+   61
+  ],
+  [
+   "EQ Stereo/Main B5 Shape",
+   62
+  ],
+  [
+   "EQ Stereo/Main B6 Shape",
+   63
+  ],
+  [
+   "EQ Stereo/Main B7 Shape",
+   64
+  ],
+  [
+   "EQ Stereo/Main B8 Shape",
+   65
+  ],
+  [
+   "EQ Stereo/Main B9 Shape",
+   66
+  ],
+  [
+   "EQ Stereo/Main B10 Shape",
+   67
+  ],
+  [
+   "EQ Stereo/Main B11 Shape",
+   68
+  ],
+  [
+   "EQ Stereo/Main B12 Shape",
+   69
+  ],
+  [
+   "EQ Stereo/Main B1 Enable",
+   70
+  ],
+  [
+   "EQ Stereo/Main B2 Enable",
+   71
+  ],
+  [
+   "EQ Stereo/Main B3 Enable",
+   72
+  ],
+  [
+   "EQ Stereo/Main B4 Enable",
+   73
+  ],
+  [
+   "EQ Stereo/Main B5 Enable",
+   74
+  ],
+  [
+   "EQ Stereo/Main B6 Enable",
+   75
+  ],
+  [
+   "EQ Stereo/Main B7 Enable",
+   76
+  ],
+  [
+   "EQ Stereo/Main B8 Enable",
+   77
+  ],
+  [
+   "EQ Stereo/Main B9 Enable",
+   78
+  ],
+  [
+   "EQ Stereo/Main B10 Enable",
+   79
+  ],
+  [
+   "EQ Stereo/Main B11 Enable",
+   80
+  ],
+  [
+   "EQ Stereo/Main B12 Enable",
+   81
+  ],
+  [
+   "EQ Stereo/Main B1 Dyn Mode",
+   82
+  ],
+  [
+   "EQ Stereo/Main B2 Dyn Mode",
+   83
+  ],
+  [
+   "EQ Stereo/Main B3 Dyn Mode",
+   84
+  ],
+  [
+   "EQ Stereo/Main B4 Dyn Mode",
+   85
+  ],
+  [
+   "EQ Stereo/Main B5 Dyn Mode",
+   86
+  ],
+  [
+   "EQ Stereo/Main B6 Dyn Mode",
+   87
+  ],
+  [
+   "EQ Stereo/Main B7 Dyn Mode",
+   88
+  ],
+  [
+   "EQ Stereo/Main B8 Dyn Mode",
+   89
+  ],
+  [
+   "EQ Stereo/Main B9 Dyn Mode",
+   90
+  ],
+  [
+   "EQ Stereo/Main B10 Dyn Mode",
+   91
+  ],
+  [
+   "EQ Stereo/Main B11 Dyn Mode",
+   92
+  ],
+  [
+   "EQ Stereo/Main B12 Dyn Mode",
+   93
+  ],
+  [
+   "EQ Stereo/Main B1 is Static",
+   94
+  ],
+  [
+   "EQ Stereo/Main B2 is Static",
+   95
+  ],
+  [
+   "EQ Stereo/Main B3 is Static",
+   96
+  ],
+  [
+   "EQ Stereo/Main B4 is Static",
+   97
+  ],
+  [
+   "EQ Stereo/Main B5 is Static",
+   98
+  ],
+  [
+   "EQ Stereo/Main B6 is Static",
+   99
+  ],
+  [
+   "EQ Stereo/Main B7 is Static",
+   100
+  ],
+  [
+   "EQ Stereo/Main B8 is Static",
+   101
+  ],
+  [
+   "EQ Stereo/Main B9 is Static",
+   102
+  ],
+  [
+   "EQ Stereo/Main B10 is Static",
+   103
+  ],
+  [
+   "EQ Stereo/Main B11 is Static",
+   104
+  ],
+  [
+   "EQ Stereo/Main B12 is Static",
+   105
+  ],
+  [
+   "EQ Aux B1 Frequency",
+   106
+  ],
+  [
+   "EQ Aux B2 Frequency",
+   107
+  ],
+  [
+   "EQ Aux B3 Frequency",
+   108
+  ],
+  [
+   "EQ Aux B4 Frequency",
+   109
+  ],
+  [
+   "EQ Aux B5 Frequency",
+   110
+  ],
+  [
+   "EQ Aux B6 Frequency",
+   111
+  ],
+  [
+   "EQ Aux B7 Frequency",
+   112
+  ],
+  [
+   "EQ Aux B8 Frequency",
+   113
+  ],
+  [
+   "EQ Aux B9 Frequency",
+   114
+  ],
+  [
+   "EQ Aux B10 Frequency",
+   115
+  ],
+  [
+   "EQ Aux B11 Frequency",
+   116
+  ],
+  [
+   "EQ Aux B12 Frequency",
+   117
+  ],
+  [
+   "EQ Aux B1 Gain",
+   118
+  ],
+  [
+   "EQ Aux B2 Gain",
+   119
+  ],
+  [
+   "EQ Aux B3 Gain",
+   120
+  ],
+  [
+   "EQ Aux B4 Gain",
+   121
+  ],
+  [
+   "EQ Aux B5 Gain",
+   122
+  ],
+  [
+   "EQ Aux B6 Gain",
+   123
+  ],
+  [
+   "EQ Aux B7 Gain",
+   124
+  ],
+  [
+   "EQ Aux B8 Gain",
+   125
+  ],
+  [
+   "EQ Aux B9 Gain",
+   126
+  ],
+  [
+   "EQ Aux B10 Gain",
+   127
+  ],
+  [
+   "EQ Aux B11 Gain",
+   128
+  ],
+  [
+   "EQ Aux B12 Gain",
+   129
+  ],
+  [
+   "EQ Aux B1 Q",
+   130
+  ],
+  [
+   "EQ Aux B2 Q",
+   131
+  ],
+  [
+   "EQ Aux B3 Q",
+   132
+  ],
+  [
+   "EQ Aux B4 Q",
+   133
+  ],
+  [
+   "EQ Aux B5 Q",
+   134
+  ],
+  [
+   "EQ Aux B6 Q",
+   135
+  ],
+  [
+   "EQ Aux B7 Q",
+   136
+  ],
+  [
+   "EQ Aux B8 Q",
+   137
+  ],
+  [
+   "EQ Aux B9 Q",
+   138
+  ],
+  [
+   "EQ Aux B10 Q",
+   139
+  ],
+  [
+   "EQ Aux B11 Q",
+   140
+  ],
+  [
+   "EQ Aux B12 Q",
+   141
+  ],
+  [
+   "EQ Aux B1 Threshold",
+   142
+  ],
+  [
+   "EQ Aux B2 Threshold",
+   143
+  ],
+  [
+   "EQ Aux B3 Threshold",
+   144
+  ],
+  [
+   "EQ Aux B4 Threshold",
+   145
+  ],
+  [
+   "EQ Aux B5 Threshold",
+   146
+  ],
+  [
+   "EQ Aux B6 Threshold",
+   147
+  ],
+  [
+   "EQ Aux B7 Threshold",
+   148
+  ],
+  [
+   "EQ Aux B8 Threshold",
+   149
+  ],
+  [
+   "EQ Aux B9 Threshold",
+   150
+  ],
+  [
+   "EQ Aux B10 Threshold",
+   151
+  ],
+  [
+   "EQ Aux B11 Threshold",
+   152
+  ],
+  [
+   "EQ Aux B12 Threshold",
+   153
+  ],
+  [
+   "EQ Aux B1 Shape",
+   154
+  ],
+  [
+   "EQ Aux B2 Shape",
+   155
+  ],
+  [
+   "EQ Aux B3 Shape",
+   156
+  ],
+  [
+   "EQ Aux B4 Shape",
+   157
+  ],
+  [
+   "EQ Aux B5 Shape",
+   158
+  ],
+  [
+   "EQ Aux B6 Shape",
+   159
+  ],
+  [
+   "EQ Aux B7 Shape",
+   160
+  ],
+  [
+   "EQ Aux B8 Shape",
+   161
+  ],
+  [
+   "EQ Aux B9 Shape",
+   162
+  ],
+  [
+   "EQ Aux B10 Shape",
+   163
+  ],
+  [
+   "EQ Aux B11 Shape",
+   164
+  ],
+  [
+   "EQ Aux B12 Shape",
+   165
+  ],
+  [
+   "EQ Aux B1 Enable",
+   166
+  ],
+  [
+   "EQ Aux B2 Enable",
+   167
+  ],
+  [
+   "EQ Aux B3 Enable",
+   168
+  ],
+  [
+   "EQ Aux B4 Enable",
+   169
+  ],
+  [
+   "EQ Aux B5 Enable",
+   170
+  ],
+  [
+   "EQ Aux B6 Enable",
+   171
+  ],
+  [
+   "EQ Aux B7 Enable",
+   172
+  ],
+  [
+   "EQ Aux B8 Enable",
+   173
+  ],
+  [
+   "EQ Aux B9 Enable",
+   174
+  ],
+  [
+   "EQ Aux B10 Enable",
+   175
+  ],
+  [
+   "EQ Aux B11 Enable",
+   176
+  ],
+  [
+   "EQ Aux B12 Enable",
+   177
+  ],
+  [
+   "EQ Aux B1 Dyn Mode",
+   178
+  ],
+  [
+   "EQ Aux B2 Dyn Mode",
+   179
+  ],
+  [
+   "EQ Aux B3 Dyn Mode",
+   180
+  ],
+  [
+   "EQ Aux B4 Dyn Mode",
+   181
+  ],
+  [
+   "EQ Aux B5 Dyn Mode",
+   182
+  ],
+  [
+   "EQ Aux B6 Dyn Mode",
+   183
+  ],
+  [
+   "EQ Aux B7 Dyn Mode",
+   184
+  ],
+  [
+   "EQ Aux B8 Dyn Mode",
+   185
+  ],
+  [
+   "EQ Aux B9 Dyn Mode",
+   186
+  ],
+  [
+   "EQ Aux B10 Dyn Mode",
+   187
+  ],
+  [
+   "EQ Aux B11 Dyn Mode",
+   188
+  ],
+  [
+   "EQ Aux B12 Dyn Mode",
+   189
+  ],
+  [
+   "EQ Aux B1 is Static",
+   190
+  ],
+  [
+   "EQ Aux B2 is Static",
+   191
+  ],
+  [
+   "EQ Aux B3 is Static",
+   192
+  ],
+  [
+   "EQ Aux B4 is Static",
+   193
+  ],
+  [
+   "EQ Aux B5 is Static",
+   194
+  ],
+  [
+   "EQ Aux B6 is Static",
+   195
+  ],
+  [
+   "EQ Aux B7 is Static",
+   196
+  ],
+  [
+   "EQ Aux B8 is Static",
+   197
+  ],
+  [
+   "EQ Aux B9 is Static",
+   198
+  ],
+  [
+   "EQ Aux B10 is Static",
+   199
+  ],
+  [
+   "EQ Aux B11 is Static",
+   200
+  ],
+  [
+   "EQ Aux B12 is Static",
+   201
+  ],
+  [
+   "EQ Process LFE",
+   202
+  ],
+  [
+   "EQ Global Mix",
+   203
+  ],
+  [
+   "EQ Soft Sat",
+   204
+  ],
+  [
+   "EQ Delta",
+   205
+  ],
+  [
+   "Nectar Unmask Bypass",
+   206
+  ],
+  [
+   "Nectar Unmask Amount",
+   207
+  ],
+  [
+   "Nectar Unmask Enable Dynamics",
+   208
+  ],
+  [
+   "Nectar Unmask SC",
+   209
+  ]
+ ]
+}

@@ -1,0 +1,1901 @@
+{
+ "plugin": "Neutron 5",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A4E4E354E657574726F6E2035",
+ "plugin_version": "5.1.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 13:39:45",
+ "count": 471,
+ "plugin_parameter_count": 471,
+ "missing": [],
+ "probed": 659,
+ "loads": 33,
+ "seconds": 16.6,
+ "parameters": [
+  [
+   "Global Bypass",
+   0
+  ],
+  [
+   "Global Input Gain",
+   1
+  ],
+  [
+   "Global Output Gain",
+   2
+  ],
+  [
+   "Pan",
+   3
+  ],
+  [
+   "Width",
+   4
+  ],
+  [
+   "Sum to Mono",
+   5
+  ],
+  [
+   "Swap Channels",
+   6
+  ],
+  [
+   "Invert Phase",
+   7
+  ],
+  [
+   "Delay (L)",
+   8
+  ],
+  [
+   "Delay (R)",
+   9
+  ],
+  [
+   "SC Amount",
+   10
+  ],
+  [
+   "SC Tone",
+   11
+  ],
+  [
+   "SC Speed",
+   12
+  ],
+  [
+   "SC Target",
+   13
+  ],
+  [
+   "SC Action Region Low Freq",
+   14
+  ],
+  [
+   "SC Action Region High Freq",
+   15
+  ],
+  [
+   "SC Global Mix",
+   16
+  ],
+  [
+   "SC Process LFE",
+   17
+  ],
+  [
+   "SC Delta",
+   18
+  ],
+  [
+   "SC Aux Amount",
+   19
+  ],
+  [
+   "SC Aux Tone",
+   20
+  ],
+  [
+   "SC Aux Speed",
+   21
+  ],
+  [
+   "SC Aux Action Region Low Freq",
+   22
+  ],
+  [
+   "SC Aux Action Region High Freq",
+   23
+  ],
+  [
+   "C1 B1 Bypass",
+   24
+  ],
+  [
+   "C1 B1 Attack",
+   25
+  ],
+  [
+   "C1 B1 Ratio",
+   26
+  ],
+  [
+   "C1 B1 Release",
+   27
+  ],
+  [
+   "C1 B1 Knee",
+   28
+  ],
+  [
+   "C1 B1 Threshold",
+   29
+  ],
+  [
+   "C1 B1 Gain",
+   30
+  ],
+  [
+   "C1 B1 Mix",
+   31
+  ],
+  [
+   "C1 B2 Bypass",
+   32
+  ],
+  [
+   "C1 B2 Attack",
+   33
+  ],
+  [
+   "C1 B2 Ratio",
+   34
+  ],
+  [
+   "C1 B2 Release",
+   35
+  ],
+  [
+   "C1 B2 Knee",
+   36
+  ],
+  [
+   "C1 B2 Threshold",
+   37
+  ],
+  [
+   "C1 B2 Gain",
+   38
+  ],
+  [
+   "C1 B2 Mix",
+   39
+  ],
+  [
+   "C1 B3 Bypass",
+   40
+  ],
+  [
+   "C1 B3 Attack",
+   41
+  ],
+  [
+   "C1 B3 Ratio",
+   42
+  ],
+  [
+   "C1 B3 Release",
+   43
+  ],
+  [
+   "C1 B3 Knee",
+   44
+  ],
+  [
+   "C1 B3 Threshold",
+   45
+  ],
+  [
+   "C1 B3 Gain",
+   46
+  ],
+  [
+   "C1 B3 Mix",
+   47
+  ],
+  [
+   "C1 Level Detection Method",
+   48
+  ],
+  [
+   "C1 Auto Release",
+   49
+  ],
+  [
+   "C1 Auto Gain",
+   50
+  ],
+  [
+   "C1 Detection Filter HP Freq",
+   51
+  ],
+  [
+   "C1 Detection Filter HP Q",
+   52
+  ],
+  [
+   "C1 Detection Filter LP Freq",
+   53
+  ],
+  [
+   "C1 Detection Filter LP Q",
+   54
+  ],
+  [
+   "C1 Vintage Mode",
+   55
+  ],
+  [
+   "C1 Global Gain",
+   56
+  ],
+  [
+   "C1 Global Mix",
+   57
+  ],
+  [
+   "C1 Process LFE",
+   58
+  ],
+  [
+   "C1 B1 Punch Amount",
+   59
+  ],
+  [
+   "C1 B1 Punch Attack",
+   60
+  ],
+  [
+   "C1 B1 Punch Sustain",
+   61
+  ],
+  [
+   "C1 B1 Punch Makeup Gain",
+   62
+  ],
+  [
+   "C1 B2 Punch Amount",
+   63
+  ],
+  [
+   "C1 B2 Punch Attack",
+   64
+  ],
+  [
+   "C1 B2 Punch Sustain",
+   65
+  ],
+  [
+   "C1 B2 Punch Makeup Gain",
+   66
+  ],
+  [
+   "C1 B3 Punch Amount",
+   67
+  ],
+  [
+   "C1 B3 Punch Attack",
+   68
+  ],
+  [
+   "C1 B3 Punch Sustain",
+   69
+  ],
+  [
+   "C1 B3 Punch Makeup Gain",
+   70
+  ],
+  [
+   "C1 Processing Mode",
+   71
+  ],
+  [
+   "C1 Delta",
+   72
+  ],
+  [
+   "C2 B1 Bypass",
+   73
+  ],
+  [
+   "C2 B1 Attack",
+   74
+  ],
+  [
+   "C2 B1 Ratio",
+   75
+  ],
+  [
+   "C2 B1 Release",
+   76
+  ],
+  [
+   "C2 B1 Knee",
+   77
+  ],
+  [
+   "C2 B1 Threshold",
+   78
+  ],
+  [
+   "C2 B1 Gain",
+   79
+  ],
+  [
+   "C2 B1 Mix",
+   80
+  ],
+  [
+   "C2 B2 Bypass",
+   81
+  ],
+  [
+   "C2 B2 Attack",
+   82
+  ],
+  [
+   "C2 B2 Ratio",
+   83
+  ],
+  [
+   "C2 B2 Release",
+   84
+  ],
+  [
+   "C2 B2 Knee",
+   85
+  ],
+  [
+   "C2 B2 Threshold",
+   86
+  ],
+  [
+   "C2 B2 Gain",
+   87
+  ],
+  [
+   "C2 B2 Mix",
+   88
+  ],
+  [
+   "C2 B3 Bypass",
+   89
+  ],
+  [
+   "C2 B3 Attack",
+   90
+  ],
+  [
+   "C2 B3 Ratio",
+   91
+  ],
+  [
+   "C2 B3 Release",
+   92
+  ],
+  [
+   "C2 B3 Knee",
+   93
+  ],
+  [
+   "C2 B3 Threshold",
+   94
+  ],
+  [
+   "C2 B3 Gain",
+   95
+  ],
+  [
+   "C2 B3 Mix",
+   96
+  ],
+  [
+   "C2 Level Detection Method",
+   97
+  ],
+  [
+   "C2 Auto Release",
+   98
+  ],
+  [
+   "C2 Auto Gain",
+   99
+  ],
+  [
+   "C2 Detection Filter HP Freq",
+   100
+  ],
+  [
+   "C2 Detection Filter HP Q",
+   101
+  ],
+  [
+   "C2 Detection Filter LP Freq",
+   102
+  ],
+  [
+   "C2 Detection Filter LP Q",
+   103
+  ],
+  [
+   "C2 Vintage Mode",
+   104
+  ],
+  [
+   "C2 Global Gain",
+   105
+  ],
+  [
+   "C2 Global Mix",
+   106
+  ],
+  [
+   "C2 Process LFE",
+   107
+  ],
+  [
+   "C2 B1 Punch Amount",
+   108
+  ],
+  [
+   "C2 B1 Punch Attack",
+   109
+  ],
+  [
+   "C2 B1 Punch Sustain",
+   110
+  ],
+  [
+   "C2 B1 Punch Makeup Gain",
+   111
+  ],
+  [
+   "C2 B2 Punch Amount",
+   112
+  ],
+  [
+   "C2 B2 Punch Attack",
+   113
+  ],
+  [
+   "C2 B2 Punch Sustain",
+   114
+  ],
+  [
+   "C2 B2 Punch Makeup Gain",
+   115
+  ],
+  [
+   "C2 B3 Punch Amount",
+   116
+  ],
+  [
+   "C2 B3 Punch Attack",
+   117
+  ],
+  [
+   "C2 B3 Punch Sustain",
+   118
+  ],
+  [
+   "C2 B3 Punch Makeup Gain",
+   119
+  ],
+  [
+   "C2 Processing Mode",
+   120
+  ],
+  [
+   "C2 Delta",
+   121
+  ],
+  [
+   "EQ Stereo/Main B1 Frequency",
+   122
+  ],
+  [
+   "EQ Stereo/Main B2 Frequency",
+   123
+  ],
+  [
+   "EQ Stereo/Main B3 Frequency",
+   124
+  ],
+  [
+   "EQ Stereo/Main B4 Frequency",
+   125
+  ],
+  [
+   "EQ Stereo/Main B5 Frequency",
+   126
+  ],
+  [
+   "EQ Stereo/Main B6 Frequency",
+   127
+  ],
+  [
+   "EQ Stereo/Main B7 Frequency",
+   128
+  ],
+  [
+   "EQ Stereo/Main B8 Frequency",
+   129
+  ],
+  [
+   "EQ Stereo/Main B9 Frequency",
+   130
+  ],
+  [
+   "EQ Stereo/Main B10 Frequency",
+   131
+  ],
+  [
+   "EQ Stereo/Main B11 Frequency",
+   132
+  ],
+  [
+   "EQ Stereo/Main B12 Frequency",
+   133
+  ],
+  [
+   "EQ Stereo/Main B1 Gain",
+   134
+  ],
+  [
+   "EQ Stereo/Main B2 Gain",
+   135
+  ],
+  [
+   "EQ Stereo/Main B3 Gain",
+   136
+  ],
+  [
+   "EQ Stereo/Main B4 Gain",
+   137
+  ],
+  [
+   "EQ Stereo/Main B5 Gain",
+   138
+  ],
+  [
+   "EQ Stereo/Main B6 Gain",
+   139
+  ],
+  [
+   "EQ Stereo/Main B7 Gain",
+   140
+  ],
+  [
+   "EQ Stereo/Main B8 Gain",
+   141
+  ],
+  [
+   "EQ Stereo/Main B9 Gain",
+   142
+  ],
+  [
+   "EQ Stereo/Main B10 Gain",
+   143
+  ],
+  [
+   "EQ Stereo/Main B11 Gain",
+   144
+  ],
+  [
+   "EQ Stereo/Main B12 Gain",
+   145
+  ],
+  [
+   "EQ Stereo/Main B1 Q",
+   146
+  ],
+  [
+   "EQ Stereo/Main B2 Q",
+   147
+  ],
+  [
+   "EQ Stereo/Main B3 Q",
+   148
+  ],
+  [
+   "EQ Stereo/Main B4 Q",
+   149
+  ],
+  [
+   "EQ Stereo/Main B5 Q",
+   150
+  ],
+  [
+   "EQ Stereo/Main B6 Q",
+   151
+  ],
+  [
+   "EQ Stereo/Main B7 Q",
+   152
+  ],
+  [
+   "EQ Stereo/Main B8 Q",
+   153
+  ],
+  [
+   "EQ Stereo/Main B9 Q",
+   154
+  ],
+  [
+   "EQ Stereo/Main B10 Q",
+   155
+  ],
+  [
+   "EQ Stereo/Main B11 Q",
+   156
+  ],
+  [
+   "EQ Stereo/Main B12 Q",
+   157
+  ],
+  [
+   "EQ Stereo/Main B1 Threshold",
+   158
+  ],
+  [
+   "EQ Stereo/Main B2 Threshold",
+   159
+  ],
+  [
+   "EQ Stereo/Main B3 Threshold",
+   160
+  ],
+  [
+   "EQ Stereo/Main B4 Threshold",
+   161
+  ],
+  [
+   "EQ Stereo/Main B5 Threshold",
+   162
+  ],
+  [
+   "EQ Stereo/Main B6 Threshold",
+   163
+  ],
+  [
+   "EQ Stereo/Main B7 Threshold",
+   164
+  ],
+  [
+   "EQ Stereo/Main B8 Threshold",
+   165
+  ],
+  [
+   "EQ Stereo/Main B9 Threshold",
+   166
+  ],
+  [
+   "EQ Stereo/Main B10 Threshold",
+   167
+  ],
+  [
+   "EQ Stereo/Main B11 Threshold",
+   168
+  ],
+  [
+   "EQ Stereo/Main B12 Threshold",
+   169
+  ],
+  [
+   "EQ Stereo/Main B1 Shape",
+   170
+  ],
+  [
+   "EQ Stereo/Main B2 Shape",
+   171
+  ],
+  [
+   "EQ Stereo/Main B3 Shape",
+   172
+  ],
+  [
+   "EQ Stereo/Main B4 Shape",
+   173
+  ],
+  [
+   "EQ Stereo/Main B5 Shape",
+   174
+  ],
+  [
+   "EQ Stereo/Main B6 Shape",
+   175
+  ],
+  [
+   "EQ Stereo/Main B7 Shape",
+   176
+  ],
+  [
+   "EQ Stereo/Main B8 Shape",
+   177
+  ],
+  [
+   "EQ Stereo/Main B9 Shape",
+   178
+  ],
+  [
+   "EQ Stereo/Main B10 Shape",
+   179
+  ],
+  [
+   "EQ Stereo/Main B11 Shape",
+   180
+  ],
+  [
+   "EQ Stereo/Main B12 Shape",
+   181
+  ],
+  [
+   "EQ Stereo/Main B1 Enable",
+   182
+  ],
+  [
+   "EQ Stereo/Main B2 Enable",
+   183
+  ],
+  [
+   "EQ Stereo/Main B3 Enable",
+   184
+  ],
+  [
+   "EQ Stereo/Main B4 Enable",
+   185
+  ],
+  [
+   "EQ Stereo/Main B5 Enable",
+   186
+  ],
+  [
+   "EQ Stereo/Main B6 Enable",
+   187
+  ],
+  [
+   "EQ Stereo/Main B7 Enable",
+   188
+  ],
+  [
+   "EQ Stereo/Main B8 Enable",
+   189
+  ],
+  [
+   "EQ Stereo/Main B9 Enable",
+   190
+  ],
+  [
+   "EQ Stereo/Main B10 Enable",
+   191
+  ],
+  [
+   "EQ Stereo/Main B11 Enable",
+   192
+  ],
+  [
+   "EQ Stereo/Main B12 Enable",
+   193
+  ],
+  [
+   "EQ Stereo/Main B1 Dyn Mode",
+   194
+  ],
+  [
+   "EQ Stereo/Main B2 Dyn Mode",
+   195
+  ],
+  [
+   "EQ Stereo/Main B3 Dyn Mode",
+   196
+  ],
+  [
+   "EQ Stereo/Main B4 Dyn Mode",
+   197
+  ],
+  [
+   "EQ Stereo/Main B5 Dyn Mode",
+   198
+  ],
+  [
+   "EQ Stereo/Main B6 Dyn Mode",
+   199
+  ],
+  [
+   "EQ Stereo/Main B7 Dyn Mode",
+   200
+  ],
+  [
+   "EQ Stereo/Main B8 Dyn Mode",
+   201
+  ],
+  [
+   "EQ Stereo/Main B9 Dyn Mode",
+   202
+  ],
+  [
+   "EQ Stereo/Main B10 Dyn Mode",
+   203
+  ],
+  [
+   "EQ Stereo/Main B11 Dyn Mode",
+   204
+  ],
+  [
+   "EQ Stereo/Main B12 Dyn Mode",
+   205
+  ],
+  [
+   "EQ Stereo/Main B1 is Static",
+   206
+  ],
+  [
+   "EQ Stereo/Main B2 is Static",
+   207
+  ],
+  [
+   "EQ Stereo/Main B3 is Static",
+   208
+  ],
+  [
+   "EQ Stereo/Main B4 is Static",
+   209
+  ],
+  [
+   "EQ Stereo/Main B5 is Static",
+   210
+  ],
+  [
+   "EQ Stereo/Main B6 is Static",
+   211
+  ],
+  [
+   "EQ Stereo/Main B7 is Static",
+   212
+  ],
+  [
+   "EQ Stereo/Main B8 is Static",
+   213
+  ],
+  [
+   "EQ Stereo/Main B9 is Static",
+   214
+  ],
+  [
+   "EQ Stereo/Main B10 is Static",
+   215
+  ],
+  [
+   "EQ Stereo/Main B11 is Static",
+   216
+  ],
+  [
+   "EQ Stereo/Main B12 is Static",
+   217
+  ],
+  [
+   "EQ Aux B1 Frequency",
+   218
+  ],
+  [
+   "EQ Aux B2 Frequency",
+   219
+  ],
+  [
+   "EQ Aux B3 Frequency",
+   220
+  ],
+  [
+   "EQ Aux B4 Frequency",
+   221
+  ],
+  [
+   "EQ Aux B5 Frequency",
+   222
+  ],
+  [
+   "EQ Aux B6 Frequency",
+   223
+  ],
+  [
+   "EQ Aux B7 Frequency",
+   224
+  ],
+  [
+   "EQ Aux B8 Frequency",
+   225
+  ],
+  [
+   "EQ Aux B9 Frequency",
+   226
+  ],
+  [
+   "EQ Aux B10 Frequency",
+   227
+  ],
+  [
+   "EQ Aux B11 Frequency",
+   228
+  ],
+  [
+   "EQ Aux B12 Frequency",
+   229
+  ],
+  [
+   "EQ Aux B1 Gain",
+   230
+  ],
+  [
+   "EQ Aux B2 Gain",
+   231
+  ],
+  [
+   "EQ Aux B3 Gain",
+   232
+  ],
+  [
+   "EQ Aux B4 Gain",
+   233
+  ],
+  [
+   "EQ Aux B5 Gain",
+   234
+  ],
+  [
+   "EQ Aux B6 Gain",
+   235
+  ],
+  [
+   "EQ Aux B7 Gain",
+   236
+  ],
+  [
+   "EQ Aux B8 Gain",
+   237
+  ],
+  [
+   "EQ Aux B9 Gain",
+   238
+  ],
+  [
+   "EQ Aux B10 Gain",
+   239
+  ],
+  [
+   "EQ Aux B11 Gain",
+   240
+  ],
+  [
+   "EQ Aux B12 Gain",
+   241
+  ],
+  [
+   "EQ Aux B1 Q",
+   242
+  ],
+  [
+   "EQ Aux B2 Q",
+   243
+  ],
+  [
+   "EQ Aux B3 Q",
+   244
+  ],
+  [
+   "EQ Aux B4 Q",
+   245
+  ],
+  [
+   "EQ Aux B5 Q",
+   246
+  ],
+  [
+   "EQ Aux B6 Q",
+   247
+  ],
+  [
+   "EQ Aux B7 Q",
+   248
+  ],
+  [
+   "EQ Aux B8 Q",
+   249
+  ],
+  [
+   "EQ Aux B9 Q",
+   250
+  ],
+  [
+   "EQ Aux B10 Q",
+   251
+  ],
+  [
+   "EQ Aux B11 Q",
+   252
+  ],
+  [
+   "EQ Aux B12 Q",
+   253
+  ],
+  [
+   "EQ Aux B1 Threshold",
+   254
+  ],
+  [
+   "EQ Aux B2 Threshold",
+   255
+  ],
+  [
+   "EQ Aux B3 Threshold",
+   256
+  ],
+  [
+   "EQ Aux B4 Threshold",
+   257
+  ],
+  [
+   "EQ Aux B5 Threshold",
+   258
+  ],
+  [
+   "EQ Aux B6 Threshold",
+   259
+  ],
+  [
+   "EQ Aux B7 Threshold",
+   260
+  ],
+  [
+   "EQ Aux B8 Threshold",
+   261
+  ],
+  [
+   "EQ Aux B9 Threshold",
+   262
+  ],
+  [
+   "EQ Aux B10 Threshold",
+   263
+  ],
+  [
+   "EQ Aux B11 Threshold",
+   264
+  ],
+  [
+   "EQ Aux B12 Threshold",
+   265
+  ],
+  [
+   "EQ Aux B1 Shape",
+   266
+  ],
+  [
+   "EQ Aux B2 Shape",
+   267
+  ],
+  [
+   "EQ Aux B3 Shape",
+   268
+  ],
+  [
+   "EQ Aux B4 Shape",
+   269
+  ],
+  [
+   "EQ Aux B5 Shape",
+   270
+  ],
+  [
+   "EQ Aux B6 Shape",
+   271
+  ],
+  [
+   "EQ Aux B7 Shape",
+   272
+  ],
+  [
+   "EQ Aux B8 Shape",
+   273
+  ],
+  [
+   "EQ Aux B9 Shape",
+   274
+  ],
+  [
+   "EQ Aux B10 Shape",
+   275
+  ],
+  [
+   "EQ Aux B11 Shape",
+   276
+  ],
+  [
+   "EQ Aux B12 Shape",
+   277
+  ],
+  [
+   "EQ Aux B1 Enable",
+   278
+  ],
+  [
+   "EQ Aux B2 Enable",
+   279
+  ],
+  [
+   "EQ Aux B3 Enable",
+   280
+  ],
+  [
+   "EQ Aux B4 Enable",
+   281
+  ],
+  [
+   "EQ Aux B5 Enable",
+   282
+  ],
+  [
+   "EQ Aux B6 Enable",
+   283
+  ],
+  [
+   "EQ Aux B7 Enable",
+   284
+  ],
+  [
+   "EQ Aux B8 Enable",
+   285
+  ],
+  [
+   "EQ Aux B9 Enable",
+   286
+  ],
+  [
+   "EQ Aux B10 Enable",
+   287
+  ],
+  [
+   "EQ Aux B11 Enable",
+   288
+  ],
+  [
+   "EQ Aux B12 Enable",
+   289
+  ],
+  [
+   "EQ Aux B1 Dyn Mode",
+   290
+  ],
+  [
+   "EQ Aux B2 Dyn Mode",
+   291
+  ],
+  [
+   "EQ Aux B3 Dyn Mode",
+   292
+  ],
+  [
+   "EQ Aux B4 Dyn Mode",
+   293
+  ],
+  [
+   "EQ Aux B5 Dyn Mode",
+   294
+  ],
+  [
+   "EQ Aux B6 Dyn Mode",
+   295
+  ],
+  [
+   "EQ Aux B7 Dyn Mode",
+   296
+  ],
+  [
+   "EQ Aux B8 Dyn Mode",
+   297
+  ],
+  [
+   "EQ Aux B9 Dyn Mode",
+   298
+  ],
+  [
+   "EQ Aux B10 Dyn Mode",
+   299
+  ],
+  [
+   "EQ Aux B11 Dyn Mode",
+   300
+  ],
+  [
+   "EQ Aux B12 Dyn Mode",
+   301
+  ],
+  [
+   "EQ Aux B1 is Static",
+   302
+  ],
+  [
+   "EQ Aux B2 is Static",
+   303
+  ],
+  [
+   "EQ Aux B3 is Static",
+   304
+  ],
+  [
+   "EQ Aux B4 is Static",
+   305
+  ],
+  [
+   "EQ Aux B5 is Static",
+   306
+  ],
+  [
+   "EQ Aux B6 is Static",
+   307
+  ],
+  [
+   "EQ Aux B7 is Static",
+   308
+  ],
+  [
+   "EQ Aux B8 is Static",
+   309
+  ],
+  [
+   "EQ Aux B9 is Static",
+   310
+  ],
+  [
+   "EQ Aux B10 is Static",
+   311
+  ],
+  [
+   "EQ Aux B11 is Static",
+   312
+  ],
+  [
+   "EQ Aux B12 is Static",
+   313
+  ],
+  [
+   "EQ Process LFE",
+   314
+  ],
+  [
+   "EQ Global Mix",
+   315
+  ],
+  [
+   "EQ Soft Sat",
+   316
+  ],
+  [
+   "EQ Delta",
+   317
+  ],
+  [
+   "EXC B1 Bypass",
+   318
+  ],
+  [
+   "EXC B1 X",
+   319
+  ],
+  [
+   "EXC B1 Y",
+   320
+  ],
+  [
+   "EXC B1 Drive",
+   321
+  ],
+  [
+   "EXC B1 Blend",
+   322
+  ],
+  [
+   "EXC B2 Bypass",
+   323
+  ],
+  [
+   "EXC B2 X",
+   324
+  ],
+  [
+   "EXC B2 Y",
+   325
+  ],
+  [
+   "EXC B2 Drive",
+   326
+  ],
+  [
+   "EXC B2 Blend",
+   327
+  ],
+  [
+   "EXC B3 Bypass",
+   328
+  ],
+  [
+   "EXC B3 X",
+   329
+  ],
+  [
+   "EXC B3 Y",
+   330
+  ],
+  [
+   "EXC B3 Drive",
+   331
+  ],
+  [
+   "EXC B3 Blend",
+   332
+  ],
+  [
+   "EXC Post Filter Freq",
+   333
+  ],
+  [
+   "EXC Post Filter Gain",
+   334
+  ],
+  [
+   "EXC Global Filter Mode",
+   335
+  ],
+  [
+   "EXC Global Mix",
+   336
+  ],
+  [
+   "EXC Process LFE",
+   337
+  ],
+  [
+   "EXC B1 Trash Mode",
+   338
+  ],
+  [
+   "EXC B2 Trash Mode",
+   339
+  ],
+  [
+   "EXC B3 Trash Mode",
+   340
+  ],
+  [
+   "EXC Tame",
+   341
+  ],
+  [
+   "EXC Tone",
+   342
+  ],
+  [
+   "EXC Delta",
+   343
+  ],
+  [
+   "LIM Bypass",
+   344
+  ],
+  [
+   "LIM Mode",
+   345
+  ],
+  [
+   "LIM Ceiling",
+   346
+  ],
+  [
+   "LIM Style",
+   347
+  ],
+  [
+   "LIM Process LFE",
+   348
+  ],
+  [
+   "TS B1 Attack",
+   349
+  ],
+  [
+   "TS B1 Bypass",
+   350
+  ],
+  [
+   "TS B1 Contour",
+   351
+  ],
+  [
+   "TS B1 Sustain",
+   352
+  ],
+  [
+   "TS B2 Attack",
+   353
+  ],
+  [
+   "TS B2 Bypass",
+   354
+  ],
+  [
+   "TS B2 Contour",
+   355
+  ],
+  [
+   "TS B2 Sustain",
+   356
+  ],
+  [
+   "TS B3 Attack",
+   357
+  ],
+  [
+   "TS B3 Bypass",
+   358
+  ],
+  [
+   "TS B3 Contour",
+   359
+  ],
+  [
+   "TS B3 Sustain",
+   360
+  ],
+  [
+   "TS Global Mode",
+   361
+  ],
+  [
+   "TS Global Mix",
+   362
+  ],
+  [
+   "TS Process LFE",
+   363
+  ],
+  [
+   "TS Delta",
+   364
+  ],
+  [
+   "TS Aux B1 Attack",
+   365
+  ],
+  [
+   "TS Aux B1 Contour",
+   366
+  ],
+  [
+   "TS Aux B1 Sustain",
+   367
+  ],
+  [
+   "TS Aux B2 Attack",
+   368
+  ],
+  [
+   "TS Aux B2 Contour",
+   369
+  ],
+  [
+   "TS Aux B2 Sustain",
+   370
+  ],
+  [
+   "TS Aux B3 Attack",
+   371
+  ],
+  [
+   "TS Aux B3 Contour",
+   372
+  ],
+  [
+   "TS Aux B3 Sustain",
+   373
+  ],
+  [
+   "G1 B1 Bypass",
+   374
+  ],
+  [
+   "G1 B1 Attack",
+   375
+  ],
+  [
+   "G1 B1 Ratio",
+   376
+  ],
+  [
+   "G1 B1 Release",
+   377
+  ],
+  [
+   "G1 B1 Open",
+   378
+  ],
+  [
+   "G1 B1 Close",
+   379
+  ],
+  [
+   "G1 B1 Hold",
+   380
+  ],
+  [
+   "G1 B2 Bypass",
+   381
+  ],
+  [
+   "G1 B2 Attack",
+   382
+  ],
+  [
+   "G1 B2 Ratio",
+   383
+  ],
+  [
+   "G1 B2 Release",
+   384
+  ],
+  [
+   "G1 B2 Open",
+   385
+  ],
+  [
+   "G1 B2 Close",
+   386
+  ],
+  [
+   "G1 B2 Hold",
+   387
+  ],
+  [
+   "G1 B3 Bypass",
+   388
+  ],
+  [
+   "G1 B3 Attack",
+   389
+  ],
+  [
+   "G1 B3 Ratio",
+   390
+  ],
+  [
+   "G1 B3 Release",
+   391
+  ],
+  [
+   "G1 B3 Open",
+   392
+  ],
+  [
+   "G1 B3 Close",
+   393
+  ],
+  [
+   "G1 B3 Hold",
+   394
+  ],
+  [
+   "G1 SC Filter HP Freq",
+   395
+  ],
+  [
+   "G1 SC Filter HP Q",
+   396
+  ],
+  [
+   "G1 SC Filter LP Freq",
+   397
+  ],
+  [
+   "G1 SC Filter LP Q",
+   398
+  ],
+  [
+   "G1 Global Mix",
+   399
+  ],
+  [
+   "G1 Process LFE",
+   400
+  ],
+  [
+   "G1 Delta",
+   401
+  ],
+  [
+   "Nectar Unmask Bypass",
+   402
+  ],
+  [
+   "Nectar Unmask Amount",
+   403
+  ],
+  [
+   "Nectar Unmask Enable Dynamics",
+   404
+  ],
+  [
+   "Nectar Unmask SC",
+   405
+  ],
+  [
+   "Unmask Amount",
+   406
+  ],
+  [
+   "Unmask Sensitivity",
+   407
+  ],
+  [
+   "Unmask Attack",
+   408
+  ],
+  [
+   "Unmask Release",
+   409
+  ],
+  [
+   "Unmask Action Region Low Freq",
+   410
+  ],
+  [
+   "Unmask Action Region High Freq",
+   411
+  ],
+  [
+   "Unmask Global Mix",
+   412
+  ],
+  [
+   "Unmask Process LFE",
+   413
+  ],
+  [
+   "Unmask Delta",
+   414
+  ],
+  [
+   "Unmask Aux Amount",
+   415
+  ],
+  [
+   "Unmask Aux Sensitivity",
+   416
+  ],
+  [
+   "Unmask Aux Attack",
+   417
+  ],
+  [
+   "Unmask Aux Release",
+   418
+  ],
+  [
+   "Unmask Aux Action Region Low Freq",
+   419
+  ],
+  [
+   "Unmask Aux Action Region High Freq",
+   420
+  ],
+  [
+   "Phase Rotation",
+   421
+  ],
+  [
+   "Phase Delay",
+   422
+  ],
+  [
+   "Phase Global Mix",
+   423
+  ],
+  [
+   "Phase Process LFE",
+   424
+  ],
+  [
+   "Density B1 Bypass",
+   425
+  ],
+  [
+   "Density B2 Bypass",
+   426
+  ],
+  [
+   "Density B3 Bypass",
+   427
+  ],
+  [
+   "Density B1 Range",
+   428
+  ],
+  [
+   "Density B1 Ratio",
+   429
+  ],
+  [
+   "Density B1 Threshold",
+   430
+  ],
+  [
+   "Density B1 Speed",
+   431
+  ],
+  [
+   "Density B2 Range",
+   432
+  ],
+  [
+   "Density B2 Ratio",
+   433
+  ],
+  [
+   "Density B2 Threshold",
+   434
+  ],
+  [
+   "Density B2 Speed",
+   435
+  ],
+  [
+   "Density B3 Range",
+   436
+  ],
+  [
+   "Density B3 Ratio",
+   437
+  ],
+  [
+   "Density B3 Threshold",
+   438
+  ],
+  [
+   "Density B3 Speed",
+   439
+  ],
+  [
+   "Density Aux B1 Range",
+   440
+  ],
+  [
+   "Density Aux B1 Ratio",
+   441
+  ],
+  [
+   "Density Aux B1 Threshold",
+   442
+  ],
+  [
+   "Density Aux B1 Speed",
+   443
+  ],
+  [
+   "Density Aux B2 Range",
+   444
+  ],
+  [
+   "Density Aux B2 Ratio",
+   445
+  ],
+  [
+   "Density Aux B2 Threshold",
+   446
+  ],
+  [
+   "Density Aux B2 Speed",
+   447
+  ],
+  [
+   "Density Aux B3 Range",
+   448
+  ],
+  [
+   "Density Aux B3 Ratio",
+   449
+  ],
+  [
+   "Density Aux B3 Threshold",
+   450
+  ],
+  [
+   "Density Aux B3 Speed",
+   451
+  ],
+  [
+   "Density Global Mix",
+   452
+  ],
+  [
+   "Density Process LFE",
+   453
+  ],
+  [
+   "Clipper Global Mix",
+   454
+  ],
+  [
+   "Clipper Process LFE",
+   455
+  ],
+  [
+   "Clipper B1 Bypass",
+   456
+  ],
+  [
+   "Clipper B1 Softclip Boost",
+   457
+  ],
+  [
+   "Clipper B1 Threshold",
+   458
+  ],
+  [
+   "Clipper B2 Bypass",
+   459
+  ],
+  [
+   "Clipper B2 Softclip Boost",
+   460
+  ],
+  [
+   "Clipper B2 Threshold",
+   461
+  ],
+  [
+   "Clipper B3 Bypass",
+   462
+  ],
+  [
+   "Clipper B3 Softclip Boost",
+   463
+  ],
+  [
+   "Clipper B3 Threshold",
+   464
+  ],
+  [
+   "Clipper Aux B1 Softclip Boost",
+   465
+  ],
+  [
+   "Clipper Aux B1 Threshold",
+   466
+  ],
+  [
+   "Clipper Aux B2 Softclip Boost",
+   467
+  ],
+  [
+   "Clipper Aux B2 Threshold",
+   468
+  ],
+  [
+   "Clipper Aux B3 Softclip Boost",
+   469
+  ],
+  [
+   "Clipper Aux B3 Threshold",
+   470
+  ]
+ ]
+}

@@ -17,8 +17,10 @@ from ultimate_ableton_mcp.ears import (
     capture_ableton_wasapi,
     check_cloud_audio_allowed,
     check_track_sanity,
+    compare_to_reference,
     critique_mix,
     detect_stem_masking,
+    estimate_key_and_bpm,
     hear_diff,
     list_capture_backends,
     load_audio_file,
@@ -26,6 +28,13 @@ from ultimate_ableton_mcp.ears import (
     psychoacoustic_profile,
     render_spectrogram_b64,
     simulate_translation,
+)
+from ultimate_ableton_mcp.ecosystem import (
+    CONTROL_SURFACE_PROFILES,
+    PRODUCER_ROLES,
+    check_optional_modality,
+    probe_extensions_sdk,
+    search_producer_kb,
 )
 from ultimate_ableton_mcp.graph import query_graph
 from ultimate_ableton_mcp.memory import TasteStore
@@ -42,17 +51,35 @@ from ultimate_ableton_mcp.music import (
     generate_bassline,
     generate_chord_progression,
     generate_drum_pattern,
+    get_genre_blueprint,
     humanize_notes,
+    invert_notes,
     list_device_chains,
+    list_live12_synth_presets,
+    ornament_notes,
+    quantize_notes,
+    read_midi_file,
+    retrograde_notes,
+    strum_notes,
+    transpose_notes,
+    velocity_curve,
+    write_midi_file,
 )
 from ultimate_ableton_mcp.offline import (
+    build_plugin_rack_from_map,
     diff_als,
     edit_vital_preset,
+    inspect_extra_preset,
     inspect_preset_file,
     lint_als,
+    list_shipped_plugin_maps,
+    load_midi_cc_map,
     load_shipped_plugin_map,
+    patch_als_safe,
     scan_installed_vst3s,
+    search_local_samples,
     summarize_als,
+    write_m4l_telemetry_patch,
     write_plugin_rack_adg,
 )
 
@@ -521,6 +548,223 @@ def create_server(settings: Settings | None = None, client: AbletonBridgeClient 
         def ableton_ui_hotkey(action: str, dry_run: bool = False) -> dict[str, Any]:
             """Opt-in Windows hotkey bridge (requires ULTIMATE_ABLETON_ENABLE_UI_BRIDGE=1) for group_tracks, save_set, export_audio_dialog, toggle_browser, toggle_view."""
             return send_ableton_hotkey(action, dry_run=dry_run)
+
+        # --- v0.3.0 P0/P1/P2 Consolidated Tools (full profile) ---
+        @mcp.tool(annotations=RO)
+        def list_plugin_maps() -> dict[str, Any]:
+            """List all 45 bundled MIT VST3 parameter maps and 100 MIDI CC synth maps."""
+            return list_shipped_plugin_maps()
+
+        @mcp.tool(annotations=RW)
+        def expose_plugin_rack(plugin: str, output_path: str, param_query: str = "", rack_type: str = "auto", max_params: int = 128) -> dict[str, Any]:
+            """Build an .adg rack exposing up to 128 parameters from any bundled VST3 map (Pro-Q 4, Serum 2, ShaperBox 3, Ozone 12, ...)."""
+            return build_plugin_rack_from_map(plugin, Path(output_path), param_query=param_query, rack_type=rack_type, max_params=max_params)
+
+        @mcp.tool(annotations=RO)
+        def lookup_midi_cc_map(plugin: str) -> dict[str, Any]:
+            """Query bundled MIT MIDI CC maps for 100 synths/samplers (Kontakt 8, Arturia V, Massive X, ...)."""
+            res = load_midi_cc_map(plugin)
+            return {"found": res is not None, "plugin": plugin, "map": res}
+
+        @mcp.tool(annotations=RW)
+        def audio_clip_control(track_id: str, scene_index: int = 0, action: str = "get", updates: dict[str, Any] | None = None) -> dict[str, Any]:
+            """Get/set audio clip warping, warp_mode, gain_db, pitch_coarse/fine, ram_mode, markers, and warp markers."""
+            payload: dict[str, Any] = {"track_id": track_id, "scene_index": scene_index, "action": action}
+            if updates:
+                payload.update(updates)
+            return bridge.call("audio_clip_props", payload)
+
+        @mcp.tool(annotations=RW)
+        def duplicate_object(kind: str, track_id: str | None = None, scene_index: int = 0, target_scene_index: int = 1) -> dict[str, Any]:
+            """Duplicate a track, scene, or session clip."""
+            payload: dict[str, Any] = {"kind": kind, "scene_index": scene_index, "target_scene_index": target_scene_index}
+            if track_id:
+                payload["track_id"] = track_id
+            return bridge.call("duplicate_object", payload)
+
+        @mcp.tool(annotations=RW)
+        def set_color(target: str, color_index: int, track_id: str | None = None, scene_index: int = 0) -> dict[str, Any]:
+            """Set Ableton color_index (0..69) on a track, clip, or scene (reports undo_excluded)."""
+            payload: dict[str, Any] = {"target": target, "color_index": color_index, "scene_index": scene_index}
+            if track_id:
+                payload["track_id"] = track_id
+            return bridge.call("set_color", payload)
+
+        @mcp.tool(annotations=RW)
+        def clip_follow_actions(track_id: str, scene_index: int = 0, action: str = "get", updates: dict[str, Any] | None = None) -> dict[str, Any]:
+            """Read or configure clip launch_mode, legato, launch_quantization, and follow actions."""
+            payload: dict[str, Any] = {"track_id": track_id, "scene_index": scene_index, "action": action}
+            if updates:
+                payload.update(updates)
+            return bridge.call("follow_actions", payload)
+
+        @mcp.tool(annotations=RW)
+        def session_control(action: str = "status", updates: dict[str, Any] | None = None) -> dict[str, Any]:
+            """Native Live undo/redo, metronome, tap_tempo, nudge, session_record, arrangement_overdub, punch, re_enable_automation."""
+            payload: dict[str, Any] = {"action": action}
+            if updates:
+                payload.update(updates)
+            return bridge.call("session_control", payload)
+
+        @mcp.tool(annotations=RW)
+        def scene_properties(scene_index: int, action: str = "get", updates: dict[str, Any] | None = None) -> dict[str, Any]:
+            """Read/set Live 11-12 scene tempo, time signature, name, and color."""
+            payload: dict[str, Any] = {"scene_index": scene_index, "action": action}
+            if updates:
+                payload.update(updates)
+            return bridge.call("scene_props", payload)
+
+        @mcp.tool(annotations=RW)
+        def quantization_control(action: str = "get", track_id: str | None = None, scene_index: int = 0, quantization_grid: int = 5, strength: float = 1.0, clip_trigger_quantization: int | None = None, midi_recording_quantization: int | None = None, swing_amount: float | None = None) -> dict[str, Any]:
+            """Read/set global trigger/record quantization, swing_amount, or quantize a clip."""
+            payload: dict[str, Any] = {"action": action, "scene_index": scene_index, "quantization_grid": quantization_grid, "strength": strength}
+            if track_id:
+                payload["track_id"] = track_id
+            if clip_trigger_quantization is not None:
+                payload["clip_trigger_quantization"] = clip_trigger_quantization
+            if midi_recording_quantization is not None:
+                payload["midi_recording_quantization"] = midi_recording_quantization
+            if swing_amount is not None:
+                payload["swing_amount"] = swing_amount
+            return bridge.call("quantization", payload)
+
+        @mcp.tool(annotations=RW)
+        def device_snapshot(action: str, name: str = "", track_id: str = "", device_index: int = 0, alpha: float = 0.5) -> dict[str, Any]:
+            """Save, list, diff, restore, delete, or morph (alpha 0..1) device parameter snapshots inside the Live Set."""
+            return bridge.call("device_snapshot", {"action": action, "name": name, "track_id": track_id, "device_index": device_index, "alpha": alpha})
+
+        @mcp.tool(annotations=RW)
+        def return_tracks_control(action: str = "list", return_index: int = 0, name: str = "", track_id: str = "", send_index: int = 0, send_db: float = -12.0) -> dict[str, Any]:
+            """List/create/delete/rename Return tracks and set track sends in dB."""
+            return bridge.call("return_tracks", {"action": action, "return_index": return_index, "name": name, "track_id": track_id, "send_index": send_index, "send_db": send_db})
+
+        @mcp.tool(annotations=RW)
+        def track_sub_routing(track_id: str, action: str = "get", updates: dict[str, Any] | None = None) -> dict[str, Any]:
+            """Read/set sub-routing channels, track_delay_ms, crossfade_assign (A/none/B), fold_state, and live peak meters."""
+            payload: dict[str, Any] = {"track_id": track_id, "action": action}
+            if updates:
+                payload.update(updates)
+            return bridge.call("track_sub_routing", payload)
+
+        @mcp.tool(annotations=RW)
+        def groove_and_scale(domain: str, action: str = "get", updates: dict[str, Any] | None = None) -> dict[str, Any]:
+            """Control Groove Pool ('groove'), Live 12 Song Scale ('scale'), Cue Points ('cues'), Simpler ('simpler'), Macro Variations ('macros'), Chain Selector ('chain'), or Browser Preview ('preview')."""
+            cmd_map = {
+                "groove": "groove_pool",
+                "scale": "song_scale",
+                "cues": "cue_points",
+                "simpler": "simpler_control",
+                "macros": "macro_variations",
+                "chain": "chain_selector",
+                "preview": "browser_preview",
+            }
+            if domain not in cmd_map:
+                raise ValueError(f"Unknown domain '{domain}'. Use one of {sorted(cmd_map)}")
+            payload: dict[str, Any] = {"action": action}
+            if updates:
+                payload.update(updates)
+            return bridge.call(cmd_map[domain], payload)
+
+        @mcp.tool(annotations=RW)
+        def clip_edit_and_import(op: str, track_id: str, scene_index: int = 0, file_path: str = "", semitones: int = 0) -> dict[str, Any]:
+            """Perform crop, duplicate_loop, clear_all_envelopes, transpose, or import_audio into a session clip slot."""
+            if op == "import_audio":
+                return bridge.call("import_audio_clip", {"track_id": track_id, "scene_index": scene_index, "file_path": file_path})
+            return bridge.call("clip_edit_ops", {"track_id": track_id, "scene_index": scene_index, "op": op, "semitones": semitones})
+
+        @mcp.tool(annotations=RW)
+        def lom_write_safe(kind: str, path: str, target: str, value: Any = None, args: list[Any] | None = None) -> dict[str, Any]:
+            """Allowlisted LOM property write ('set') or method call ('call') with read-back. Zero arbitrary exec()."""
+            if kind == "set":
+                return bridge.call("lom_set", {"path": path, "property": target, "value": value})
+            if kind == "call":
+                return bridge.call("lom_call", {"path": path, "method": target, "args": args or []})
+            raise ValueError("kind must be 'set' or 'call'")
+
+        @mcp.tool(annotations=RO)
+        def transform_midi_notation(notation: str, transform: str, amount: float = 0.0) -> dict[str, Any]:
+            """Apply strum, invert, retrograde, ornament, quantize, transpose, or velocity_curve to bar|beat MIDI notation."""
+            notes = decode_clip_notation(notation)
+            if transform == "strum":
+                out = strum_notes(notes, spread_beats=amount or 0.06)
+            elif transform == "invert":
+                out = invert_notes(notes, axis_pitch=int(amount) if amount else None)
+            elif transform == "retrograde":
+                out = retrograde_notes(notes, total_beats=amount or None)
+            elif transform == "ornament":
+                out = ornament_notes(notes)
+            elif transform == "quantize":
+                out = quantize_notes(notes, grid_beats=amount or 0.25)
+            elif transform == "transpose":
+                out = transpose_notes(notes, int(amount))
+            elif transform == "velocity_curve":
+                out = velocity_curve(notes, start_vel=55.0, end_vel=amount or 115.0)
+            else:
+                raise ValueError("Unknown transform")
+            return {"transform": transform, "note_count": len(out), "notation": encode_clip_notation(out), "notes": out}
+
+        @mcp.tool(annotations=RW)
+        def midi_file_codec(action: str, path: str, notation: str = "", bpm: float = 120.0) -> dict[str, Any]:
+            """Read or write Standard MIDI Files (.mid) using stdlib only."""
+            if action == "read":
+                data = read_midi_file(Path(path))
+                data["notation"] = encode_clip_notation(data["notes"])
+                return data
+            if action == "write":
+                notes = decode_clip_notation(notation)
+                out = write_midi_file(Path(path), notes, bpm=bpm)
+                return {"written": str(out), "note_count": len(notes), "bpm": bpm}
+            raise ValueError("action must be 'read' or 'write'")
+
+        @mcp.tool(annotations=RO)
+        def search_samples(query: str = "", category: str = "", max_results: int = 30) -> dict[str, Any]:
+            """Search local audio sample libraries (.wav/.aif/.flac/.mp3/.ogg)."""
+            items = search_local_samples(query=query, category=category, max_results=max_results)
+            return {"count": len(items), "samples": items}
+
+        @mcp.tool(annotations=RO)
+        def compare_reference_audio(mix_path: str, reference_path: str) -> dict[str, Any]:
+            """Compare mix WAV/FLAC against a reference track (LUFS, crest, width, sub-phase, and EQ Eight correction moves)."""
+            mix_a, mix_sr = load_audio_file(Path(mix_path))
+            ref_a, ref_sr = load_audio_file(Path(reference_path))
+            return compare_to_reference(mix_a, mix_sr, ref_a, ref_sr)
+
+        @mcp.tool(annotations=RO)
+        def detect_audio_key_bpm(path: str) -> dict[str, Any]:
+            """Estimate musical key and BPM from an audio file using pure numpy/scipy chroma & onset autocorrelation."""
+            arr, sr = load_audio_file(Path(path))
+            return estimate_key_and_bpm(arr, sr)
+
+        @mcp.tool(annotations=RO)
+        def genre_and_kb(action: str = "search", query: str = "", genre: str = "house") -> dict[str, Any]:
+            """Query genre blueprints (8 styles), Live 12 synth presets, hardware profiles, producer roles, or local BM25 KB."""
+            if action == "genre":
+                return get_genre_blueprint(genre)
+            if action == "synths":
+                return list_live12_synth_presets()
+            if action == "hardware":
+                return CONTROL_SURFACE_PROFILES
+            if action == "roles":
+                return PRODUCER_ROLES
+            if action == "sdk":
+                return probe_extensions_sdk()
+            if action == "modality":
+                return check_optional_modality(query or "voice")
+            return {"results": search_producer_kb(query)}
+
+        @mcp.tool(annotations=RW)
+        def offline_ecosystem(action: str, path: str, output_path: str = "", tempo: float | None = None) -> dict[str, Any]:
+            """Inspect .adv/.alc/.fxp/.fxb/.nksf/.h2p presets, patch .als safely to a new file, or generate an M4L .maxpat telemetry tap."""
+            if action == "inspect_extra":
+                return inspect_extra_preset(Path(path))
+            if action == "patch_als":
+                if not output_path:
+                    raise ValueError("output_path required for patch_als")
+                return patch_als_safe(Path(path), Path(output_path), tempo=tempo)
+            if action == "m4l_tap":
+                out = write_m4l_telemetry_patch(Path(path))
+                return {"written": str(out)}
+            raise ValueError("action must be inspect_extra, patch_als, or m4l_tap")
 
     @mcp.prompt()
     def mix_and_verify(target_lufs: float = -14.0) -> str:

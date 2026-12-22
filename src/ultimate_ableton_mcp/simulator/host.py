@@ -43,7 +43,33 @@ class FakeMixer:
     volume: FakeParameter = field(default_factory=lambda: FakeParameter("Track Volume", 0.85, 0.0, 1.0))
     panning: FakeParameter = field(default_factory=lambda: FakeParameter("Track Panning", 0.0, -1.0, 1.0))
     crossfader: FakeParameter = field(default_factory=lambda: FakeParameter("Crossfader", 0.0, -1.0, 1.0))
+    crossfade_assign: int = 1
+    track_delay: FakeParameter = field(default_factory=lambda: FakeParameter("Track Delay", 0.0, -1000.0, 1000.0))
     sends: list[FakeParameter] = field(default_factory=lambda: [FakeParameter("Send A", 0.0), FakeParameter("Send B", 0.0)])
+
+
+@dataclass
+class FakeSample:
+    file_path: str = ""
+    slices: list[int] = field(default_factory=list)
+
+    def insert_slice(self, sample_time: int) -> None:
+        if sample_time not in self.slices:
+            self.slices.append(int(sample_time))
+            self.slices.sort()
+
+    def clear_slices(self) -> None:
+        self.slices.clear()
+
+
+@dataclass
+class FakeGroove:
+    name: str
+
+
+@dataclass
+class FakeGroovePool:
+    grooves: list[FakeGroove] = field(default_factory=lambda: [FakeGroove("Swing 16ths 54"), FakeGroove("MPC 60 58")])
 
 
 @dataclass
@@ -51,6 +77,11 @@ class FakeChain:
     name: str
     mute: bool = False
     solo: bool = False
+    in_note_min: int = 0
+    in_note_max: int = 127
+    out_note_min: int = 60
+    vel_min: int = 1
+    vel_max: int = 127
     devices: list[FakeDevice] = field(default_factory=list)
     mixer_device: FakeMixer = field(default_factory=FakeMixer)
 
@@ -74,7 +105,33 @@ class FakeDevice:
     available_input_routing_types: list[FakeRoutingType] = field(default_factory=list)
     input_routing_type: FakeRoutingType | None = None
     is_window_visible: bool = False
+    playback_mode: int = 0
+    sample: FakeSample | None = None
+    variation_count: int = 0
+    selected_variation_index: int = -1
+    _variations: list[list[float]] = field(default_factory=list)
     _live_ptr: int = 0
+
+    def store_variation(self) -> None:
+        self._variations.append([p.value for p in self.parameters])
+        self.variation_count = len(self._variations)
+        self.selected_variation_index = self.variation_count - 1
+
+    def recall_selected_variation(self) -> None:
+        if 0 <= self.selected_variation_index < len(self._variations):
+            for p, v in zip(self.parameters, self._variations[self.selected_variation_index], strict=False):
+                p.value = v
+
+    def delete_selected_variation(self) -> None:
+        if 0 <= self.selected_variation_index < len(self._variations):
+            self._variations.pop(self.selected_variation_index)
+            self.variation_count = len(self._variations)
+            self.selected_variation_index = self.variation_count - 1
+
+    def randomize_macros(self) -> None:
+        for i, p in enumerate(self.parameters):
+            if "macro" in p.name.lower():
+                p.value = max(p.min, min(p.max, p.min + ((i * 37 + 19) % 100) / 100.0 * (p.max - p.min)))
 
 
 @dataclass
@@ -90,6 +147,7 @@ class FakeBrowserItem:
 class FakeBrowser:
     def __init__(self, song: FakeSong):
         self._song = song
+        self._previewing: str | None = None
         self.instruments = FakeBrowserItem("Instruments", "cat:instruments", is_loadable=False, is_device=False, is_folder=True, children=[
             FakeBrowserItem("Operator", "live://instruments/Operator"),
             FakeBrowserItem("Wavetable", "live://instruments/Wavetable"),
@@ -173,6 +231,16 @@ class FakeBrowser:
         track = self._song.view.selected_track
         track.devices.append(self._make_device(item.name))
 
+    def preview_item(self, item: FakeBrowserItem) -> None:
+        self._previewing = item.name
+
+    def stop_preview(self) -> None:
+        self._previewing = None
+
+    @property
+    def colors(self) -> list[FakeBrowserItem]:
+        return [FakeBrowserItem("Favorites", "color:red", is_loadable=False, is_folder=True)]
+
 
 @dataclass
 class FakeEnvelope:
@@ -193,10 +261,65 @@ class FakeClip:
     end_marker: float = 4.0
     start_time: float = 0.0
     is_midi_clip: bool = True
+    is_audio_clip: bool = False
+    warping: bool = False
+    warp_mode: int = 0
+    warp_markers: list[dict[str, float]] = field(default_factory=list)
+    gain: float = 0.4
+    pitch_coarse: int = 0
+    pitch_fine: int = 0
+    ram_mode: bool = False
+    color_index: int = 0
+    launch_mode: int = 0
+    launch_quantization: int = 0
+    legato: bool = False
+    velocity_amount: float = 0.0
+    follow_action_enabled: bool = False
+    follow_action_time: float = 4.0
+    follow_action_a: int = 0
+    follow_action_b: int = 0
+    follow_action_chance_a: float = 1.0
+    follow_action_chance_b: float = 0.0
+    groove: FakeGroove | None = None
     notes: list[dict[str, Any]] = field(default_factory=list)
     _next_note_id: int = 1
     _live_ptr: int = 0
     _envelopes: dict[int, FakeEnvelope] = field(default_factory=dict)
+
+    def add_warp_marker(self, marker: dict[str, float]) -> None:
+        self.warp_markers.append({"beat_time": float(marker["beat_time"]), "sample_time": float(marker["sample_time"])})
+
+    def remove_warp_marker(self, beat_time: float) -> None:
+        self.warp_markers = [m for m in self.warp_markers if abs(m["beat_time"] - beat_time) > 1e-4]
+
+    def quantize(self, grid: int, strength: float) -> None:
+        step = {1: 4.0, 2: 2.0, 3: 1.0, 4: 0.5, 5: 0.25, 6: 0.125}.get(grid, 0.25)
+        for n in self.notes:
+            st = float(n["start_time"])
+            snapped = round(st / step) * step
+            n["start_time"] = round(st + (snapped - st) * strength, 6)
+
+    def crop(self) -> None:
+        self.length = max(0.25, self.loop_end - self.loop_start)
+        self.start_marker = 0.0
+        self.end_marker = self.length
+
+    def duplicate_loop(self) -> None:
+        span = max(0.25, self.loop_end - self.loop_start)
+        cloned = []
+        for n in self.notes:
+            nc = dict(n)
+            nc["note_id"] = self._next_note_id
+            self._next_note_id += 1
+            nc["start_time"] = float(n["start_time"]) + span
+            cloned.append(nc)
+        self.notes.extend(cloned)
+        self.loop_end += span
+        self.end_marker = self.loop_end
+        self.length = max(self.length, self.loop_end)
+
+    def clear_all_envelopes(self) -> None:
+        self._envelopes.clear()
 
     def get_all_notes_extended(self) -> list[dict[str, Any]]:
         return [dict(n) for n in self.notes]
@@ -247,6 +370,10 @@ class FakeClipSlot:
     clip: FakeClip | None = None
     _host_alloc_id: Any = None
 
+    def __deepcopy__(self, memo: dict[int, Any]) -> FakeClipSlot:
+        # Keep the allocator callback without recursing into FakeSong._undo_stack.
+        return FakeClipSlot(clip=copy.deepcopy(self.clip, memo), _host_alloc_id=self._host_alloc_id)
+
     @property
     def has_clip(self) -> bool:
         return self.clip is not None
@@ -254,6 +381,18 @@ class FakeClipSlot:
     def create_clip(self, length: float) -> None:
         ptr = self._host_alloc_id() if self._host_alloc_id else 0
         self.clip = FakeClip(length=length, loop_end=length, end_marker=length, _live_ptr=ptr)
+
+    def create_audio_clip(self, file_path: str) -> None:
+        ptr = self._host_alloc_id() if self._host_alloc_id else 0
+        self.clip = FakeClip(name=file_path.replace("\\", "/").rsplit("/", 1)[-1], is_midi_clip=False, is_audio_clip=True, warping=True, length=4.0, loop_end=4.0, end_marker=4.0, _live_ptr=ptr)
+
+    def duplicate_clip_to(self, target_slot: FakeClipSlot) -> None:
+        if self.clip is None:
+            raise ValueError("Empty slot")
+        cloned = copy.deepcopy(self.clip)
+        if self._host_alloc_id:
+            cloned._live_ptr = self._host_alloc_id()
+        target_slot.clip = cloned
 
 
 @dataclass
@@ -271,8 +410,16 @@ class FakeTrack:
     arrangement_clips: list[FakeClip] = field(default_factory=list)
     available_input_routing_types: list[FakeRoutingType] = field(default_factory=lambda: [FakeRoutingType("All Ins"), FakeRoutingType("Resampling"), FakeRoutingType("Ext. In")])
     available_output_routing_types: list[FakeRoutingType] = field(default_factory=lambda: [FakeRoutingType("Main"), FakeRoutingType("Sends Only")])
+    available_input_routing_channels: list[FakeRoutingType] = field(default_factory=lambda: [FakeRoutingType("1/2"), FakeRoutingType("3/4")])
+    available_output_routing_channels: list[FakeRoutingType] = field(default_factory=lambda: [FakeRoutingType("1/2"), FakeRoutingType("Master")])
     input_routing_type: FakeRoutingType = field(default_factory=lambda: FakeRoutingType("All Ins"))
     output_routing_type: FakeRoutingType = field(default_factory=lambda: FakeRoutingType("Main"))
+    input_routing_channel: FakeRoutingType = field(default_factory=lambda: FakeRoutingType("1/2"))
+    output_routing_channel: FakeRoutingType = field(default_factory=lambda: FakeRoutingType("1/2"))
+    color_index: int = 0
+    is_foldable: bool = True
+    is_grouped: bool = False
+    fold_state: bool = False
     current_monitoring_state: int = 1
     _live_ptr: int = 0
 
@@ -293,6 +440,12 @@ class FakeTrack:
 class FakeScene:
     name: str = ""
     fired: bool = False
+    tempo: float = 0.0
+    tempo_enabled: bool = False
+    time_signature_numerator: int = 4
+    time_signature_denominator: int = 4
+    time_signature_enabled: bool = False
+    color_index: int = 0
 
     def fire(self) -> None:
         self.fired = True
@@ -333,6 +486,15 @@ class FakeSong:
         self.root_note = 0
         self.scale_name = "Minor"
         self.groove_amount = 0.0
+        self.groove_pool = FakeGroovePool()
+        self.clip_trigger_quantization = 4
+        self.midi_recording_quantization = 5
+        self.swing_amount = 0.0
+        self.arrangement_overdub = False
+        self.punch_in = False
+        self.punch_out = False
+        self.nudge_up = False
+        self.nudge_down = False
         self.metronome = False
         self.loop = False
         self.loop_start = 0.0
@@ -355,7 +517,7 @@ class FakeSong:
                 name="Drum Rack",
                 class_name="DrumGroupDevice",
                 parameters=[FakeParameter("Device On", 1.0), FakeParameter("Macro 1", 0.5, 0.0, 127.0)],
-                chains=[FakeChain("Kick", devices=[FakeDevice("Simpler", "OriginalSimpler")])],
+                chains=[FakeChain("Kick", devices=[FakeDevice("Simpler", "OriginalSimpler", sample=FakeSample("kick.wav"))])],
                 drum_pads=[FakeDrumPad(36, "Kick", chains=[FakeChain("Kick")]), FakeDrumPad(38, "Snare", chains=[FakeChain("Snare")])],
                 _live_ptr=self._alloc_id(),
             )
@@ -431,6 +593,42 @@ class FakeSong:
                 return
         self.cue_points.append(FakeCuePoint(name="", time=self.current_song_time))
 
+    def duplicate_track(self, index: int) -> None:
+        cloned = copy.deepcopy(self.tracks[index])
+        cloned._live_ptr = self._alloc_id()
+        cloned.name = f"{cloned.name} Copy"
+        self.tracks.insert(index + 1, cloned)
+
+    def duplicate_scene(self, index: int) -> None:
+        self.scenes.insert(index + 1, copy.deepcopy(self.scenes[index]))
+        for t in self.tracks:
+            if index < len(t.clip_slots):
+                t.clip_slots.insert(index + 1, copy.deepcopy(t.clip_slots[index]))
+
+    def create_return_track(self) -> None:
+        self.return_tracks.append(FakeTrack(name=f"Return {chr(65 + len(self.return_tracks))}", has_midi_input=False, _live_ptr=self._alloc_id()))
+
+    def delete_return_track(self, index: int) -> None:
+        self.return_tracks.pop(index)
+
+    def tap_tempo(self) -> None:
+        self.tempo = round(self.tempo + 1.0, 1)
+
+    def re_enable_automation(self) -> None:
+        return None
+
+    def jump_to_next_cue(self) -> None:
+        for c in sorted(self.cue_points, key=lambda x: x.time):
+            if c.time > self.current_song_time + 1e-4:
+                self.current_song_time = c.time
+                return
+
+    def jump_to_prev_cue(self) -> None:
+        for c in sorted(self.cue_points, key=lambda x: x.time, reverse=True):
+            if c.time < self.current_song_time - 1e-4:
+                self.current_song_time = c.time
+                return
+
     def create_scene(self, index: int = -1) -> None:
         s = FakeScene(f"Scene {len(self.scenes)+1}")
         if index < 0 or index >= len(self.scenes):
@@ -467,12 +665,6 @@ class FakeSong:
 
     def delete_track(self, index: int) -> None:
         self.tracks.pop(index)
-
-    def create_return_track(self) -> None:
-        self.return_tracks.append(FakeTrack(name=f"Return {len(self.return_tracks)+1}", has_midi_input=False, _live_ptr=self._alloc_id()))
-
-    def delete_return_track(self, index: int) -> None:
-        self.return_tracks.pop(index)
 
     def get_data(self, key: str, default: Any = None) -> Any:
         return self._data.get(key, default)

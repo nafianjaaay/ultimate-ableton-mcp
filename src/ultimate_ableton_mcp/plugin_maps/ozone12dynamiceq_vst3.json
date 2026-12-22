@@ -1,0 +1,681 @@
+{
+ "plugin": "Ozone 12 Dynamic EQ",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A42595A4F7A6F6E652050726F",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:57",
+ "count": 166,
+ "plugin_parameter_count": 166,
+ "missing": [],
+ "probed": 354,
+ "loads": 14,
+ "seconds": 3.9,
+ "parameters": [
+  [
+   "GAIN: Input L (Locked)",
+   0
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   1
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   2
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   3
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   4
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   5
+  ],
+  [
+   "Global Bypass",
+   6
+  ],
+  [
+   "DYNEQ: Bypass",
+   7
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 1",
+   8
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 1",
+   9
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 1",
+   10
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 1",
+   11
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 1",
+   12
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 1",
+   13
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 1",
+   14
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 1",
+   15
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 1",
+   16
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 1",
+   17
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 1",
+   18
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 1",
+   19
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 1",
+   20
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 2",
+   21
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 2",
+   22
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 2",
+   23
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 2",
+   24
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 2",
+   25
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 2",
+   26
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 2",
+   27
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 2",
+   28
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 2",
+   29
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 2",
+   30
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 2",
+   31
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 2",
+   32
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 2",
+   33
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 3",
+   34
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 3",
+   35
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 3",
+   36
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 3",
+   37
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 3",
+   38
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 3",
+   39
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 3",
+   40
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 3",
+   41
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 3",
+   42
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 3",
+   43
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 3",
+   44
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 3",
+   45
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 3",
+   46
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 4",
+   47
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 4",
+   48
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 4",
+   49
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 4",
+   50
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 4",
+   51
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 4",
+   52
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 4",
+   53
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 4",
+   54
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 4",
+   55
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 4",
+   56
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 4",
+   57
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 4",
+   58
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 4",
+   59
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 5",
+   60
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 5",
+   61
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 5",
+   62
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 5",
+   63
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 5",
+   64
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 5",
+   65
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 5",
+   66
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 5",
+   67
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 5",
+   68
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 5",
+   69
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 5",
+   70
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 5",
+   71
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 5",
+   72
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 6",
+   73
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 6",
+   74
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 6",
+   75
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 6",
+   76
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 6",
+   77
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 6",
+   78
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 6",
+   79
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 6",
+   80
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 6",
+   81
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 6",
+   82
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 6",
+   83
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 6",
+   84
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 6",
+   85
+  ],
+  [
+   "DYNEQ: Stereo/Main Bypass",
+   86
+  ],
+  [
+   "DYNEQ: Aux Frequency 1",
+   87
+  ],
+  [
+   "DYNEQ: Aux Gain 1",
+   88
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 1",
+   89
+  ],
+  [
+   "DYNEQ: Aux Q 1",
+   90
+  ],
+  [
+   "DYNEQ: Aux Threshold 1",
+   91
+  ],
+  [
+   "DYNEQ: Aux Enable 1",
+   92
+  ],
+  [
+   "DYNEQ: Aux Shape 1",
+   93
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 1",
+   94
+  ],
+  [
+   "DYNEQ: Aux Attack 1",
+   95
+  ],
+  [
+   "DYNEQ: Aux Release 1",
+   96
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 1",
+   97
+  ],
+  [
+   "DYNEQ: Aux Auto Release 1",
+   98
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 1",
+   99
+  ],
+  [
+   "DYNEQ: Aux Frequency 2",
+   100
+  ],
+  [
+   "DYNEQ: Aux Gain 2",
+   101
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 2",
+   102
+  ],
+  [
+   "DYNEQ: Aux Q 2",
+   103
+  ],
+  [
+   "DYNEQ: Aux Threshold 2",
+   104
+  ],
+  [
+   "DYNEQ: Aux Enable 2",
+   105
+  ],
+  [
+   "DYNEQ: Aux Shape 2",
+   106
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 2",
+   107
+  ],
+  [
+   "DYNEQ: Aux Attack 2",
+   108
+  ],
+  [
+   "DYNEQ: Aux Release 2",
+   109
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 2",
+   110
+  ],
+  [
+   "DYNEQ: Aux Auto Release 2",
+   111
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 2",
+   112
+  ],
+  [
+   "DYNEQ: Aux Frequency 3",
+   113
+  ],
+  [
+   "DYNEQ: Aux Gain 3",
+   114
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 3",
+   115
+  ],
+  [
+   "DYNEQ: Aux Q 3",
+   116
+  ],
+  [
+   "DYNEQ: Aux Threshold 3",
+   117
+  ],
+  [
+   "DYNEQ: Aux Enable 3",
+   118
+  ],
+  [
+   "DYNEQ: Aux Shape 3",
+   119
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 3",
+   120
+  ],
+  [
+   "DYNEQ: Aux Attack 3",
+   121
+  ],
+  [
+   "DYNEQ: Aux Release 3",
+   122
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 3",
+   123
+  ],
+  [
+   "DYNEQ: Aux Auto Release 3",
+   124
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 3",
+   125
+  ],
+  [
+   "DYNEQ: Aux Frequency 4",
+   126
+  ],
+  [
+   "DYNEQ: Aux Gain 4",
+   127
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 4",
+   128
+  ],
+  [
+   "DYNEQ: Aux Q 4",
+   129
+  ],
+  [
+   "DYNEQ: Aux Threshold 4",
+   130
+  ],
+  [
+   "DYNEQ: Aux Band Enable 4",
+   131
+  ],
+  [
+   "DYNEQ: Aux Shape 4",
+   132
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 4",
+   133
+  ],
+  [
+   "DYNEQ: Aux Attack 4",
+   134
+  ],
+  [
+   "DYNEQ: Aux Release 4",
+   135
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 4",
+   136
+  ],
+  [
+   "DYNEQ: Aux Auto Release 4",
+   137
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 4",
+   138
+  ],
+  [
+   "DYNEQ: Aux Frequency 5",
+   139
+  ],
+  [
+   "DYNEQ: Aux Gain 5",
+   140
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 5",
+   141
+  ],
+  [
+   "DYNEQ: Aux Q 5",
+   142
+  ],
+  [
+   "DYNEQ: Aux Threshold 5",
+   143
+  ],
+  [
+   "DYNEQ: Aux Enable 5",
+   144
+  ],
+  [
+   "DYNEQ: Aux Shape 5",
+   145
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 5",
+   146
+  ],
+  [
+   "DYNEQ: Aux Attack 5",
+   147
+  ],
+  [
+   "DYNEQ: Aux Release 5",
+   148
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 5",
+   149
+  ],
+  [
+   "DYNEQ: Aux Auto Release 5",
+   150
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 5",
+   151
+  ],
+  [
+   "DYNEQ: Aux Frequency 6",
+   152
+  ],
+  [
+   "DYNEQ: Aux Gain 6",
+   153
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 6",
+   154
+  ],
+  [
+   "DYNEQ: Aux Q 6",
+   155
+  ],
+  [
+   "DYNEQ: Aux Threshold 6",
+   156
+  ],
+  [
+   "DYNEQ: Aux Band Enable 6",
+   157
+  ],
+  [
+   "DYNEQ: Aux Shape 6",
+   158
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 6",
+   159
+  ],
+  [
+   "DYNEQ: Aux Attack 6",
+   160
+  ],
+  [
+   "DYNEQ: Aux Release 6",
+   161
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 6",
+   162
+  ],
+  [
+   "DYNEQ: Aux Auto Release 6",
+   163
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 6",
+   164
+  ],
+  [
+   "DYNEQ: Aux Bypass",
+   165
+  ]
+ ]
+}

@@ -1,0 +1,517 @@
+{
+ "plugin": "Trash",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "56535454727368547261736800000000",
+ "plugin_version": "1.3.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 13:41:04",
+ "count": 125,
+ "plugin_parameter_count": 125,
+ "missing": [],
+ "probed": 313,
+ "loads": 11,
+ "seconds": 8.0,
+ "parameters": [
+  [
+   "Auto Gain Enabled",
+   0
+  ],
+  [
+   "Global Bypass",
+   1
+  ],
+  [
+   "Global Mix",
+   2
+  ],
+  [
+   "Global Input Gain",
+   3
+  ],
+  [
+   "Global Output Gain",
+   4
+  ],
+  [
+   "Limiter Enabled",
+   5
+  ],
+  [
+   "Filter Cutoff",
+   6
+  ],
+  [
+   "Filter Heat",
+   7
+  ],
+  [
+   "Filter Enabled",
+   8
+  ],
+  [
+   "Filter Scream",
+   9
+  ],
+  [
+   "Filter Cutoff Modulation Amount",
+   10
+  ],
+  [
+   "Modulation Envelope Amount",
+   11
+  ],
+  [
+   "Modulation Envelope Attack",
+   12
+  ],
+  [
+   "Modulation Envelope Release",
+   13
+  ],
+  [
+   "B1 Convolution Blend X",
+   14
+  ],
+  [
+   "B1 Convolution Blend Y",
+   15
+  ],
+  [
+   "B1 Convolution Bottom Left Microphone",
+   16
+  ],
+  [
+   "B1 Convolution Bottom Left Mode",
+   17
+  ],
+  [
+   "B1 Convolution Bottom Right Microphone",
+   18
+  ],
+  [
+   "B1 Convolution Bottom Right Mode",
+   19
+  ],
+  [
+   "B1 Convolution Enabled",
+   20
+  ],
+  [
+   "B1 Convolution Mix",
+   21
+  ],
+  [
+   "B1 Convolution Stereoize",
+   22
+  ],
+  [
+   "B1 Convolution Top Left Microphone",
+   23
+  ],
+  [
+   "B1 Convolution Top Left Mode",
+   24
+  ],
+  [
+   "B1 Convolution Top Right Microphone",
+   25
+  ],
+  [
+   "B1 Convolution Top Right Mode",
+   26
+  ],
+  [
+   "B1 Convolution Width",
+   27
+  ],
+  [
+   "B1 Trash Blend Modulation Enabled",
+   28
+  ],
+  [
+   "B1 Trash Blend X",
+   29
+  ],
+  [
+   "B1 Trash Blend X Mod Target",
+   30
+  ],
+  [
+   "B1 Trash Blend Y",
+   31
+  ],
+  [
+   "B1 Trash Blend Y Mod Target",
+   32
+  ],
+  [
+   "B1 Trash Bottom Left Mode",
+   33
+  ],
+  [
+   "B1 Trash Bottom Left Style",
+   34
+  ],
+  [
+   "B1 Trash Bottom Right Mode",
+   35
+  ],
+  [
+   "B1 Trash Bottom Right Style",
+   36
+  ],
+  [
+   "B1 Trash Enabled",
+   37
+  ],
+  [
+   "B1 Trash Mix",
+   38
+  ],
+  [
+   "B1 Trash Output Gain",
+   39
+  ],
+  [
+   "B1 Trash Tilt Frequency",
+   40
+  ],
+  [
+   "B1 Trash Tilt Gain",
+   41
+  ],
+  [
+   "B1 Trash Top Left Mode",
+   42
+  ],
+  [
+   "B1 Trash Top Left Style",
+   43
+  ],
+  [
+   "B1 Trash Top Right Mode",
+   44
+  ],
+  [
+   "B1 Trash Top Right Style",
+   45
+  ],
+  [
+   "B1 Trash Drive",
+   46
+  ],
+  [
+   "B1 Trash Drive Modulation Amount",
+   47
+  ],
+  [
+   "B1 Module Order",
+   48
+  ],
+  [
+   "B1 Solo",
+   49
+  ],
+  [
+   "Low Mid Cutoff",
+   50
+  ],
+  [
+   "B2 Convolution Blend X",
+   51
+  ],
+  [
+   "B2 Convolution Blend Y",
+   52
+  ],
+  [
+   "B2 Convolution Bottom Left Microphone",
+   53
+  ],
+  [
+   "B2 Convolution Bottom Left Mode",
+   54
+  ],
+  [
+   "B2 Convolution Bottom Right Microphone",
+   55
+  ],
+  [
+   "B2 Convolution Bottom Right Mode",
+   56
+  ],
+  [
+   "B2 Convolution Enabled",
+   57
+  ],
+  [
+   "B2 Convolution Mix",
+   58
+  ],
+  [
+   "B2 Convolution Stereoize",
+   59
+  ],
+  [
+   "B2 Convolution Top Left Microphone",
+   60
+  ],
+  [
+   "B2 Convolution Top Left Mode",
+   61
+  ],
+  [
+   "B2 Convolution Top Right Microphone",
+   62
+  ],
+  [
+   "B2 Convolution Top Right Mode",
+   63
+  ],
+  [
+   "B2 Convolution Width",
+   64
+  ],
+  [
+   "B2 Trash Blend Modulation Enabled",
+   65
+  ],
+  [
+   "B2 Trash Blend X",
+   66
+  ],
+  [
+   "B2 Trash Blend X Mod Target",
+   67
+  ],
+  [
+   "B2 Trash Blend Y",
+   68
+  ],
+  [
+   "B2 Trash Blend Y Mod Target",
+   69
+  ],
+  [
+   "B2 Trash Bottom Left Mode",
+   70
+  ],
+  [
+   "B2 Trash Bottom Left Style",
+   71
+  ],
+  [
+   "B2 Trash Bottom Right Mode",
+   72
+  ],
+  [
+   "B2 Trash Bottom Right Style",
+   73
+  ],
+  [
+   "B2 Trash Enabled",
+   74
+  ],
+  [
+   "B2 Trash Mix",
+   75
+  ],
+  [
+   "B2 Trash Output Gain",
+   76
+  ],
+  [
+   "B2 Trash Tilt Frequency",
+   77
+  ],
+  [
+   "B2 Trash Tilt Gain",
+   78
+  ],
+  [
+   "B2 Trash Top Left Mode",
+   79
+  ],
+  [
+   "B2 Trash Top Left Style",
+   80
+  ],
+  [
+   "B2 Trash Top Right Mode",
+   81
+  ],
+  [
+   "B2 Trash Top Right Style",
+   82
+  ],
+  [
+   "B2 Trash Drive",
+   83
+  ],
+  [
+   "B2 Trash Drive Modulation Amount",
+   84
+  ],
+  [
+   "B2 Module Order",
+   85
+  ],
+  [
+   "B2 Solo",
+   86
+  ],
+  [
+   "Mid High Cutoff",
+   87
+  ],
+  [
+   "B3 Convolution Blend X",
+   88
+  ],
+  [
+   "B3 Convolution Blend Y",
+   89
+  ],
+  [
+   "B3 Convolution Bottom Left Microphone",
+   90
+  ],
+  [
+   "B3 Convolution Bottom Left Mode",
+   91
+  ],
+  [
+   "B3 Convolution Bottom Right Microphone",
+   92
+  ],
+  [
+   "B3 Convolution Bottom Right Mode",
+   93
+  ],
+  [
+   "B3 Convolution Enabled",
+   94
+  ],
+  [
+   "B3 Convolution Mix",
+   95
+  ],
+  [
+   "B3 Convolution Stereoize",
+   96
+  ],
+  [
+   "B3 Convolution Top Left Microphone",
+   97
+  ],
+  [
+   "B3 Convolution Top Left Mode",
+   98
+  ],
+  [
+   "B3 Convolution Top Right Microphone",
+   99
+  ],
+  [
+   "B3 Convolution Top Right Mode",
+   100
+  ],
+  [
+   "B3 Convolution Width",
+   101
+  ],
+  [
+   "B3 Trash Blend Modulation Enabled",
+   102
+  ],
+  [
+   "B3 Trash Blend X",
+   103
+  ],
+  [
+   "B3 Trash Blend X Mod Target",
+   104
+  ],
+  [
+   "B3 Trash Blend Y",
+   105
+  ],
+  [
+   "B3 Trash Blend Y Mod Target",
+   106
+  ],
+  [
+   "B3 Trash Bottom Left Mode",
+   107
+  ],
+  [
+   "B3 Trash Bottom Left Style",
+   108
+  ],
+  [
+   "B3 Trash Bottom Right Mode",
+   109
+  ],
+  [
+   "B3 Trash Bottom Right Style",
+   110
+  ],
+  [
+   "B3 Trash Enabled",
+   111
+  ],
+  [
+   "B3 Trash Mix",
+   112
+  ],
+  [
+   "B3 Trash Output Gain",
+   113
+  ],
+  [
+   "B3 Trash Tilt Frequency",
+   114
+  ],
+  [
+   "B3 Trash Tilt Gain",
+   115
+  ],
+  [
+   "B3 Trash Top Left Mode",
+   116
+  ],
+  [
+   "B3 Trash Top Left Style",
+   117
+  ],
+  [
+   "B3 Trash Top Right Mode",
+   118
+  ],
+  [
+   "B3 Trash Top Right Style",
+   119
+  ],
+  [
+   "B3 Trash Drive",
+   120
+  ],
+  [
+   "B3 Trash Drive Modulation Amount",
+   121
+  ],
+  [
+   "B3 Module Order",
+   122
+  ],
+  [
+   "B3 Solo",
+   123
+  ],
+  [
+   "Oversample",
+   124
+  ]
+ ]
+}

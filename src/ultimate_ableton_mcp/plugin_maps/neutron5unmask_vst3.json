@@ -1,0 +1,133 @@
+{
+ "plugin": "Neutron 5 Unmask",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A4E55354E657574726F6E2035",
+ "plugin_version": "5.1.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:37",
+ "count": 29,
+ "plugin_parameter_count": 29,
+ "missing": [],
+ "probed": 217,
+ "loads": 5,
+ "seconds": 3.2,
+ "parameters": [
+  [
+   "Global Bypass",
+   0
+  ],
+  [
+   "Global Input Gain",
+   1
+  ],
+  [
+   "Global Output Gain",
+   2
+  ],
+  [
+   "Pan",
+   3
+  ],
+  [
+   "Width",
+   4
+  ],
+  [
+   "Sum to Mono",
+   5
+  ],
+  [
+   "Swap Channels",
+   6
+  ],
+  [
+   "Invert Phase",
+   7
+  ],
+  [
+   "Delay (L)",
+   8
+  ],
+  [
+   "Delay (R)",
+   9
+  ],
+  [
+   "Unmask Amount",
+   10
+  ],
+  [
+   "Unmask Sensitivity",
+   11
+  ],
+  [
+   "Unmask Attack",
+   12
+  ],
+  [
+   "Unmask Release",
+   13
+  ],
+  [
+   "Unmask Action Region Low Freq",
+   14
+  ],
+  [
+   "Unmask Action Region High Freq",
+   15
+  ],
+  [
+   "Unmask Global Mix",
+   16
+  ],
+  [
+   "Unmask Process LFE",
+   17
+  ],
+  [
+   "Unmask Delta",
+   18
+  ],
+  [
+   "Unmask Aux Amount",
+   19
+  ],
+  [
+   "Unmask Aux Sensitivity",
+   20
+  ],
+  [
+   "Unmask Aux Attack",
+   21
+  ],
+  [
+   "Unmask Aux Release",
+   22
+  ],
+  [
+   "Unmask Aux Action Region Low Freq",
+   23
+  ],
+  [
+   "Unmask Aux Action Region High Freq",
+   24
+  ],
+  [
+   "Nectar Unmask Bypass",
+   25
+  ],
+  [
+   "Nectar Unmask Amount",
+   26
+  ],
+  [
+   "Nectar Unmask Enable Dynamics",
+   27
+  ],
+  [
+   "Nectar Unmask SC",
+   28
+  ]
+ ]
+}

@@ -1,0 +1,3509 @@
+{
+ "plugin": "Ozone 12",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A424F5A4F7A6F6E6500000000",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 13:40:54",
+ "count": 873,
+ "plugin_parameter_count": 873,
+ "missing": [],
+ "probed": 1061,
+ "loads": 58,
+ "seconds": 67.3,
+ "parameters": [
+  [
+   "EQ: Bypass",
+   0
+  ],
+  [
+   "EQ: Global Amount",
+   1
+  ],
+  [
+   "EQ: Stereo/Main Frequency 1",
+   2
+  ],
+  [
+   "EQ: Stereo/Main Frequency 2",
+   3
+  ],
+  [
+   "EQ: Stereo/Main Frequency 3",
+   4
+  ],
+  [
+   "EQ: Stereo/Main Frequency 4",
+   5
+  ],
+  [
+   "EQ: Stereo/Main Frequency 5",
+   6
+  ],
+  [
+   "EQ: Stereo/Main Frequency 6",
+   7
+  ],
+  [
+   "EQ: Stereo/Main Frequency 7",
+   8
+  ],
+  [
+   "EQ: Stereo/Main Frequency 8",
+   9
+  ],
+  [
+   "EQ: Stereo/Main Gain 1",
+   10
+  ],
+  [
+   "EQ: Stereo/Main Gain 2",
+   11
+  ],
+  [
+   "EQ: Stereo/Main Gain 3",
+   12
+  ],
+  [
+   "EQ: Stereo/Main Gain 4",
+   13
+  ],
+  [
+   "EQ: Stereo/Main Gain 5",
+   14
+  ],
+  [
+   "EQ: Stereo/Main Gain 6",
+   15
+  ],
+  [
+   "EQ: Stereo/Main Gain 7",
+   16
+  ],
+  [
+   "EQ: Stereo/Main Gain 8",
+   17
+  ],
+  [
+   "EQ: Stereo/Main Q 1",
+   18
+  ],
+  [
+   "EQ: Stereo/Main Q 2",
+   19
+  ],
+  [
+   "EQ: Stereo/Main Q 3",
+   20
+  ],
+  [
+   "EQ: Stereo/Main Q 4",
+   21
+  ],
+  [
+   "EQ: Stereo/Main Q 5",
+   22
+  ],
+  [
+   "EQ: Stereo/Main Q 6",
+   23
+  ],
+  [
+   "EQ: Stereo/Main Q 7",
+   24
+  ],
+  [
+   "EQ: Stereo/Main Q 8",
+   25
+  ],
+  [
+   "EQ: Stereo/Main Phase 1",
+   26
+  ],
+  [
+   "EQ: Stereo/Main Phase 2",
+   27
+  ],
+  [
+   "EQ: Stereo/Main Phase 3",
+   28
+  ],
+  [
+   "EQ: Stereo/Main Phase 4",
+   29
+  ],
+  [
+   "EQ: Stereo/Main Phase 5",
+   30
+  ],
+  [
+   "EQ: Stereo/Main Phase 6",
+   31
+  ],
+  [
+   "EQ: Stereo/Main Phase 7",
+   32
+  ],
+  [
+   "EQ: Stereo/Main Phase 8",
+   33
+  ],
+  [
+   "EQ: Stereo/Main Enable 1",
+   34
+  ],
+  [
+   "EQ: Stereo/Main Enable 2",
+   35
+  ],
+  [
+   "EQ: Stereo/Main Enable 3",
+   36
+  ],
+  [
+   "EQ: Stereo/Main Enable 4",
+   37
+  ],
+  [
+   "EQ: Stereo/Main Enable 5",
+   38
+  ],
+  [
+   "EQ: Stereo/Main Enable 6",
+   39
+  ],
+  [
+   "EQ: Stereo/Main Enable 7",
+   40
+  ],
+  [
+   "EQ: Stereo/Main Enable 8",
+   41
+  ],
+  [
+   "EQ: Stereo/Main Shape 1",
+   42
+  ],
+  [
+   "EQ: Stereo/Main Shape 2",
+   43
+  ],
+  [
+   "EQ: Stereo/Main Shape 3",
+   44
+  ],
+  [
+   "EQ: Stereo/Main Shape 4",
+   45
+  ],
+  [
+   "EQ: Stereo/Main Shape 5",
+   46
+  ],
+  [
+   "EQ: Stereo/Main Shape 6",
+   47
+  ],
+  [
+   "EQ: Stereo/Main Shape 7",
+   48
+  ],
+  [
+   "EQ: Stereo/Main Shape 8",
+   49
+  ],
+  [
+   "EQ: Stereo/Main Bypass",
+   50
+  ],
+  [
+   "EQ: Aux Frequency 1",
+   51
+  ],
+  [
+   "EQ: Aux Frequency 2",
+   52
+  ],
+  [
+   "EQ: Aux Frequency 3",
+   53
+  ],
+  [
+   "EQ: Aux Frequency 4",
+   54
+  ],
+  [
+   "EQ: Aux Frequency 5",
+   55
+  ],
+  [
+   "EQ: Aux Frequency 6",
+   56
+  ],
+  [
+   "EQ: Aux Frequency 7",
+   57
+  ],
+  [
+   "EQ: Aux Frequency 8",
+   58
+  ],
+  [
+   "EQ: Aux Gain 1",
+   59
+  ],
+  [
+   "EQ: Aux Gain 2",
+   60
+  ],
+  [
+   "EQ: Aux Gain 3",
+   61
+  ],
+  [
+   "EQ: Aux Gain 4",
+   62
+  ],
+  [
+   "EQ: Aux Gain 5",
+   63
+  ],
+  [
+   "EQ: Aux Gain 6",
+   64
+  ],
+  [
+   "EQ: Aux Gain 7",
+   65
+  ],
+  [
+   "EQ: Aux Gain 8",
+   66
+  ],
+  [
+   "EQ: Aux Q 1",
+   67
+  ],
+  [
+   "EQ: Aux Q 2",
+   68
+  ],
+  [
+   "EQ: Aux Q 3",
+   69
+  ],
+  [
+   "EQ: Aux Q 4",
+   70
+  ],
+  [
+   "EQ: Aux Q 5",
+   71
+  ],
+  [
+   "EQ: Aux Q 6",
+   72
+  ],
+  [
+   "EQ: Aux Q 7",
+   73
+  ],
+  [
+   "EQ: Aux Q 8",
+   74
+  ],
+  [
+   "EQ: Aux Phase 1",
+   75
+  ],
+  [
+   "EQ: Aux Phase 2",
+   76
+  ],
+  [
+   "EQ: Aux Phase 3",
+   77
+  ],
+  [
+   "EQ: Aux Phase 4",
+   78
+  ],
+  [
+   "EQ: Aux Phase 5",
+   79
+  ],
+  [
+   "EQ: Aux Phase 6",
+   80
+  ],
+  [
+   "EQ: Aux Phase 7",
+   81
+  ],
+  [
+   "EQ: Aux Phase 8",
+   82
+  ],
+  [
+   "EQ: Aux Enable 1",
+   83
+  ],
+  [
+   "EQ: Aux Enable 2",
+   84
+  ],
+  [
+   "EQ: Aux Enable 3",
+   85
+  ],
+  [
+   "EQ: Aux Enable 4",
+   86
+  ],
+  [
+   "EQ: Aux Enable 5",
+   87
+  ],
+  [
+   "EQ: Aux Enable 6",
+   88
+  ],
+  [
+   "EQ: Aux Enable 7",
+   89
+  ],
+  [
+   "EQ: Aux Enable 8",
+   90
+  ],
+  [
+   "EQ: Aux Shape 1",
+   91
+  ],
+  [
+   "EQ: Aux Shape 2",
+   92
+  ],
+  [
+   "EQ: Aux Shape 3",
+   93
+  ],
+  [
+   "EQ: Aux Shape 4",
+   94
+  ],
+  [
+   "EQ: Aux Shape 5",
+   95
+  ],
+  [
+   "EQ: Aux Shape 6",
+   96
+  ],
+  [
+   "EQ: Aux Shape 7",
+   97
+  ],
+  [
+   "EQ: Aux Shape 8",
+   98
+  ],
+  [
+   "EQ: Aux Bypass",
+   99
+  ],
+  [
+   "Global Bypass",
+   100
+  ],
+  [
+   "IMG: Bypass",
+   101
+  ],
+  [
+   "IMG: Global Amount",
+   102
+  ],
+  [
+   "IMG: Stereo/Main Enable Stereoizer",
+   103
+  ],
+  [
+   "IMG: Stereo/Main Stereoizer Delay",
+   104
+  ],
+  [
+   "IMG: Stereo/Main Band 1 Width Percent",
+   105
+  ],
+  [
+   "IMG: Stereo/Main Band 2 Width Percent",
+   106
+  ],
+  [
+   "IMG: Stereo/Main Band 3 Width Percent",
+   107
+  ],
+  [
+   "IMG: Stereo/Main Band 4 Width Percent",
+   108
+  ],
+  [
+   "IMG: Stereo/Main Recover Sides Gain",
+   109
+  ],
+  [
+   "IMG: Stereo/Main Bypass",
+   110
+  ],
+  [
+   "IMG: Aux Enable Stereoizer",
+   111
+  ],
+  [
+   "IMG: Aux Stereoizer Delay",
+   112
+  ],
+  [
+   "IMG: Aux Band 1 Width Percent",
+   113
+  ],
+  [
+   "IMG: Aux Band 2 Width Percent",
+   114
+  ],
+  [
+   "IMG: Aux Band 3 Width Percent",
+   115
+  ],
+  [
+   "IMG: Aux Band 4 Width Percent",
+   116
+  ],
+  [
+   "IMG: Aux Recover Sides Gain",
+   117
+  ],
+  [
+   "IMG: Aux Bypass",
+   118
+  ],
+  [
+   "MAX: Bypass",
+   119
+  ],
+  [
+   "MAX: Input Gain",
+   120
+  ],
+  [
+   "MAX: Output Level",
+   121
+  ],
+  [
+   "MAX: Link Input Gain and Output Level",
+   122
+  ],
+  [
+   "MAX: Character",
+   123
+  ],
+  [
+   "MAX: Upward Compression Amt",
+   124
+  ],
+  [
+   "MAX: Soft Clip On/Off",
+   125
+  ],
+  [
+   "MAX: Soft Clip Mix",
+   126
+  ],
+  [
+   "MAX: Soft Clip Mode",
+   127
+  ],
+  [
+   "MAX: Transient Shaping Amt",
+   128
+  ],
+  [
+   "MAX: Stereo Ind. Sustain Amt",
+   129
+  ],
+  [
+   "MAX: Stereo Ind. Transient Amt",
+   130
+  ],
+  [
+   "MAX: Link Stereo Amounts",
+   131
+  ],
+  [
+   "GAIN: Input L (Locked)",
+   132
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   133
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   134
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   135
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   136
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   137
+  ],
+  [
+   "EQ2: Bypass",
+   138
+  ],
+  [
+   "EQ2: Global Amount",
+   139
+  ],
+  [
+   "EQ2: Stereo/Main Frequency 1",
+   140
+  ],
+  [
+   "EQ2: Stereo/Main Frequency 2",
+   141
+  ],
+  [
+   "EQ2: Stereo/Main Frequency 3",
+   142
+  ],
+  [
+   "EQ2: Stereo/Main Frequency 4",
+   143
+  ],
+  [
+   "EQ2: Stereo/Main Frequency 5",
+   144
+  ],
+  [
+   "EQ2: Stereo/Main Frequency 6",
+   145
+  ],
+  [
+   "EQ2: Stereo/Main Frequency 7",
+   146
+  ],
+  [
+   "EQ2: Stereo/Main Frequency 8",
+   147
+  ],
+  [
+   "EQ2: Stereo/Main Gain 1",
+   148
+  ],
+  [
+   "EQ2: Stereo/Main Gain 2",
+   149
+  ],
+  [
+   "EQ2: Stereo/Main Gain 3",
+   150
+  ],
+  [
+   "EQ2: Stereo/Main Gain 4",
+   151
+  ],
+  [
+   "EQ2: Stereo/Main Gain 5",
+   152
+  ],
+  [
+   "EQ2: Stereo/Main Gain 6",
+   153
+  ],
+  [
+   "EQ2: Stereo/Main Gain 7",
+   154
+  ],
+  [
+   "EQ2: Stereo/Main Gain 8",
+   155
+  ],
+  [
+   "EQ2: Stereo/Main Q 1",
+   156
+  ],
+  [
+   "EQ2: Stereo/Main Q 2",
+   157
+  ],
+  [
+   "EQ2: Stereo/Main Q 3",
+   158
+  ],
+  [
+   "EQ2: Stereo/Main Q 4",
+   159
+  ],
+  [
+   "EQ2: Stereo/Main Q 5",
+   160
+  ],
+  [
+   "EQ2: Stereo/Main Q 6",
+   161
+  ],
+  [
+   "EQ2: Stereo/Main Q 7",
+   162
+  ],
+  [
+   "EQ2: Stereo/Main Q 8",
+   163
+  ],
+  [
+   "EQ2: Stereo/Main Phase 1",
+   164
+  ],
+  [
+   "EQ2: Stereo/Main Phase 2",
+   165
+  ],
+  [
+   "EQ2: Stereo/Main Phase 3",
+   166
+  ],
+  [
+   "EQ2: Stereo/Main Phase 4",
+   167
+  ],
+  [
+   "EQ2: Stereo/Main Phase 5",
+   168
+  ],
+  [
+   "EQ2: Stereo/Main Phase 6",
+   169
+  ],
+  [
+   "EQ2: Stereo/Main Phase 7",
+   170
+  ],
+  [
+   "EQ2: Stereo/Main Phase 8",
+   171
+  ],
+  [
+   "EQ2: Stereo/Main Enable 1",
+   172
+  ],
+  [
+   "EQ2: Stereo/Main Enable 2",
+   173
+  ],
+  [
+   "EQ2: Stereo/Main Enable 3",
+   174
+  ],
+  [
+   "EQ2: Stereo/Main Enable 4",
+   175
+  ],
+  [
+   "EQ2: Stereo/Main Enable 5",
+   176
+  ],
+  [
+   "EQ2: Stereo/Main Enable 6",
+   177
+  ],
+  [
+   "EQ2: Stereo/Main Enable 7",
+   178
+  ],
+  [
+   "EQ2: Stereo/Main Enable 8",
+   179
+  ],
+  [
+   "EQ2: Stereo/Main Shape 1",
+   180
+  ],
+  [
+   "EQ2: Stereo/Main Shape 2",
+   181
+  ],
+  [
+   "EQ2: Stereo/Main Shape 3",
+   182
+  ],
+  [
+   "EQ2: Stereo/Main Shape 4",
+   183
+  ],
+  [
+   "EQ2: Stereo/Main Shape 5",
+   184
+  ],
+  [
+   "EQ2: Stereo/Main Shape 6",
+   185
+  ],
+  [
+   "EQ2: Stereo/Main Shape 7",
+   186
+  ],
+  [
+   "EQ2: Stereo/Main Shape 8",
+   187
+  ],
+  [
+   "EQ2: Stereo/Main Bypass",
+   188
+  ],
+  [
+   "EQ2: Aux Frequency 1",
+   189
+  ],
+  [
+   "EQ2: Aux Frequency 2",
+   190
+  ],
+  [
+   "EQ2: Aux Frequency 3",
+   191
+  ],
+  [
+   "EQ2: Aux Frequency 4",
+   192
+  ],
+  [
+   "EQ2: Aux Frequency 5",
+   193
+  ],
+  [
+   "EQ2: Aux Frequency 6",
+   194
+  ],
+  [
+   "EQ2: Aux Frequency 7",
+   195
+  ],
+  [
+   "EQ2: Aux Frequency 8",
+   196
+  ],
+  [
+   "EQ2: Aux Gain 1",
+   197
+  ],
+  [
+   "EQ2: Aux Gain 2",
+   198
+  ],
+  [
+   "EQ2: Aux Gain 3",
+   199
+  ],
+  [
+   "EQ2: Aux Gain 4",
+   200
+  ],
+  [
+   "EQ2: Aux Gain 5",
+   201
+  ],
+  [
+   "EQ2: Aux Gain 6",
+   202
+  ],
+  [
+   "EQ2: Aux Gain 7",
+   203
+  ],
+  [
+   "EQ2: Aux Gain 8",
+   204
+  ],
+  [
+   "EQ2: Aux Q 1",
+   205
+  ],
+  [
+   "EQ2: Aux Q 2",
+   206
+  ],
+  [
+   "EQ2: Aux Q 3",
+   207
+  ],
+  [
+   "EQ2: Aux Q 4",
+   208
+  ],
+  [
+   "EQ2: Aux Q 5",
+   209
+  ],
+  [
+   "EQ2: Aux Q 6",
+   210
+  ],
+  [
+   "EQ2: Aux Q 7",
+   211
+  ],
+  [
+   "EQ2: Aux Q 8",
+   212
+  ],
+  [
+   "EQ2: Aux Phase 1",
+   213
+  ],
+  [
+   "EQ2: Aux Phase 2",
+   214
+  ],
+  [
+   "EQ2: Aux Phase 3",
+   215
+  ],
+  [
+   "EQ2: Aux Phase 4",
+   216
+  ],
+  [
+   "EQ2: Aux Phase 5",
+   217
+  ],
+  [
+   "EQ2: Aux Phase 6",
+   218
+  ],
+  [
+   "EQ2: Aux Phase 7",
+   219
+  ],
+  [
+   "EQ2: Aux Phase 8",
+   220
+  ],
+  [
+   "EQ2: Aux Enable 1",
+   221
+  ],
+  [
+   "EQ2: Aux Enable 2",
+   222
+  ],
+  [
+   "EQ2: Aux Enable 3",
+   223
+  ],
+  [
+   "EQ2: Aux Enable 4",
+   224
+  ],
+  [
+   "EQ2: Aux Enable 5",
+   225
+  ],
+  [
+   "EQ2: Aux Enable 6",
+   226
+  ],
+  [
+   "EQ2: Aux Enable 7",
+   227
+  ],
+  [
+   "EQ2: Aux Enable 8",
+   228
+  ],
+  [
+   "EQ2: Aux Shape 1",
+   229
+  ],
+  [
+   "EQ2: Aux Shape 2",
+   230
+  ],
+  [
+   "EQ2: Aux Shape 3",
+   231
+  ],
+  [
+   "EQ2: Aux Shape 4",
+   232
+  ],
+  [
+   "EQ2: Aux Shape 5",
+   233
+  ],
+  [
+   "EQ2: Aux Shape 6",
+   234
+  ],
+  [
+   "EQ2: Aux Shape 7",
+   235
+  ],
+  [
+   "EQ2: Aux Shape 8",
+   236
+  ],
+  [
+   "EQ2: Aux Bypass",
+   237
+  ],
+  [
+   "DYN: Bypass",
+   238
+  ],
+  [
+   "DYN: Stereo/Main Global Gain",
+   239
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Gain",
+   240
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Mix",
+   241
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Comp Threshold",
+   242
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Comp Ratio",
+   243
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Comp Attack",
+   244
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Comp Release",
+   245
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Comp Knee",
+   246
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Lim Threshold",
+   247
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Lim Ratio",
+   248
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Lim Attack",
+   249
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Lim Release",
+   250
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Lim Knee",
+   251
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Gain",
+   252
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Mix",
+   253
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Comp Threshold",
+   254
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Comp Ratio",
+   255
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Comp Attack",
+   256
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Comp Release",
+   257
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Comp Knee",
+   258
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Lim Threshold",
+   259
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Lim Ratio",
+   260
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Lim Attack",
+   261
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Lim Release",
+   262
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Lim Knee",
+   263
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Gain",
+   264
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Mix",
+   265
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Comp Threshold",
+   266
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Comp Ratio",
+   267
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Comp Attack",
+   268
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Comp Release",
+   269
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Comp Knee",
+   270
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Lim Threshold",
+   271
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Lim Ratio",
+   272
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Lim Attack",
+   273
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Lim Release",
+   274
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Lim Knee",
+   275
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Gain",
+   276
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Mix",
+   277
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Comp Threshold",
+   278
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Comp Ratio",
+   279
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Comp Attack",
+   280
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Comp Release",
+   281
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Comp Knee",
+   282
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Lim Threshold",
+   283
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Lim Ratio",
+   284
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Lim Attack",
+   285
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Lim Release",
+   286
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Lim Knee",
+   287
+  ],
+  [
+   "DYN: Stereo/Main Level Detection Method",
+   288
+  ],
+  [
+   "DYN: Stereo/Main Sidechain HPF",
+   289
+  ],
+  [
+   "DYN: Stereo/Main Sidechain Tilt Amount",
+   290
+  ],
+  [
+   "DYN: Stereo/Main Sidechain Filter Mode",
+   291
+  ],
+  [
+   "DYN: Stereo/Main Sidechain Filter Slope",
+   292
+  ],
+  [
+   "DYN: Stereo/Main Bypass",
+   293
+  ],
+  [
+   "DYN: Aux Global Gain",
+   294
+  ],
+  [
+   "DYN: Aux Band 1 Gain",
+   295
+  ],
+  [
+   "DYN: Aux Band 1 Mix",
+   296
+  ],
+  [
+   "DYN: Aux Band 1 Comp Threshold",
+   297
+  ],
+  [
+   "DYN: Aux Band 1 Comp Ratio",
+   298
+  ],
+  [
+   "DYN: Aux Band 1 Comp Attack",
+   299
+  ],
+  [
+   "DYN: Aux Band 1 Comp Release",
+   300
+  ],
+  [
+   "DYN: Aux Band 1 Comp Knee",
+   301
+  ],
+  [
+   "DYN: Aux Band 1 Lim Threshold",
+   302
+  ],
+  [
+   "DYN: Aux Band 1 Lim Ratio",
+   303
+  ],
+  [
+   "DYN: Aux Band 1 Lim Attack",
+   304
+  ],
+  [
+   "DYN: Aux Band 1 Lim Release",
+   305
+  ],
+  [
+   "DYN: Aux Band 1 Lim Knee",
+   306
+  ],
+  [
+   "DYN: Aux Band 2 Gain",
+   307
+  ],
+  [
+   "DYN: Aux Band 2 Mix",
+   308
+  ],
+  [
+   "DYN: Aux Band 2 Comp Threshold",
+   309
+  ],
+  [
+   "DYN: Aux Band 2 Comp Ratio",
+   310
+  ],
+  [
+   "DYN: Aux Band 2 Comp Attack",
+   311
+  ],
+  [
+   "DYN: Aux Band 2 Comp Release",
+   312
+  ],
+  [
+   "DYN: Aux Band 2 Comp Knee",
+   313
+  ],
+  [
+   "DYN: Aux Band 2 Lim Threshold",
+   314
+  ],
+  [
+   "DYN: Aux Band 2 Lim Ratio",
+   315
+  ],
+  [
+   "DYN: Aux Band 2 Lim Attack",
+   316
+  ],
+  [
+   "DYN: Aux Band 2 Lim Release",
+   317
+  ],
+  [
+   "DYN: Aux Band 2 Lim Knee",
+   318
+  ],
+  [
+   "DYN: Aux Band 3 Gain",
+   319
+  ],
+  [
+   "DYN: Aux Band 3 Mix",
+   320
+  ],
+  [
+   "DYN: Aux Band 3 Comp Threshold",
+   321
+  ],
+  [
+   "DYN: Aux Band 3 Comp Ratio",
+   322
+  ],
+  [
+   "DYN: Aux Band 3 Comp Attack",
+   323
+  ],
+  [
+   "DYN: Aux Band 3 Comp Release",
+   324
+  ],
+  [
+   "DYN: Aux Band 3 Comp Knee",
+   325
+  ],
+  [
+   "DYN: Aux Band 3 Lim Threshold",
+   326
+  ],
+  [
+   "DYN: Aux Band 3 Lim Ratio",
+   327
+  ],
+  [
+   "DYN: Aux Band 3 Lim Attack",
+   328
+  ],
+  [
+   "DYN: Aux Band 3 Lim Release",
+   329
+  ],
+  [
+   "DYN: Aux Band 3 Lim Knee",
+   330
+  ],
+  [
+   "DYN: Aux Band 4 Gain",
+   331
+  ],
+  [
+   "DYN: Aux Band 4 Mix",
+   332
+  ],
+  [
+   "DYN: Aux Band 4 Comp Threshold",
+   333
+  ],
+  [
+   "DYN: Aux Band 4 Comp Ratio",
+   334
+  ],
+  [
+   "DYN: Aux Band 4 Comp Attack",
+   335
+  ],
+  [
+   "DYN: Aux Band 4 Comp Release",
+   336
+  ],
+  [
+   "DYN: Aux Band 4 Comp Knee",
+   337
+  ],
+  [
+   "DYN: Aux Band 4 Lim Threshold",
+   338
+  ],
+  [
+   "DYN: Aux Band 4 Lim Ratio",
+   339
+  ],
+  [
+   "DYN: Aux Band 4 Lim Attack",
+   340
+  ],
+  [
+   "DYN: Aux Band 4 Lim Release",
+   341
+  ],
+  [
+   "DYN: Aux Band 4 Lim Knee",
+   342
+  ],
+  [
+   "DYN: Aux Level Detection Method",
+   343
+  ],
+  [
+   "DYN: Aux Sidechain HPF",
+   344
+  ],
+  [
+   "DYN: Aux Sidechain Tilt Amount",
+   345
+  ],
+  [
+   "DYN: Aux Sidechain Filter Mode",
+   346
+  ],
+  [
+   "DYN: Aux Sidechain Filter Slope",
+   347
+  ],
+  [
+   "DYN: Aux Bypass",
+   348
+  ],
+  [
+   "DYNEQ: Bypass",
+   349
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 1",
+   350
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 1",
+   351
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 1",
+   352
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 1",
+   353
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 1",
+   354
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 1",
+   355
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 1",
+   356
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 1",
+   357
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 1",
+   358
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 1",
+   359
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 1",
+   360
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 1",
+   361
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 1",
+   362
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 2",
+   363
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 2",
+   364
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 2",
+   365
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 2",
+   366
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 2",
+   367
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 2",
+   368
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 2",
+   369
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 2",
+   370
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 2",
+   371
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 2",
+   372
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 2",
+   373
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 2",
+   374
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 2",
+   375
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 3",
+   376
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 3",
+   377
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 3",
+   378
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 3",
+   379
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 3",
+   380
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 3",
+   381
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 3",
+   382
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 3",
+   383
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 3",
+   384
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 3",
+   385
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 3",
+   386
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 3",
+   387
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 3",
+   388
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 4",
+   389
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 4",
+   390
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 4",
+   391
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 4",
+   392
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 4",
+   393
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 4",
+   394
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 4",
+   395
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 4",
+   396
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 4",
+   397
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 4",
+   398
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 4",
+   399
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 4",
+   400
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 4",
+   401
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 5",
+   402
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 5",
+   403
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 5",
+   404
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 5",
+   405
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 5",
+   406
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 5",
+   407
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 5",
+   408
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 5",
+   409
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 5",
+   410
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 5",
+   411
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 5",
+   412
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 5",
+   413
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 5",
+   414
+  ],
+  [
+   "DYNEQ: Stereo/Main Frequency 6",
+   415
+  ],
+  [
+   "DYNEQ: Stereo/Main Gain 6",
+   416
+  ],
+  [
+   "DYNEQ: Stereo/Main Offset Gain 6",
+   417
+  ],
+  [
+   "DYNEQ: Stereo/Main Q 6",
+   418
+  ],
+  [
+   "DYNEQ: Stereo/Main Threshold 6",
+   419
+  ],
+  [
+   "DYNEQ: Stereo/Main Enable 6",
+   420
+  ],
+  [
+   "DYNEQ: Stereo/Main Shape 6",
+   421
+  ],
+  [
+   "DYNEQ: Stereo/Main Dyn Trigger Mode 6",
+   422
+  ],
+  [
+   "DYNEQ: Stereo/Main Attack 6",
+   423
+  ],
+  [
+   "DYNEQ: Stereo/Main Release 6",
+   424
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack 6",
+   425
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Release 6",
+   426
+  ],
+  [
+   "DYNEQ: Stereo/Main Auto Attack/Release 6",
+   427
+  ],
+  [
+   "DYNEQ: Stereo/Main Bypass",
+   428
+  ],
+  [
+   "DYNEQ: Aux Frequency 1",
+   429
+  ],
+  [
+   "DYNEQ: Aux Gain 1",
+   430
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 1",
+   431
+  ],
+  [
+   "DYNEQ: Aux Q 1",
+   432
+  ],
+  [
+   "DYNEQ: Aux Threshold 1",
+   433
+  ],
+  [
+   "DYNEQ: Aux Enable 1",
+   434
+  ],
+  [
+   "DYNEQ: Aux Shape 1",
+   435
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 1",
+   436
+  ],
+  [
+   "DYNEQ: Aux Attack 1",
+   437
+  ],
+  [
+   "DYNEQ: Aux Release 1",
+   438
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 1",
+   439
+  ],
+  [
+   "DYNEQ: Aux Auto Release 1",
+   440
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 1",
+   441
+  ],
+  [
+   "DYNEQ: Aux Frequency 2",
+   442
+  ],
+  [
+   "DYNEQ: Aux Gain 2",
+   443
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 2",
+   444
+  ],
+  [
+   "DYNEQ: Aux Q 2",
+   445
+  ],
+  [
+   "DYNEQ: Aux Threshold 2",
+   446
+  ],
+  [
+   "DYNEQ: Aux Enable 2",
+   447
+  ],
+  [
+   "DYNEQ: Aux Shape 2",
+   448
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 2",
+   449
+  ],
+  [
+   "DYNEQ: Aux Attack 2",
+   450
+  ],
+  [
+   "DYNEQ: Aux Release 2",
+   451
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 2",
+   452
+  ],
+  [
+   "DYNEQ: Aux Auto Release 2",
+   453
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 2",
+   454
+  ],
+  [
+   "DYNEQ: Aux Frequency 3",
+   455
+  ],
+  [
+   "DYNEQ: Aux Gain 3",
+   456
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 3",
+   457
+  ],
+  [
+   "DYNEQ: Aux Q 3",
+   458
+  ],
+  [
+   "DYNEQ: Aux Threshold 3",
+   459
+  ],
+  [
+   "DYNEQ: Aux Enable 3",
+   460
+  ],
+  [
+   "DYNEQ: Aux Shape 3",
+   461
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 3",
+   462
+  ],
+  [
+   "DYNEQ: Aux Attack 3",
+   463
+  ],
+  [
+   "DYNEQ: Aux Release 3",
+   464
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 3",
+   465
+  ],
+  [
+   "DYNEQ: Aux Auto Release 3",
+   466
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 3",
+   467
+  ],
+  [
+   "DYNEQ: Aux Frequency 4",
+   468
+  ],
+  [
+   "DYNEQ: Aux Gain 4",
+   469
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 4",
+   470
+  ],
+  [
+   "DYNEQ: Aux Q 4",
+   471
+  ],
+  [
+   "DYNEQ: Aux Threshold 4",
+   472
+  ],
+  [
+   "DYNEQ: Aux Band Enable 4",
+   473
+  ],
+  [
+   "DYNEQ: Aux Shape 4",
+   474
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 4",
+   475
+  ],
+  [
+   "DYNEQ: Aux Attack 4",
+   476
+  ],
+  [
+   "DYNEQ: Aux Release 4",
+   477
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 4",
+   478
+  ],
+  [
+   "DYNEQ: Aux Auto Release 4",
+   479
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 4",
+   480
+  ],
+  [
+   "DYNEQ: Aux Frequency 5",
+   481
+  ],
+  [
+   "DYNEQ: Aux Gain 5",
+   482
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 5",
+   483
+  ],
+  [
+   "DYNEQ: Aux Q 5",
+   484
+  ],
+  [
+   "DYNEQ: Aux Threshold 5",
+   485
+  ],
+  [
+   "DYNEQ: Aux Enable 5",
+   486
+  ],
+  [
+   "DYNEQ: Aux Shape 5",
+   487
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 5",
+   488
+  ],
+  [
+   "DYNEQ: Aux Attack 5",
+   489
+  ],
+  [
+   "DYNEQ: Aux Release 5",
+   490
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 5",
+   491
+  ],
+  [
+   "DYNEQ: Aux Auto Release 5",
+   492
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 5",
+   493
+  ],
+  [
+   "DYNEQ: Aux Frequency 6",
+   494
+  ],
+  [
+   "DYNEQ: Aux Gain 6",
+   495
+  ],
+  [
+   "DYNEQ: Aux Offset Gain 6",
+   496
+  ],
+  [
+   "DYNEQ: Aux Q 6",
+   497
+  ],
+  [
+   "DYNEQ: Aux Threshold 6",
+   498
+  ],
+  [
+   "DYNEQ: Aux Band Enable 6",
+   499
+  ],
+  [
+   "DYNEQ: Aux Shape 6",
+   500
+  ],
+  [
+   "DYNEQ: Aux Dyn Trigger Mode 6",
+   501
+  ],
+  [
+   "DYNEQ: Aux Attack 6",
+   502
+  ],
+  [
+   "DYNEQ: Aux Release 6",
+   503
+  ],
+  [
+   "DYNEQ: Aux Auto Attack 6",
+   504
+  ],
+  [
+   "DYNEQ: Aux Auto Release 6",
+   505
+  ],
+  [
+   "DYNEQ: Aux Auto Attack/Release 6",
+   506
+  ],
+  [
+   "DYNEQ: Aux Bypass",
+   507
+  ],
+  [
+   "EXC: Bypass",
+   508
+  ],
+  [
+   "EXC: Stereo/Main Band 1 Amount",
+   509
+  ],
+  [
+   "EXC: Stereo/Main Band 1 Mix",
+   510
+  ],
+  [
+   "EXC: Stereo/Main Band 1 Mode",
+   511
+  ],
+  [
+   "EXC: Stereo/Main Band 2 Amount",
+   512
+  ],
+  [
+   "EXC: Stereo/Main Band 2 Mix",
+   513
+  ],
+  [
+   "EXC: Stereo/Main Band 2 Mode",
+   514
+  ],
+  [
+   "EXC: Stereo/Main Band 3 Amount",
+   515
+  ],
+  [
+   "EXC: Stereo/Main Band 3 Mix",
+   516
+  ],
+  [
+   "EXC: Stereo/Main Band 3 Mode",
+   517
+  ],
+  [
+   "EXC: Stereo/Main Band 4 Amount",
+   518
+  ],
+  [
+   "EXC: Stereo/Main Band 4 Mix",
+   519
+  ],
+  [
+   "EXC: Stereo/Main Band 4 Mode",
+   520
+  ],
+  [
+   "EXC: Stereo/Main Filter Frequency",
+   521
+  ],
+  [
+   "EXC: Stereo/Main Filter Gain",
+   522
+  ],
+  [
+   "EXC: Stereo/Main Bypass",
+   523
+  ],
+  [
+   "EXC: Aux Band 1 Amount",
+   524
+  ],
+  [
+   "EXC: Aux Band 1 Mix",
+   525
+  ],
+  [
+   "EXC: Aux Band 1 Mode",
+   526
+  ],
+  [
+   "EXC: Aux Band 2 Amount",
+   527
+  ],
+  [
+   "EXC: Aux Band 2 Mix",
+   528
+  ],
+  [
+   "EXC: Aux Band 2 Mode",
+   529
+  ],
+  [
+   "EXC: Aux Band 3 Amount",
+   530
+  ],
+  [
+   "EXC: Aux Band 3 Mix",
+   531
+  ],
+  [
+   "EXC: Aux Band 3 Mode",
+   532
+  ],
+  [
+   "EXC: Aux Band 4 Amount",
+   533
+  ],
+  [
+   "EXC: Aux Band 4 Mix",
+   534
+  ],
+  [
+   "EXC: Aux Band 4 Mode",
+   535
+  ],
+  [
+   "EXC: Aux Filter Frequency",
+   536
+  ],
+  [
+   "EXC: Aux Filter Gain",
+   537
+  ],
+  [
+   "EXC: Aux Bypass",
+   538
+  ],
+  [
+   "VCOMP: Bypass",
+   539
+  ],
+  [
+   "VCOMP: Stereo/Main Threshold",
+   540
+  ],
+  [
+   "VCOMP: Stereo/Main Ratio",
+   541
+  ],
+  [
+   "VCOMP: Stereo/Main Attack",
+   542
+  ],
+  [
+   "VCOMP: Stereo/Main Release",
+   543
+  ],
+  [
+   "VCOMP: Stereo/Main Mode",
+   544
+  ],
+  [
+   "VCOMP: Stereo/Main Output Gain",
+   545
+  ],
+  [
+   "VCOMP: Stereo/Main Auto Gain",
+   546
+  ],
+  [
+   "VCOMP: Stereo/Main Det. Filt. HP Frequency",
+   547
+  ],
+  [
+   "VCOMP: Stereo/Main Det. Filt. Bell Frequency",
+   548
+  ],
+  [
+   "VCOMP: Stereo/Main Det. Filt. Bell Gain",
+   549
+  ],
+  [
+   "VCOMP: Stereo/Main Det. Filt. High Shelf Frequency",
+   550
+  ],
+  [
+   "VCOMP: Stereo/Main Det. Filt. High Shelf Gain",
+   551
+  ],
+  [
+   "VCOMP: Stereo/Main Bypass",
+   552
+  ],
+  [
+   "VCOMP: Aux Threshold",
+   553
+  ],
+  [
+   "VCOMP: Aux Ratio",
+   554
+  ],
+  [
+   "VCOMP: Aux Attack",
+   555
+  ],
+  [
+   "VCOMP: Aux Release",
+   556
+  ],
+  [
+   "VCOMP: Aux Mode",
+   557
+  ],
+  [
+   "VCOMP: Aux Output Gain",
+   558
+  ],
+  [
+   "VCOMP: Aux Auto Gain",
+   559
+  ],
+  [
+   "VCOMP: Aux Det. Filt. HP Frequency",
+   560
+  ],
+  [
+   "VCOMP: Aux Det. Filt. Bell Frequency",
+   561
+  ],
+  [
+   "VCOMP: Aux Det. Filt. Bell Gain",
+   562
+  ],
+  [
+   "VCOMP: Aux Det. Filt. High Shelf Frequency",
+   563
+  ],
+  [
+   "VCOMP: Aux Det. Filt. High Shelf Gain",
+   564
+  ],
+  [
+   "VCOMP: Aux Bypass",
+   565
+  ],
+  [
+   "VEQ: Bypass",
+   566
+  ],
+  [
+   "VEQ: Stereo/Main Low Frequency",
+   567
+  ],
+  [
+   "VEQ: Stereo/Main Low Boost Amount",
+   568
+  ],
+  [
+   "VEQ: Stereo/Main Low Cut Amount",
+   569
+  ],
+  [
+   "VEQ: Stereo/Main High Boost Frequency",
+   570
+  ],
+  [
+   "VEQ: Stereo/Main High Boost Amount",
+   571
+  ],
+  [
+   "VEQ: Stereo/Main High Q",
+   572
+  ],
+  [
+   "VEQ: Stereo/Main High Cut Frequency",
+   573
+  ],
+  [
+   "VEQ: Stereo/Main High Cut Amount",
+   574
+  ],
+  [
+   "VEQ: Stereo/Main Low-Mid Frequency",
+   575
+  ],
+  [
+   "VEQ: Stereo/Main Low-Mid Boost Amount",
+   576
+  ],
+  [
+   "VEQ: Stereo/Main Mid Frequency",
+   577
+  ],
+  [
+   "VEQ: Stereo/Main Mid Cut Amount",
+   578
+  ],
+  [
+   "VEQ: Stereo/Main High-Mid Frequency",
+   579
+  ],
+  [
+   "VEQ: Stereo/Main High-Mid Boost Amount",
+   580
+  ],
+  [
+   "VEQ: Stereo/Main Bypass",
+   581
+  ],
+  [
+   "VEQ: Aux Low Frequency",
+   582
+  ],
+  [
+   "VEQ: Aux Low Boost Amount",
+   583
+  ],
+  [
+   "VEQ: Aux Low Cut Amount",
+   584
+  ],
+  [
+   "VEQ: Aux High Boost Frequency",
+   585
+  ],
+  [
+   "VEQ: Aux High Boost Amount",
+   586
+  ],
+  [
+   "VEQ: Aux High Q",
+   587
+  ],
+  [
+   "VEQ: Aux High Cut Frequency",
+   588
+  ],
+  [
+   "VEQ: Aux High Cut Amount",
+   589
+  ],
+  [
+   "VEQ: Aux Low-Mid Frequency",
+   590
+  ],
+  [
+   "VEQ: Aux Low-Mid Boost Amount",
+   591
+  ],
+  [
+   "VEQ: Aux Mid Frequency",
+   592
+  ],
+  [
+   "VEQ: Aux Mid Cut Amount",
+   593
+  ],
+  [
+   "VEQ: Aux High-Mid Frequency",
+   594
+  ],
+  [
+   "VEQ: Aux High-Mid Boost Amount",
+   595
+  ],
+  [
+   "VEQ: Aux Bypass",
+   596
+  ],
+  [
+   "VLIM: Bypass",
+   597
+  ],
+  [
+   "VLIM: Tube Type",
+   598
+  ],
+  [
+   "VLIM: Threshold",
+   599
+  ],
+  [
+   "VLIM: Ceiling",
+   600
+  ],
+  [
+   "VLIM: Link Threshold and Ceiling",
+   601
+  ],
+  [
+   "VLIM: Character",
+   602
+  ],
+  [
+   "VTAPE: Bypass",
+   603
+  ],
+  [
+   "VTAPE: Input Drive",
+   604
+  ],
+  [
+   "VTAPE: Bias",
+   605
+  ],
+  [
+   "VTAPE: Speed",
+   606
+  ],
+  [
+   "VTAPE: Harmonics",
+   607
+  ],
+  [
+   "VTAPE: Low Emphasis",
+   608
+  ],
+  [
+   "VTAPE: High Emphasis",
+   609
+  ],
+  [
+   "SPSHPR: Bypass",
+   610
+  ],
+  [
+   "SPSHPR: Stereo/Main Amount",
+   611
+  ],
+  [
+   "SPSHPR: Stereo/Main Compression Mode",
+   612
+  ],
+  [
+   "SPSHPR: Stereo/Main Attack",
+   613
+  ],
+  [
+   "SPSHPR: Stereo/Main Release",
+   614
+  ],
+  [
+   "SPSHPR: Stereo/Main Tone",
+   615
+  ],
+  [
+   "SPSHPR: Stereo/Main Bypass",
+   616
+  ],
+  [
+   "SPSHPR: Aux Amount",
+   617
+  ],
+  [
+   "SPSHPR: Aux Compression Mode",
+   618
+  ],
+  [
+   "SPSHPR: Aux Attack",
+   619
+  ],
+  [
+   "SPSHPR: Aux Release",
+   620
+  ],
+  [
+   "SPSHPR: Aux Tone",
+   621
+  ],
+  [
+   "SPSHPR: Aux Bypass",
+   622
+  ],
+  [
+   "MREBAL: Bypass",
+   623
+  ],
+  [
+   "MREBAL: Gain",
+   624
+  ],
+  [
+   "MATCH EQ: Bypass",
+   625
+  ],
+  [
+   "MATCH EQ: Stereo/Main Amount",
+   626
+  ],
+  [
+   "MATCH EQ: Stereo/Main Smoothing",
+   627
+  ],
+  [
+   "MATCH EQ: Stereo/Main Bypass",
+   628
+  ],
+  [
+   "MATCH EQ: Aux Amount",
+   629
+  ],
+  [
+   "MATCH EQ: Aux Smoothing",
+   630
+  ],
+  [
+   "MATCH EQ: Aux Bypass",
+   631
+  ],
+  [
+   "LEF: Bypass",
+   632
+  ],
+  [
+   "LEF: Stereo/Main Contrast",
+   633
+  ],
+  [
+   "LEF: Stereo/Main Gain",
+   634
+  ],
+  [
+   "LEF: Stereo/Main Bypass",
+   635
+  ],
+  [
+   "LEF: Aux Contrast",
+   636
+  ],
+  [
+   "LEF: Aux Gain",
+   637
+  ],
+  [
+   "LEF: Aux Bypass",
+   638
+  ],
+  [
+   "IMP: Bypass",
+   639
+  ],
+  [
+   "IMP: Global Amount",
+   640
+  ],
+  [
+   "IMP: Auto Gain On/Off",
+   641
+  ],
+  [
+   "IMP: Stereo/Main Band 1 Amount",
+   642
+  ],
+  [
+   "IMP: Stereo/Main Band 2 Amount",
+   643
+  ],
+  [
+   "IMP: Stereo/Main Band 3 Amount",
+   644
+  ],
+  [
+   "IMP: Stereo/Main Band 4 Amount",
+   645
+  ],
+  [
+   "IMP: Stereo/Main Envelope (ms)",
+   646
+  ],
+  [
+   "IMP: Stereo/Main Envelope (Tempo synced)",
+   647
+  ],
+  [
+   "IMP: Stereo/Main Bypass",
+   648
+  ],
+  [
+   "IMP: Aux Band 1 Amount",
+   649
+  ],
+  [
+   "IMP: Aux Band 2 Amount",
+   650
+  ],
+  [
+   "IMP: Aux Band 3 Amount",
+   651
+  ],
+  [
+   "IMP: Aux Band 4 Amount",
+   652
+  ],
+  [
+   "IMP: Aux Envelope (ms)",
+   653
+  ],
+  [
+   "IMP: Aux Envelope (Tempo synced)",
+   654
+  ],
+  [
+   "IMP: Aux Bypass",
+   655
+  ],
+  [
+   "STBL: Bypass",
+   656
+  ],
+  [
+   "STBL: Tame Transients On/Off",
+   657
+  ],
+  [
+   "STBL: Stereo/Main Amount",
+   658
+  ],
+  [
+   "STBL: Stereo/Main Speed (Shape Mode)",
+   659
+  ],
+  [
+   "STBL: Stereo/Main Smoothing",
+   660
+  ],
+  [
+   "STBL: Stereo/Main Sensitivity",
+   661
+  ],
+  [
+   "STBL: Stereo/Main Speed (Cut Mode)",
+   662
+  ],
+  [
+   "STBL: Stereo/Main Low Amount",
+   663
+  ],
+  [
+   "STBL: Stereo/Main Mid Amount",
+   664
+  ],
+  [
+   "STBL: Stereo/Main High Amount",
+   665
+  ],
+  [
+   "STBL: Stereo/Main Bypass",
+   666
+  ],
+  [
+   "STBL: Aux Amount",
+   667
+  ],
+  [
+   "STBL: Aux Speed (Shape Mode)",
+   668
+  ],
+  [
+   "STBL: Aux Smoothing",
+   669
+  ],
+  [
+   "STBL: Aux Sensitivity",
+   670
+  ],
+  [
+   "STBL: Aux Speed (Cut Mode)",
+   671
+  ],
+  [
+   "STBL: Aux Low Amount",
+   672
+  ],
+  [
+   "STBL: Aux Mid Amount",
+   673
+  ],
+  [
+   "STBL: Aux High Amount",
+   674
+  ],
+  [
+   "STBL: Aux Bypass",
+   675
+  ],
+  [
+   "CLA: Bypass",
+   676
+  ],
+  [
+   "CLA: Stereo/Main Amount",
+   677
+  ],
+  [
+   "CLA: Stereo/Main Tilt",
+   678
+  ],
+  [
+   "CLA: Stereo/Main Attack",
+   679
+  ],
+  [
+   "CLA: Stereo/Main Release",
+   680
+  ],
+  [
+   "CLA: Stereo/Main Bypass",
+   681
+  ],
+  [
+   "CLA: Aux Amount",
+   682
+  ],
+  [
+   "CLA: Aux Tilt",
+   683
+  ],
+  [
+   "CLA: Aux Attack",
+   684
+  ],
+  [
+   "CLA: Aux Release",
+   685
+  ],
+  [
+   "CLA: Aux Bypass",
+   686
+  ],
+  [
+   "BAS: Bypass",
+   687
+  ],
+  [
+   "BAS: Balance",
+   688
+  ],
+  [
+   "BAS: Peak Control Threshold",
+   689
+  ],
+  [
+   "BAS: Punch",
+   690
+  ],
+  [
+   "BAS: Sustain Power Threshold",
+   691
+  ],
+  [
+   "BAS: Sustain Power Amount",
+   692
+  ],
+  [
+   "BAS: Sustain Power Clean Dirty Blend",
+   693
+  ],
+  [
+   "BAS: Peak Control Character",
+   694
+  ],
+  [
+   "BAS: Balance Bypass",
+   695
+  ],
+  [
+   "BAS: Punch Bypass",
+   696
+  ],
+  [
+   "BAS: Sustain Power Bypass",
+   697
+  ],
+  [
+   "BAS: Peak Control Bypass",
+   698
+  ],
+  [
+   "STEMEQ: Bypass",
+   699
+  ],
+  [
+   "STEMEQ: Vocals Gain",
+   700
+  ],
+  [
+   "STEMEQ: Vocals Power",
+   701
+  ],
+  [
+   "STEMEQ: Vocals Frequency 1",
+   702
+  ],
+  [
+   "STEMEQ: Vocals Frequency 2",
+   703
+  ],
+  [
+   "STEMEQ: Vocals Frequency 3",
+   704
+  ],
+  [
+   "STEMEQ: Vocals Frequency 4",
+   705
+  ],
+  [
+   "STEMEQ: Vocals Frequency 5",
+   706
+  ],
+  [
+   "STEMEQ: Vocals Frequency 6",
+   707
+  ],
+  [
+   "STEMEQ: Vocals Frequency 7",
+   708
+  ],
+  [
+   "STEMEQ: Vocals Frequency 8",
+   709
+  ],
+  [
+   "STEMEQ: Vocals Gain 1",
+   710
+  ],
+  [
+   "STEMEQ: Vocals Gain 2",
+   711
+  ],
+  [
+   "STEMEQ: Vocals Gain 3",
+   712
+  ],
+  [
+   "STEMEQ: Vocals Gain 4",
+   713
+  ],
+  [
+   "STEMEQ: Vocals Gain 5",
+   714
+  ],
+  [
+   "STEMEQ: Vocals Gain 6",
+   715
+  ],
+  [
+   "STEMEQ: Vocals Gain 7",
+   716
+  ],
+  [
+   "STEMEQ: Vocals Gain 8",
+   717
+  ],
+  [
+   "STEMEQ: Vocals Q 1",
+   718
+  ],
+  [
+   "STEMEQ: Vocals Q 2",
+   719
+  ],
+  [
+   "STEMEQ: Vocals Q 3",
+   720
+  ],
+  [
+   "STEMEQ: Vocals Q 4",
+   721
+  ],
+  [
+   "STEMEQ: Vocals Q 5",
+   722
+  ],
+  [
+   "STEMEQ: Vocals Q 6",
+   723
+  ],
+  [
+   "STEMEQ: Vocals Q 7",
+   724
+  ],
+  [
+   "STEMEQ: Vocals Q 8",
+   725
+  ],
+  [
+   "STEMEQ: Vocals Enable 1",
+   726
+  ],
+  [
+   "STEMEQ: Vocals Enable 2",
+   727
+  ],
+  [
+   "STEMEQ: Vocals Enable 3",
+   728
+  ],
+  [
+   "STEMEQ: Vocals Enable 4",
+   729
+  ],
+  [
+   "STEMEQ: Vocals Enable 5",
+   730
+  ],
+  [
+   "STEMEQ: Vocals Enable 6",
+   731
+  ],
+  [
+   "STEMEQ: Vocals Enable 7",
+   732
+  ],
+  [
+   "STEMEQ: Vocals Enable 8",
+   733
+  ],
+  [
+   "STEMEQ: Vocals Shape 1",
+   734
+  ],
+  [
+   "STEMEQ: Vocals Shape 2",
+   735
+  ],
+  [
+   "STEMEQ: Vocals Shape 3",
+   736
+  ],
+  [
+   "STEMEQ: Vocals Shape 4",
+   737
+  ],
+  [
+   "STEMEQ: Vocals Shape 5",
+   738
+  ],
+  [
+   "STEMEQ: Vocals Shape 6",
+   739
+  ],
+  [
+   "STEMEQ: Vocals Shape 7",
+   740
+  ],
+  [
+   "STEMEQ: Vocals Shape 8",
+   741
+  ],
+  [
+   "STEMEQ: Bass Gain",
+   742
+  ],
+  [
+   "STEMEQ: Bass Power",
+   743
+  ],
+  [
+   "STEMEQ: Bass Frequency 1",
+   744
+  ],
+  [
+   "STEMEQ: Bass Frequency 2",
+   745
+  ],
+  [
+   "STEMEQ: Bass Frequency 3",
+   746
+  ],
+  [
+   "STEMEQ: Bass Frequency 4",
+   747
+  ],
+  [
+   "STEMEQ: Bass Frequency 5",
+   748
+  ],
+  [
+   "STEMEQ: Bass Frequency 6",
+   749
+  ],
+  [
+   "STEMEQ: Bass Frequency 7",
+   750
+  ],
+  [
+   "STEMEQ: Bass Frequency 8",
+   751
+  ],
+  [
+   "STEMEQ: Bass Gain 1",
+   752
+  ],
+  [
+   "STEMEQ: Bass Gain 2",
+   753
+  ],
+  [
+   "STEMEQ: Bass Gain 3",
+   754
+  ],
+  [
+   "STEMEQ: Bass Gain 4",
+   755
+  ],
+  [
+   "STEMEQ: Bass Gain 5",
+   756
+  ],
+  [
+   "STEMEQ: Bass Gain 6",
+   757
+  ],
+  [
+   "STEMEQ: Bass Gain 7",
+   758
+  ],
+  [
+   "STEMEQ: Bass Gain 8",
+   759
+  ],
+  [
+   "STEMEQ: Bass Q 1",
+   760
+  ],
+  [
+   "STEMEQ: Bass Q 2",
+   761
+  ],
+  [
+   "STEMEQ: Bass Q 3",
+   762
+  ],
+  [
+   "STEMEQ: Bass Q 4",
+   763
+  ],
+  [
+   "STEMEQ: Bass Q 5",
+   764
+  ],
+  [
+   "STEMEQ: Bass Q 6",
+   765
+  ],
+  [
+   "STEMEQ: Bass Q 7",
+   766
+  ],
+  [
+   "STEMEQ: Bass Q 8",
+   767
+  ],
+  [
+   "STEMEQ: Bass Enable 1",
+   768
+  ],
+  [
+   "STEMEQ: Bass Enable 2",
+   769
+  ],
+  [
+   "STEMEQ: Bass Enable 3",
+   770
+  ],
+  [
+   "STEMEQ: Bass Enable 4",
+   771
+  ],
+  [
+   "STEMEQ: Bass Enable 5",
+   772
+  ],
+  [
+   "STEMEQ: Bass Enable 6",
+   773
+  ],
+  [
+   "STEMEQ: Bass Enable 7",
+   774
+  ],
+  [
+   "STEMEQ: Bass Enable 8",
+   775
+  ],
+  [
+   "STEMEQ: Bass Shape 1",
+   776
+  ],
+  [
+   "STEMEQ: Bass Shape 2",
+   777
+  ],
+  [
+   "STEMEQ: Bass Shape 3",
+   778
+  ],
+  [
+   "STEMEQ: Bass Shape 4",
+   779
+  ],
+  [
+   "STEMEQ: Bass Shape 5",
+   780
+  ],
+  [
+   "STEMEQ: Bass Shape 6",
+   781
+  ],
+  [
+   "STEMEQ: Bass Shape 7",
+   782
+  ],
+  [
+   "STEMEQ: Bass Shape 8",
+   783
+  ],
+  [
+   "STEMEQ: Drums Gain",
+   784
+  ],
+  [
+   "STEMEQ: Drums Power",
+   785
+  ],
+  [
+   "STEMEQ: Drums Frequency 1",
+   786
+  ],
+  [
+   "STEMEQ: Drums Frequency 2",
+   787
+  ],
+  [
+   "STEMEQ: Drums Frequency 3",
+   788
+  ],
+  [
+   "STEMEQ: Drums Frequency 4",
+   789
+  ],
+  [
+   "STEMEQ: Drums Frequency 5",
+   790
+  ],
+  [
+   "STEMEQ: Drums Frequency 6",
+   791
+  ],
+  [
+   "STEMEQ: Drums Frequency 7",
+   792
+  ],
+  [
+   "STEMEQ: Drums Frequency 8",
+   793
+  ],
+  [
+   "STEMEQ: Drums Gain 1",
+   794
+  ],
+  [
+   "STEMEQ: Drums Gain 2",
+   795
+  ],
+  [
+   "STEMEQ: Drums Gain 3",
+   796
+  ],
+  [
+   "STEMEQ: Drums Gain 4",
+   797
+  ],
+  [
+   "STEMEQ: Drums Gain 5",
+   798
+  ],
+  [
+   "STEMEQ: Drums Gain 6",
+   799
+  ],
+  [
+   "STEMEQ: Drums Gain 7",
+   800
+  ],
+  [
+   "STEMEQ: Drums Gain 8",
+   801
+  ],
+  [
+   "STEMEQ: Drums Q 1",
+   802
+  ],
+  [
+   "STEMEQ: Drums Q 2",
+   803
+  ],
+  [
+   "STEMEQ: Drums Q 3",
+   804
+  ],
+  [
+   "STEMEQ: Drums Q 4",
+   805
+  ],
+  [
+   "STEMEQ: Drums Q 5",
+   806
+  ],
+  [
+   "STEMEQ: Drums Q 6",
+   807
+  ],
+  [
+   "STEMEQ: Drums Q 7",
+   808
+  ],
+  [
+   "STEMEQ: Drums Q 8",
+   809
+  ],
+  [
+   "STEMEQ: Drums Enable 1",
+   810
+  ],
+  [
+   "STEMEQ: Drums Enable 2",
+   811
+  ],
+  [
+   "STEMEQ: Drums Enable 3",
+   812
+  ],
+  [
+   "STEMEQ: Drums Enable 4",
+   813
+  ],
+  [
+   "STEMEQ: Drums Enable 5",
+   814
+  ],
+  [
+   "STEMEQ: Drums Enable 6",
+   815
+  ],
+  [
+   "STEMEQ: Drums Enable 7",
+   816
+  ],
+  [
+   "STEMEQ: Drums Enable 8",
+   817
+  ],
+  [
+   "STEMEQ: Drums Shape 1",
+   818
+  ],
+  [
+   "STEMEQ: Drums Shape 2",
+   819
+  ],
+  [
+   "STEMEQ: Drums Shape 3",
+   820
+  ],
+  [
+   "STEMEQ: Drums Shape 4",
+   821
+  ],
+  [
+   "STEMEQ: Drums Shape 5",
+   822
+  ],
+  [
+   "STEMEQ: Drums Shape 6",
+   823
+  ],
+  [
+   "STEMEQ: Drums Shape 7",
+   824
+  ],
+  [
+   "STEMEQ: Drums Shape 8",
+   825
+  ],
+  [
+   "STEMEQ: Other Gain",
+   826
+  ],
+  [
+   "STEMEQ: Other Power",
+   827
+  ],
+  [
+   "STEMEQ: Other Frequency 1",
+   828
+  ],
+  [
+   "STEMEQ: Other Frequency 2",
+   829
+  ],
+  [
+   "STEMEQ: Other Frequency 3",
+   830
+  ],
+  [
+   "STEMEQ: Other Frequency 4",
+   831
+  ],
+  [
+   "STEMEQ: Other Frequency 5",
+   832
+  ],
+  [
+   "STEMEQ: Other Frequency 6",
+   833
+  ],
+  [
+   "STEMEQ: Other Frequency 7",
+   834
+  ],
+  [
+   "STEMEQ: Other Frequency 8",
+   835
+  ],
+  [
+   "STEMEQ: Other Gain 1",
+   836
+  ],
+  [
+   "STEMEQ: Other Gain 2",
+   837
+  ],
+  [
+   "STEMEQ: Other Gain 3",
+   838
+  ],
+  [
+   "STEMEQ: Other Gain 4",
+   839
+  ],
+  [
+   "STEMEQ: Other Gain 5",
+   840
+  ],
+  [
+   "STEMEQ: Other Gain 6",
+   841
+  ],
+  [
+   "STEMEQ: Other Gain 7",
+   842
+  ],
+  [
+   "STEMEQ: Other Gain 8",
+   843
+  ],
+  [
+   "STEMEQ: Other Q 1",
+   844
+  ],
+  [
+   "STEMEQ: Other Q 2",
+   845
+  ],
+  [
+   "STEMEQ: Other Q 3",
+   846
+  ],
+  [
+   "STEMEQ: Other Q 4",
+   847
+  ],
+  [
+   "STEMEQ: Other Q 5",
+   848
+  ],
+  [
+   "STEMEQ: Other Q 6",
+   849
+  ],
+  [
+   "STEMEQ: Other Q 7",
+   850
+  ],
+  [
+   "STEMEQ: Other Q 8",
+   851
+  ],
+  [
+   "STEMEQ: Other Enable 1",
+   852
+  ],
+  [
+   "STEMEQ: Other Enable 2",
+   853
+  ],
+  [
+   "STEMEQ: Other Enable 3",
+   854
+  ],
+  [
+   "STEMEQ: Other Enable 4",
+   855
+  ],
+  [
+   "STEMEQ: Other Enable 5",
+   856
+  ],
+  [
+   "STEMEQ: Other Enable 6",
+   857
+  ],
+  [
+   "STEMEQ: Other Enable 7",
+   858
+  ],
+  [
+   "STEMEQ: Other Enable 8",
+   859
+  ],
+  [
+   "STEMEQ: Other Shape 1",
+   860
+  ],
+  [
+   "STEMEQ: Other Shape 2",
+   861
+  ],
+  [
+   "STEMEQ: Other Shape 3",
+   862
+  ],
+  [
+   "STEMEQ: Other Shape 4",
+   863
+  ],
+  [
+   "STEMEQ: Other Shape 5",
+   864
+  ],
+  [
+   "STEMEQ: Other Shape 6",
+   865
+  ],
+  [
+   "STEMEQ: Other Shape 7",
+   866
+  ],
+  [
+   "STEMEQ: Other Shape 8",
+   867
+  ],
+  [
+   "UNLIMITER: Bypass",
+   868
+  ],
+  [
+   "UNLIMITER: Amount",
+   869
+  ],
+  [
+   "UNLIMITER: Threshold",
+   870
+  ],
+  [
+   "UNLIMITER: Input Gain",
+   871
+  ],
+  [
+   "UNLIMITER: Output Gain",
+   872
+  ]
+ ]
+}

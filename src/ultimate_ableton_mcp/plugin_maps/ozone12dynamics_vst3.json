@@ -1,0 +1,489 @@
+{
+ "plugin": "Ozone 12 Dynamics",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A42445A4F7A6F6E652050726F",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:53:00",
+ "count": 118,
+ "plugin_parameter_count": 118,
+ "missing": [],
+ "probed": 306,
+ "loads": 11,
+ "seconds": 3.4,
+ "parameters": [
+  [
+   "GAIN: Input L (Locked)",
+   0
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   1
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   2
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   3
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   4
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   5
+  ],
+  [
+   "Global Bypass",
+   6
+  ],
+  [
+   "DYN: Bypass",
+   7
+  ],
+  [
+   "DYN: Stereo/Main Global Gain",
+   8
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Gain",
+   9
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Mix",
+   10
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Comp Threshold",
+   11
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Comp Ratio",
+   12
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Comp Attack",
+   13
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Comp Release",
+   14
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Comp Knee",
+   15
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Lim Threshold",
+   16
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Lim Ratio",
+   17
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Lim Attack",
+   18
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Lim Release",
+   19
+  ],
+  [
+   "DYN: Stereo/Main Band 1 Lim Knee",
+   20
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Gain",
+   21
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Mix",
+   22
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Comp Threshold",
+   23
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Comp Ratio",
+   24
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Comp Attack",
+   25
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Comp Release",
+   26
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Comp Knee",
+   27
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Lim Threshold",
+   28
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Lim Ratio",
+   29
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Lim Attack",
+   30
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Lim Release",
+   31
+  ],
+  [
+   "DYN: Stereo/Main Band 2 Lim Knee",
+   32
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Gain",
+   33
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Mix",
+   34
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Comp Threshold",
+   35
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Comp Ratio",
+   36
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Comp Attack",
+   37
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Comp Release",
+   38
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Comp Knee",
+   39
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Lim Threshold",
+   40
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Lim Ratio",
+   41
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Lim Attack",
+   42
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Lim Release",
+   43
+  ],
+  [
+   "DYN: Stereo/Main Band 3 Lim Knee",
+   44
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Gain",
+   45
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Mix",
+   46
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Comp Threshold",
+   47
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Comp Ratio",
+   48
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Comp Attack",
+   49
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Comp Release",
+   50
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Comp Knee",
+   51
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Lim Threshold",
+   52
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Lim Ratio",
+   53
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Lim Attack",
+   54
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Lim Release",
+   55
+  ],
+  [
+   "DYN: Stereo/Main Band 4 Lim Knee",
+   56
+  ],
+  [
+   "DYN: Stereo/Main Level Detection Method",
+   57
+  ],
+  [
+   "DYN: Stereo/Main Sidechain HPF",
+   58
+  ],
+  [
+   "DYN: Stereo/Main Sidechain Tilt Amount",
+   59
+  ],
+  [
+   "DYN: Stereo/Main Sidechain Filter Mode",
+   60
+  ],
+  [
+   "DYN: Stereo/Main Sidechain Filter Slope",
+   61
+  ],
+  [
+   "DYN: Stereo/Main Bypass",
+   62
+  ],
+  [
+   "DYN: Aux Global Gain",
+   63
+  ],
+  [
+   "DYN: Aux Band 1 Gain",
+   64
+  ],
+  [
+   "DYN: Aux Band 1 Mix",
+   65
+  ],
+  [
+   "DYN: Aux Band 1 Comp Threshold",
+   66
+  ],
+  [
+   "DYN: Aux Band 1 Comp Ratio",
+   67
+  ],
+  [
+   "DYN: Aux Band 1 Comp Attack",
+   68
+  ],
+  [
+   "DYN: Aux Band 1 Comp Release",
+   69
+  ],
+  [
+   "DYN: Aux Band 1 Comp Knee",
+   70
+  ],
+  [
+   "DYN: Aux Band 1 Lim Threshold",
+   71
+  ],
+  [
+   "DYN: Aux Band 1 Lim Ratio",
+   72
+  ],
+  [
+   "DYN: Aux Band 1 Lim Attack",
+   73
+  ],
+  [
+   "DYN: Aux Band 1 Lim Release",
+   74
+  ],
+  [
+   "DYN: Aux Band 1 Lim Knee",
+   75
+  ],
+  [
+   "DYN: Aux Band 2 Gain",
+   76
+  ],
+  [
+   "DYN: Aux Band 2 Mix",
+   77
+  ],
+  [
+   "DYN: Aux Band 2 Comp Threshold",
+   78
+  ],
+  [
+   "DYN: Aux Band 2 Comp Ratio",
+   79
+  ],
+  [
+   "DYN: Aux Band 2 Comp Attack",
+   80
+  ],
+  [
+   "DYN: Aux Band 2 Comp Release",
+   81
+  ],
+  [
+   "DYN: Aux Band 2 Comp Knee",
+   82
+  ],
+  [
+   "DYN: Aux Band 2 Lim Threshold",
+   83
+  ],
+  [
+   "DYN: Aux Band 2 Lim Ratio",
+   84
+  ],
+  [
+   "DYN: Aux Band 2 Lim Attack",
+   85
+  ],
+  [
+   "DYN: Aux Band 2 Lim Release",
+   86
+  ],
+  [
+   "DYN: Aux Band 2 Lim Knee",
+   87
+  ],
+  [
+   "DYN: Aux Band 3 Gain",
+   88
+  ],
+  [
+   "DYN: Aux Band 3 Mix",
+   89
+  ],
+  [
+   "DYN: Aux Band 3 Comp Threshold",
+   90
+  ],
+  [
+   "DYN: Aux Band 3 Comp Ratio",
+   91
+  ],
+  [
+   "DYN: Aux Band 3 Comp Attack",
+   92
+  ],
+  [
+   "DYN: Aux Band 3 Comp Release",
+   93
+  ],
+  [
+   "DYN: Aux Band 3 Comp Knee",
+   94
+  ],
+  [
+   "DYN: Aux Band 3 Lim Threshold",
+   95
+  ],
+  [
+   "DYN: Aux Band 3 Lim Ratio",
+   96
+  ],
+  [
+   "DYN: Aux Band 3 Lim Attack",
+   97
+  ],
+  [
+   "DYN: Aux Band 3 Lim Release",
+   98
+  ],
+  [
+   "DYN: Aux Band 3 Lim Knee",
+   99
+  ],
+  [
+   "DYN: Aux Band 4 Gain",
+   100
+  ],
+  [
+   "DYN: Aux Band 4 Mix",
+   101
+  ],
+  [
+   "DYN: Aux Band 4 Comp Threshold",
+   102
+  ],
+  [
+   "DYN: Aux Band 4 Comp Ratio",
+   103
+  ],
+  [
+   "DYN: Aux Band 4 Comp Attack",
+   104
+  ],
+  [
+   "DYN: Aux Band 4 Comp Release",
+   105
+  ],
+  [
+   "DYN: Aux Band 4 Comp Knee",
+   106
+  ],
+  [
+   "DYN: Aux Band 4 Lim Threshold",
+   107
+  ],
+  [
+   "DYN: Aux Band 4 Lim Ratio",
+   108
+  ],
+  [
+   "DYN: Aux Band 4 Lim Attack",
+   109
+  ],
+  [
+   "DYN: Aux Band 4 Lim Release",
+   110
+  ],
+  [
+   "DYN: Aux Band 4 Lim Knee",
+   111
+  ],
+  [
+   "DYN: Aux Level Detection Method",
+   112
+  ],
+  [
+   "DYN: Aux Sidechain HPF",
+   113
+  ],
+  [
+   "DYN: Aux Sidechain Tilt Amount",
+   114
+  ],
+  [
+   "DYN: Aux Sidechain Filter Mode",
+   115
+  ],
+  [
+   "DYN: Aux Sidechain Filter Slope",
+   116
+  ],
+  [
+   "DYN: Aux Bypass",
+   117
+  ]
+ ]
+}

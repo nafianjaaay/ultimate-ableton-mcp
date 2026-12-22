@@ -1,0 +1,89 @@
+{
+ "plugin": "Ozone 12 Clarity",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A42434C4F7A6F6E652050726F",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:53",
+ "count": 18,
+ "plugin_parameter_count": 18,
+ "missing": [],
+ "probed": 206,
+ "loads": 4,
+ "seconds": 2.9,
+ "parameters": [
+  [
+   "GAIN: Input L (Locked)",
+   0
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   1
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   2
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   3
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   4
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   5
+  ],
+  [
+   "Global Bypass",
+   6
+  ],
+  [
+   "CLA: Bypass",
+   7
+  ],
+  [
+   "CLA: Stereo/Main Amount",
+   8
+  ],
+  [
+   "CLA: Stereo/Main Tilt",
+   9
+  ],
+  [
+   "CLA: Stereo/Main Attack",
+   10
+  ],
+  [
+   "CLA: Stereo/Main Release",
+   11
+  ],
+  [
+   "CLA: Stereo/Main Bypass",
+   12
+  ],
+  [
+   "CLA: Aux Amount",
+   13
+  ],
+  [
+   "CLA: Aux Tilt",
+   14
+  ],
+  [
+   "CLA: Aux Attack",
+   15
+  ],
+  [
+   "CLA: Aux Release",
+   16
+  ],
+  [
+   "CLA: Aux Bypass",
+   17
+  ]
+ ]
+}

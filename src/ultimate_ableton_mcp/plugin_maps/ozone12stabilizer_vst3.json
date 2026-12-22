@@ -1,0 +1,125 @@
+{
+ "plugin": "Ozone 12 Stabilizer",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A424F534F7A6F6E652050726F",
+ "plugin_version": "12.0.2",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:53:46",
+ "count": 27,
+ "plugin_parameter_count": 27,
+ "missing": [],
+ "probed": 215,
+ "loads": 5,
+ "seconds": 3.7,
+ "parameters": [
+  [
+   "GAIN: Input L (Locked)",
+   0
+  ],
+  [
+   "GAIN: Input L (Unlocked)",
+   1
+  ],
+  [
+   "GAIN: Input R (Unlocked)",
+   2
+  ],
+  [
+   "GAIN: Output L (Locked)",
+   3
+  ],
+  [
+   "GAIN: Output L (Unlocked)",
+   4
+  ],
+  [
+   "GAIN: Output R (Unlocked)",
+   5
+  ],
+  [
+   "Global Bypass",
+   6
+  ],
+  [
+   "STBL: Bypass",
+   7
+  ],
+  [
+   "STBL: Tame Transients On/Off",
+   8
+  ],
+  [
+   "STBL: Stereo/Main Amount",
+   9
+  ],
+  [
+   "STBL: Stereo/Main Speed (Shape Mode)",
+   10
+  ],
+  [
+   "STBL: Stereo/Main Smoothing",
+   11
+  ],
+  [
+   "STBL: Stereo/Main Sensitivity",
+   12
+  ],
+  [
+   "STBL: Stereo/Main Speed (Cut Mode)",
+   13
+  ],
+  [
+   "STBL: Stereo/Main Low Amount",
+   14
+  ],
+  [
+   "STBL: Stereo/Main Mid Amount",
+   15
+  ],
+  [
+   "STBL: Stereo/Main High Amount",
+   16
+  ],
+  [
+   "STBL: Stereo/Main Bypass",
+   17
+  ],
+  [
+   "STBL: Aux Amount",
+   18
+  ],
+  [
+   "STBL: Aux Speed (Shape Mode)",
+   19
+  ],
+  [
+   "STBL: Aux Smoothing",
+   20
+  ],
+  [
+   "STBL: Aux Sensitivity",
+   21
+  ],
+  [
+   "STBL: Aux Speed (Cut Mode)",
+   22
+  ],
+  [
+   "STBL: Aux Low Amount",
+   23
+  ],
+  [
+   "STBL: Aux Mid Amount",
+   24
+  ],
+  [
+   "STBL: Aux High Amount",
+   25
+  ],
+  [
+   "STBL: Aux Bypass",
+   26
+  ]
+ ]
+}

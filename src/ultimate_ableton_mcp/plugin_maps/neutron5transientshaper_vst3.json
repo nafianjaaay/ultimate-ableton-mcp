@@ -1,0 +1,173 @@
+{
+ "plugin": "Neutron 5 Transient Shaper",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A4E54354E657574726F6E2035",
+ "plugin_version": "5.1.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:06",
+ "count": 39,
+ "plugin_parameter_count": 39,
+ "missing": [],
+ "probed": 227,
+ "loads": 6,
+ "seconds": 2.3,
+ "parameters": [
+  [
+   "Global Bypass",
+   0
+  ],
+  [
+   "Global Input Gain",
+   1
+  ],
+  [
+   "Global Output Gain",
+   2
+  ],
+  [
+   "Pan",
+   3
+  ],
+  [
+   "Width",
+   4
+  ],
+  [
+   "Sum to Mono",
+   5
+  ],
+  [
+   "Swap Channels",
+   6
+  ],
+  [
+   "Invert Phase",
+   7
+  ],
+  [
+   "Delay (L)",
+   8
+  ],
+  [
+   "Delay (R)",
+   9
+  ],
+  [
+   "TS B1 Attack",
+   10
+  ],
+  [
+   "TS B1 Bypass",
+   11
+  ],
+  [
+   "TS B1 Contour",
+   12
+  ],
+  [
+   "TS B1 Sustain",
+   13
+  ],
+  [
+   "TS B2 Attack",
+   14
+  ],
+  [
+   "TS B2 Bypass",
+   15
+  ],
+  [
+   "TS B2 Contour",
+   16
+  ],
+  [
+   "TS B2 Sustain",
+   17
+  ],
+  [
+   "TS B3 Attack",
+   18
+  ],
+  [
+   "TS B3 Bypass",
+   19
+  ],
+  [
+   "TS B3 Contour",
+   20
+  ],
+  [
+   "TS B3 Sustain",
+   21
+  ],
+  [
+   "TS Global Mode",
+   22
+  ],
+  [
+   "TS Global Mix",
+   23
+  ],
+  [
+   "TS Process LFE",
+   24
+  ],
+  [
+   "TS Delta",
+   25
+  ],
+  [
+   "TS Aux B1 Attack",
+   26
+  ],
+  [
+   "TS Aux B1 Contour",
+   27
+  ],
+  [
+   "TS Aux B1 Sustain",
+   28
+  ],
+  [
+   "TS Aux B2 Attack",
+   29
+  ],
+  [
+   "TS Aux B2 Contour",
+   30
+  ],
+  [
+   "TS Aux B2 Sustain",
+   31
+  ],
+  [
+   "TS Aux B3 Attack",
+   32
+  ],
+  [
+   "TS Aux B3 Contour",
+   33
+  ],
+  [
+   "TS Aux B3 Sustain",
+   34
+  ],
+  [
+   "Nectar Unmask Bypass",
+   35
+  ],
+  [
+   "Nectar Unmask Amount",
+   36
+  ],
+  [
+   "Nectar Unmask Enable Dynamics",
+   37
+  ],
+  [
+   "Nectar Unmask SC",
+   38
+  ]
+ ]
+}

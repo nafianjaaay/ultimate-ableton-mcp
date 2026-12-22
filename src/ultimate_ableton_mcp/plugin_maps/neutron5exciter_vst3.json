@@ -1,0 +1,177 @@
+{
+ "plugin": "Neutron 5 Exciter",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A4E58354E657574726F6E2035",
+ "plugin_version": "5.1.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:09",
+ "count": 40,
+ "plugin_parameter_count": 40,
+ "missing": [],
+ "probed": 228,
+ "loads": 6,
+ "seconds": 3.4,
+ "parameters": [
+  [
+   "Global Bypass",
+   0
+  ],
+  [
+   "Global Input Gain",
+   1
+  ],
+  [
+   "Global Output Gain",
+   2
+  ],
+  [
+   "Pan",
+   3
+  ],
+  [
+   "Width",
+   4
+  ],
+  [
+   "Sum to Mono",
+   5
+  ],
+  [
+   "Swap Channels",
+   6
+  ],
+  [
+   "Invert Phase",
+   7
+  ],
+  [
+   "Delay (L)",
+   8
+  ],
+  [
+   "Delay (R)",
+   9
+  ],
+  [
+   "EXC B1 Bypass",
+   10
+  ],
+  [
+   "EXC B1 X",
+   11
+  ],
+  [
+   "EXC B1 Y",
+   12
+  ],
+  [
+   "EXC B1 Drive",
+   13
+  ],
+  [
+   "EXC B1 Blend",
+   14
+  ],
+  [
+   "EXC B2 Bypass",
+   15
+  ],
+  [
+   "EXC B2 X",
+   16
+  ],
+  [
+   "EXC B2 Y",
+   17
+  ],
+  [
+   "EXC B2 Drive",
+   18
+  ],
+  [
+   "EXC B2 Blend",
+   19
+  ],
+  [
+   "EXC B3 Bypass",
+   20
+  ],
+  [
+   "EXC B3 X",
+   21
+  ],
+  [
+   "EXC B3 Y",
+   22
+  ],
+  [
+   "EXC B3 Drive",
+   23
+  ],
+  [
+   "EXC B3 Blend",
+   24
+  ],
+  [
+   "EXC Post Filter Freq",
+   25
+  ],
+  [
+   "EXC Post Filter Gain",
+   26
+  ],
+  [
+   "EXC Global Filter Mode",
+   27
+  ],
+  [
+   "EXC Global Mix",
+   28
+  ],
+  [
+   "EXC Process LFE",
+   29
+  ],
+  [
+   "EXC B1 Trash Mode",
+   30
+  ],
+  [
+   "EXC B2 Trash Mode",
+   31
+  ],
+  [
+   "EXC B3 Trash Mode",
+   32
+  ],
+  [
+   "EXC Tame",
+   33
+  ],
+  [
+   "EXC Tone",
+   34
+  ],
+  [
+   "EXC Delta",
+   35
+  ],
+  [
+   "Nectar Unmask Bypass",
+   36
+  ],
+  [
+   "Nectar Unmask Amount",
+   37
+  ],
+  [
+   "Nectar Unmask Enable Dynamics",
+   38
+  ],
+  [
+   "Nectar Unmask SC",
+   39
+  ]
+ ]
+}

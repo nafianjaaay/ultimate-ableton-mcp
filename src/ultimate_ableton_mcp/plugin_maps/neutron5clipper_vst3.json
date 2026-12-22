@@ -1,0 +1,141 @@
+{
+ "plugin": "Neutron 5 Clipper",
+ "vendor": "iZotope",
+ "format": "VST3",
+ "class_id": "5653545A4E43354E657574726F6E2035",
+ "plugin_version": "5.1.0",
+ "source": "probed by plugin_racks.map on Live 12.4.6",
+ "created": "2026-12-15 16:52:18",
+ "count": 31,
+ "plugin_parameter_count": 31,
+ "missing": [],
+ "probed": 219,
+ "loads": 5,
+ "seconds": 2.1,
+ "parameters": [
+  [
+   "Global Bypass",
+   0
+  ],
+  [
+   "Global Input Gain",
+   1
+  ],
+  [
+   "Global Output Gain",
+   2
+  ],
+  [
+   "Pan",
+   3
+  ],
+  [
+   "Width",
+   4
+  ],
+  [
+   "Sum to Mono",
+   5
+  ],
+  [
+   "Swap Channels",
+   6
+  ],
+  [
+   "Invert Phase",
+   7
+  ],
+  [
+   "Delay (L)",
+   8
+  ],
+  [
+   "Delay (R)",
+   9
+  ],
+  [
+   "Clipper Global Mix",
+   10
+  ],
+  [
+   "Clipper Process LFE",
+   11
+  ],
+  [
+   "Clipper B1 Bypass",
+   12
+  ],
+  [
+   "Clipper B1 Softclip Boost",
+   13
+  ],
+  [
+   "Clipper B1 Threshold",
+   14
+  ],
+  [
+   "Clipper B2 Bypass",
+   15
+  ],
+  [
+   "Clipper B2 Softclip Boost",
+   16
+  ],
+  [
+   "Clipper B2 Threshold",
+   17
+  ],
+  [
+   "Clipper B3 Bypass",
+   18
+  ],
+  [
+   "Clipper B3 Softclip Boost",
+   19
+  ],
+  [
+   "Clipper B3 Threshold",
+   20
+  ],
+  [
+   "Clipper Aux B1 Softclip Boost",
+   21
+  ],
+  [
+   "Clipper Aux B1 Threshold",
+   22
+  ],
+  [
+   "Clipper Aux B2 Softclip Boost",
+   23
+  ],
+  [
+   "Clipper Aux B2 Threshold",
+   24
+  ],
+  [
+   "Clipper Aux B3 Softclip Boost",
+   25
+  ],
+  [
+   "Clipper Aux B3 Threshold",
+   26
+  ],
+  [
+   "Nectar Unmask Bypass",
+   27
+  ],
+  [
+   "Nectar Unmask Amount",
+   28
+  ],
+  [
+   "Nectar Unmask Enable Dynamics",
+   29
+  ],
+  [
+   "Nectar Unmask SC",
+   30
+  ]
+ ]
+}
