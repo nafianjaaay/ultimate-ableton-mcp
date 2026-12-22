@@ -45,10 +45,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/nafianjaaay/UltimateAbletonMCP"
-Repository = "https://github.com/nafianjaaay/UltimateAbletonMCP"
-Issues = "https://github.com/nafianjaaay/UltimateAbletonMCP/issues"
-Changelog = "https://github.com/nafianjaaay/UltimateAbletonMCP/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/nafianjaaay/ultimate-ableton-mcp"
+Repository = "https://github.com/nafianjaaay/ultimate-ableton-mcp"
+Issues = "https://github.com/nafianjaaay/ultimate-ableton-mcp/issues"
+Changelog = "https://github.com/nafianjaaay/ultimate-ableton-mcp/blob/main/CHANGELOG.md"
 
 [project.scripts]
 ultimate-ableton-mcp = "ultimate_ableton_mcp.__main__:main"

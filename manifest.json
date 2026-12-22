@@ -6,11 +6,11 @@
   "description": "Windows-first Ableton Live 12 Suite MCP server with 5-layer AI Ears, 144 MIT plugin maps, guarded MIDI edits, and live studio UI.",
   "author": {
     "name": "Nafian Falah Akbar",
-    "url": "https://github.com/nafianjaaay/UltimateAbletonMCP"
+    "url": "https://github.com/nafianjaaay/ultimate-ableton-mcp"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/nafianjaaay/UltimateAbletonMCP"
+    "url": "https://github.com/nafianjaaay/ultimate-ableton-mcp"
   },
   "license": "MIT",
   "server": {

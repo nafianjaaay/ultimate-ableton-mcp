@@ -1,14 +1,14 @@
 # Ultimate Ableton MCP
 
-[![CI](https://github.com/nafianjaaay/UltimateAbletonMCP/actions/workflows/ci.yml/badge.svg)](https://github.com/nafianjaaay/UltimateAbletonMCP/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/nafianjaaay/UltimateAbletonMCP)](https://github.com/nafianjaaay/UltimateAbletonMCP/releases/latest)
+[![CI](https://github.com/nafianjaaay/ultimate-ableton-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/nafianjaaay/ultimate-ableton-mcp/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/nafianjaaay/ultimate-ableton-mcp)](https://github.com/nafianjaaay/ultimate-ableton-mcp/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 An Ableton MCP server (Model Context Protocol server for Ableton Live 12 Suite) built for Windows first, pairing guarded MIDI and project control with a 5-layer audio perception pipeline so an assistant can measure what it creates before making the next edit.
 
 This project is independent open-source software and is not affiliated with or endorsed by Ableton AG.
 
-Latest release downloads (wheel, Remote Script zip, Windows `wasapi-tap` binary, and SHA-256 checksums): [releases/latest](https://github.com/nafianjaaay/UltimateAbletonMCP/releases/latest).
+Latest release downloads (wheel, Remote Script zip, Windows `wasapi-tap` binary, and SHA-256 checksums): [releases/latest](https://github.com/nafianjaaay/ultimate-ableton-mcp/releases/latest).
 
 ![Animated Dark Obsidian Liquid Glass dashboard from Ultimate Ableton MCP showing real 4-bar 124 BPM waveform, spectrogram, LUFS gauge, goniometer, MIDI, EQ Eight curve, and Mix Critic loop](docs/media/hero-demo.gif)
 
@@ -27,8 +27,8 @@ Requirements: Ableton Live 12 Suite (Live 11+ works for core Remote Script contr
 1. Clone and install dependencies:
 
 ```powershell
-git clone https://github.com/nafianjaaay/UltimateAbletonMCP.git
-cd UltimateAbletonMCP
+git clone https://github.com/nafianjaaay/ultimate-ableton-mcp.git
+cd ultimate-ableton-mcp
 uv sync --python 3.12 --extra dev
 ```
 
@@ -64,7 +64,7 @@ Claude Desktop, Cursor, or any stdio MCP client:
       "command": "uv",
       "args": [
         "--directory",
-        "/path/to/UltimateAbletonMCP",
+        "/path/to/ultimate-ableton-mcp",
         "run",
         "ultimate-ableton-mcp",
         "serve",

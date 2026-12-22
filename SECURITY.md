@@ -8,6 +8,6 @@
 
 ## Reporting a vulnerability
 
-Do not open a public issue for security problems. Report them privately through GitHub Security Advisories at `https://github.com/nafianjaaay/UltimateAbletonMCP/security/advisories/new`.
+Do not open a public issue for security problems. Report them privately through GitHub Security Advisories at `https://github.com/nafianjaaay/ultimate-ableton-mcp/security/advisories/new`.
 
 Include reproduction steps and sanitized logs without real tokens, local usernames, or audio files.
