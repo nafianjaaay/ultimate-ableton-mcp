@@ -182,8 +182,7 @@ def capture_ableton_resampling(
             st_val = float(start_time_beats)
             if not math.isfinite(st_val) or st_val < 0.0:
                 raise ValueError(f"start_time_beats must be finite and >= 0, got {start_time_beats!r}")
-            bridge.call("transport", {"action": "jump_to_time", "time": st_val})
-        time.sleep(0.1)
+        time.sleep(0.15)
 
         rec_idx = _find_track_index(bridge, rid)
         if rec_idx is None:
@@ -196,12 +195,21 @@ def capture_ableton_resampling(
         if source_clip_slot is not None and source_clip_slot[0] == rec_idx:
             raise ValueError("source_clip_slot cannot reference the temporary resampling track")
 
-        bridge.call("lom_call", {"path": f"song.tracks[{rec_idx}].clip_slots[0]", "method": "fire"})
         if source_clip_slot is not None:
             st_idx, sc_idx = source_clip_slot
+            bridge.call("lom_call", {"path": f"song.tracks[{rec_idx}].clip_slots[0]", "method": "fire"})
             bridge.call("lom_call", {"path": f"song.tracks[{st_idx}].clip_slots[{sc_idx}]", "method": "fire"})
-        elif not prev_playing:
-            bridge.call("transport", {"action": "play"})
+        else:
+            # In Live 12.3, play() resets to start_marker; jump_to_time() sticks cleanly only AFTER play().
+            if start_time_beats is not None:
+                bridge.call("transport", {"action": "back_to_arranger"})
+            if not prev_playing:
+                bridge.call("transport", {"action": "play"})
+            if start_time_beats is not None:
+                time.sleep(0.12)
+                bridge.call("transport", {"action": "jump_to_time", "time": float(start_time_beats)})
+                time.sleep(0.1)
+            bridge.call("lom_call", {"path": f"song.tracks[{rec_idx}].clip_slots[0]", "method": "fire"})
 
         time.sleep(dur)
 
@@ -216,10 +224,12 @@ def capture_ableton_resampling(
         if stop_transport_after and not prev_playing:
             bridge.call("transport", {"action": "stop"})
 
-        # Wait for Live to finalize WAV header and flush readable samples to disk.
+        # Wait for Live to stop writing and expose a stable WAV path on disk.
+        # Note: on Windows Live holds an exclusive handle until the temp track is deleted,
+        # so sf.info() may raise LibsndfileError while locked; release the lock before reading.
         last_size = -1
         for _ in range(25):
-            time.sleep(0.12)
+            time.sleep(0.15)
             cur_rec_idx = _find_track_index(bridge, rid)
             if cur_rec_idx is None:
                 break
@@ -234,21 +244,18 @@ def capture_ableton_resampling(
                 if cand.is_file():
                     sz = cand.stat().st_size
                     if sz > 100 and sz == last_size:
-                        try:
-                            info = sf.info(str(cand))
-                            if info.frames > 0:
-                                recorded_path = cand
-                                break
-                        except sf.LibsndfileError:
-                            pass
+                        recorded_path = cand
+                        break
                     last_size = sz
 
         if recorded_path is None:
+            _delete_temp_track()
             return {
                 "ok": False,
                 "backend": "live_resampling_pass",
                 "reason": "Recording completed but Ableton did not expose a finalized WAV file in time.",
                 "temp_track_deleted": track_deleted,
+                "cleanup_error": cleanup_error,
             }
 
         output_wav.parent.mkdir(parents=True, exist_ok=True)
