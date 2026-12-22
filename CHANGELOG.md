@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1 - 2026-12-22
+
+- Fixed 4 real Ableton Live 12.3.2 Suite C++ LOM quirks caught during live `verify-live` testing:
+  - `get_track_routing` / `set_track_routing`: handle `RuntimeError: Main and Return Tracks have no monitoring state!` on Group, Main, and Return tracks (`monitoring_supported: false`).
+  - `track_sub_routing`: handle `RuntimeError: This Track can not be collapsed` when reading `fold_state` on non-foldable tracks, and `RuntimeError: Main track has no crossfader assignment!` on Main track.
+  - `list_arrangement_clips` / `delete_arrangement_clips`: handle `RuntimeError: Main, Group and Return Tracks have no arrangement clips`.
+  - `scene_props`: handle `None` values returned by Live for unset scene `color_index`, `tempo`, or time signature fields.
+- `get_session_overview`: label foldable group tracks as `"type": "group"` instead of `"audio"`.
+
 ## 0.4.0 - 2026-12-22
 
 - Hardened the entire Remote Script following a fresh-context adversarial audit of all 9 modules (38 findings addressed):

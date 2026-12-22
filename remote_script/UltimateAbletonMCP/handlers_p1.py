@@ -173,18 +173,31 @@ class P1HandlersMixin:
         elif action != "get":
             raise ValueError("action must be get or set")
 
+        def _safe_attr(obj: Any, attr: str, default: Any = None) -> Any:
+            try:
+                return getattr(obj, attr)
+            except (RuntimeError, AttributeError):
+                return default
+
+        is_fold = bool(_safe_attr(track, "is_foldable", False))
+        fold_val = bool(_safe_attr(track, "fold_state", False)) if is_fold else False
+        in_ch = _safe_attr(track, "input_routing_channel", None)
+        out_ch = _safe_attr(track, "output_routing_channel", None)
+        td_obj = _safe_attr(track.mixer_device, "track_delay", None)
+        cf_val = _safe_attr(track.mixer_device, "crossfade_assign", 1)
+
         return {
             "track": label,
             "changed": changed,
-            "input_routing_channel": str(getattr(getattr(track, "input_routing_channel", None), "display_name", "")),
-            "output_routing_channel": str(getattr(getattr(track, "output_routing_channel", None), "display_name", "")),
-            "track_delay_ms": float(getattr(getattr(track.mixer_device, "track_delay", None), "value", 0.0)),
-            "crossfade_assign": int(getattr(track.mixer_device, "crossfade_assign", 1)),
-            "is_foldable": bool(getattr(track, "is_foldable", False)),
-            "is_grouped": bool(getattr(track, "is_grouped", False)),
-            "fold_state": bool(getattr(track, "fold_state", False)),
-            "output_meter_left": round(float(getattr(track, "output_meter_left", 0.0)), 4),
-            "output_meter_right": round(float(getattr(track, "output_meter_right", 0.0)), 4),
+            "input_routing_channel": str(getattr(in_ch, "display_name", "")) if in_ch is not None else "",
+            "output_routing_channel": str(getattr(out_ch, "display_name", "")) if out_ch is not None else "",
+            "track_delay_ms": float(getattr(td_obj, "value", 0.0)) if td_obj is not None else 0.0,
+            "crossfade_assign": int(cf_val) if cf_val is not None else 1,
+            "is_foldable": is_fold,
+            "is_grouped": bool(_safe_attr(track, "is_grouped", False)),
+            "fold_state": fold_val,
+            "output_meter_left": round(float(_safe_attr(track, "output_meter_left", 0.0)), 4),
+            "output_meter_right": round(float(_safe_attr(track, "output_meter_right", 0.0)), 4),
         }
 
     def cmd_groove_pool(self, params: dict[str, Any]) -> dict[str, Any]:

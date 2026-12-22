@@ -248,3 +248,66 @@ def test_adversarial_review_regressions():
         c.close()
         srv.stop()
 
+
+def test_live_1232_real_lom_quirks():
+    """Reproduce exact RuntimeError and None behaviors observed on live Ableton Live 12.3.2."""
+    srv, port, song = _make_server()
+
+    class _GroupTrack:
+        name = "VOCAL"
+        is_foldable = True
+        is_grouped = False
+        fold_state = True
+        has_midi_input = False
+        output_meter_left = 0.0
+        output_meter_right = 0.0
+        _live_ptr = 999
+        devices: list = []
+        clip_slots: list = []
+
+        @property
+        def current_monitoring_state(self):
+            raise RuntimeError("Main and Return Tracks have no monitoring state!")
+
+        @property
+        def arrangement_clips(self):
+            raise RuntimeError("Main, Group and Return Tracks have no arrangement clips")
+
+        class _Mixer:
+            @property
+            def crossfade_assign(self):
+                raise RuntimeError("Main track has no crossfader assignment!")
+
+            class _Param:
+                value = 0.85
+
+            volume = _Param()
+            panning = _Param()
+            sends: list = []
+
+        mixer_device = _Mixer()
+
+    song.tracks.append(_GroupTrack())  # type: ignore[arg-type]
+    song.scenes[0].color_index = None  # type: ignore[assignment]
+    # Regular non-foldable track raising on fold_state read
+    orig_track = song.tracks[1]
+    orig_track.is_foldable = False
+    c = AbletonBridgeClient(Settings(host="127.0.0.1", port=port))
+    try:
+        c.connect()
+        ov = c.call("get_session_overview")
+        grp = next(t for t in ov["tracks"] if t["name"] == "VOCAL")
+        assert grp["type"] == "group"
+        rt = c.call("get_track_routing", {"track_id": grp["track_id"]})
+        assert rt["monitoring_supported"] is False and rt["current_monitoring_state"] is None
+        sub = c.call("track_sub_routing", {"track_id": grp["track_id"], "action": "get"})
+        assert sub["is_foldable"] is True
+        arr = c.call("list_arrangement_clips", {"track_id": grp["track_id"]})
+        assert arr["clips"] == []
+        sp = c.call("scene_props", {"scene_index": 0, "action": "get"})
+        assert sp["color_index"] == 0
+    finally:
+        c.close()
+        srv.stop()
+
+

@@ -318,15 +318,36 @@ class ExtendedHandlersMixin:
 
     def cmd_get_track_routing(self, params: dict[str, Any]) -> dict[str, Any]:
         track, label = self._resolve_track_ext(params)
+
+        def _safe_disp(attr: str) -> str:
+            try:
+                obj = getattr(track, attr, None)
+                return str(getattr(obj, "display_name", "")) if obj is not None else ""
+            except (RuntimeError, AttributeError):
+                return ""
+
+        def _safe_list(attr: str) -> list[str]:
+            try:
+                return [str(x.display_name) for x in getattr(track, attr, [])]
+            except (RuntimeError, AttributeError):
+                return []
+
+        mon_state: int | None
+        try:
+            mon_state = int(track.current_monitoring_state)
+        except (RuntimeError, AttributeError):
+            mon_state = None
+
         return {
             "track": label,
-            "input_routing_type": getattr(getattr(track, "input_routing_type", None), "display_name", ""),
-            "input_routing_channel": getattr(getattr(track, "input_routing_channel", None), "display_name", ""),
-            "output_routing_type": getattr(getattr(track, "output_routing_type", None), "display_name", ""),
-            "output_routing_channel": getattr(getattr(track, "output_routing_channel", None), "display_name", ""),
-            "available_input_types": [x.display_name for x in getattr(track, "available_input_routing_types", [])],
-            "available_output_types": [x.display_name for x in getattr(track, "available_output_routing_types", [])],
-            "current_monitoring_state": int(getattr(track, "current_monitoring_state", 1)),
+            "input_routing_type": _safe_disp("input_routing_type"),
+            "input_routing_channel": _safe_disp("input_routing_channel"),
+            "output_routing_type": _safe_disp("output_routing_type"),
+            "output_routing_channel": _safe_disp("output_routing_channel"),
+            "available_input_types": _safe_list("available_input_routing_types"),
+            "available_output_types": _safe_list("available_output_routing_types"),
+            "current_monitoring_state": mon_state,
+            "monitoring_supported": mon_state is not None,
         }
 
     def cmd_set_track_routing(self, params: dict[str, Any]) -> dict[str, Any]:
@@ -347,7 +368,10 @@ class ExtendedHandlersMixin:
             track.output_routing_type = match
             changed["output_routing_type"] = match.display_name
         if "monitoring_state" in params:
-            track.current_monitoring_state = int(params["monitoring_state"])
+            try:
+                track.current_monitoring_state = int(params["monitoring_state"])
+            except (RuntimeError, AttributeError) as exc:
+                raise ValueError(f"Monitoring state is not supported on track '{label}'") from exc
             changed["monitoring_state"] = int(params["monitoring_state"])
         return {"track": label, "changed": changed, "undo_excluded": ["monitoring_state"] if "monitoring_state" in changed else []}
 
@@ -412,7 +436,11 @@ class ExtendedHandlersMixin:
     def cmd_list_arrangement_clips(self, params: dict[str, Any]) -> dict[str, Any]:
         track, label = self._resolve_track_ext(params)
         clips = []
-        for idx, c in enumerate(getattr(track, "arrangement_clips", [])):
+        try:
+            raw_clips = list(getattr(track, "arrangement_clips", []) or [])
+        except (RuntimeError, AttributeError):
+            raw_clips = []
+        for idx, c in enumerate(raw_clips):
             clips.append({
                 "index": idx,
                 "name": str(getattr(c, "name", "")),
@@ -429,7 +457,10 @@ class ExtendedHandlersMixin:
         end = finite_float(params["end_time"], "end_time", 0.0)
         if end < start:
             raise ValueError("end_time must be >= start_time")
-        clips = list(getattr(track, "arrangement_clips", []))
+        try:
+            clips = list(getattr(track, "arrangement_clips", []) or [])
+        except (RuntimeError, AttributeError):
+            return {"track": label, "deleted_count": 0}
         to_del = []
         for c in clips:
             ct = float(getattr(c, "start_time", getattr(c, "start_marker", 0.0)))

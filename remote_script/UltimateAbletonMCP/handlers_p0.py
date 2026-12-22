@@ -346,15 +346,23 @@ class P0HandlersMixin:
                     scene.color_index = max(0, min(69, int(params["color_index"])))
 
             self._p0_undo(_apply)
+        def _opt_float(attr: str, default: float = 0.0) -> float:
+            v = getattr(scene, attr, None)
+            return float(v) if v is not None else default
+
+        def _opt_int(attr: str, default: int = 0) -> int:
+            v = getattr(scene, attr, None)
+            return int(v) if v is not None else default
+
         return {
             "scene_index": sidx,
-            "name": str(getattr(scene, "name", "")),
-            "tempo": float(getattr(scene, "tempo", 0.0)),
+            "name": str(getattr(scene, "name", "") or ""),
+            "tempo": _opt_float("tempo", 0.0),
             "tempo_enabled": bool(getattr(scene, "tempo_enabled", False)),
-            "time_signature_numerator": int(getattr(scene, "time_signature_numerator", 4)),
-            "time_signature_denominator": int(getattr(scene, "time_signature_denominator", 4)),
+            "time_signature_numerator": _opt_int("time_signature_numerator", 4),
+            "time_signature_denominator": _opt_int("time_signature_denominator", 4),
             "time_signature_enabled": bool(getattr(scene, "time_signature_enabled", False)),
-            "color_index": int(getattr(scene, "color_index", 0)),
+            "color_index": _opt_int("color_index", 0),
         }
 
     def cmd_quantization(self, params: dict[str, Any]) -> dict[str, Any]:

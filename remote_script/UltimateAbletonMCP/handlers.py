@@ -291,7 +291,7 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
                 "index": idx,
                 "track_id": _obj_id(t, f"t{idx}"),
                 "name": str(_safe_get(t, "name", "")),
-                "type": "midi" if _safe_get(t, "has_midi_input", False) else "audio",
+                "type": "group" if _safe_get(t, "is_foldable", False) else ("midi" if _safe_get(t, "has_midi_input", False) else "audio"),
                 "mute": bool(_safe_get(t, "mute", False)),
                 "solo": bool(_safe_get(t, "solo", False)),
                 "arm": bool(_safe_get(t, "arm", False)),
