@@ -20,8 +20,8 @@ audio-codecs = [
     "av>=12.0.0",
 ]
 ml-gpu = [
-    "torch>=2.3.0",
-    "torchaudio>=2.3.0",
+    "torch>=2.1.0",
+    "torchaudio>=2.1.0",
     "librosa>=0.10.2",
 ]
 ml-basic-pitch = [

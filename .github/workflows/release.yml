@@ -76,6 +76,6 @@ jobs:
           fi
       - uses: softprops/action-gh-release@v2
         with:
-          name: "Ultimate Ableton MCP ${GITHUB_REF_NAME}"
+          name: "Ultimate Ableton MCP ${{ github.ref_name }}"
           body_path: release-notes.md
           files: release-assets/*
