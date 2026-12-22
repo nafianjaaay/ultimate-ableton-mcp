@@ -1,6 +1,11 @@
 """5-layer AI Ears perception package."""
 
-from .capture import capture_ableton_wasapi, list_capture_backends, load_audio_file
+from .capture import (
+    capture_ableton_resampling,
+    capture_ableton_wasapi,
+    list_capture_backends,
+    load_audio_file,
+)
 from .critic import critique_mix
 from .diff import hear_diff, match_loudness
 from .dsp import (
@@ -23,6 +28,7 @@ __all__ = [
     "PrivacyConsentError",
     "analyze_audio",
     "build_bar_timeline",
+    "capture_ableton_resampling",
     "capture_ableton_wasapi",
     "check_cloud_audio_allowed",
     "check_track_sanity",

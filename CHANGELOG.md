@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 - 2026-12-22
+
+- Implemented automated ASIO-proof & cross-platform `live_resampling_pass` (`capture_ableton_resampling`) in `ears/capture.py`:
+  - Creates a temporary muted `UA_RESAMPLE_TMP` audio track routed to `Resampling` with monitor Off (`2`, zero feedback), records Live's internal master bus to disk, releases Windows `WinError 32` sharing locks by deleting the temp track on `PermissionError`, copies the WAV safely, validates non-zero RMS, and restores `clip_trigger_quantization` and transport state in `finally`.
+  - Updated `capture_audio` MCP tool with `backend="auto" | "wasapi" | "resampling"` so exclusive ASIO and macOS users automatically close the listen loop.
+  - Verified live on Ableton Live 12.3.2 Suite (ASIO): captured 2.183s of 44.1 kHz stereo audio from `Operator` (`-7.84 LUFS`, `+0.01 dBTP`, 36 clipped samples, `297 Hz` centroid, `LOW_MID_BUILDUP` alert).
+- Rebuilt `offline/plugin_racks.py` using Ableton Live 12's real `<GroupDevicePreset>` / `<Vst3Preset>` / `<PluginParameterSettings>` `.adg` schema (with `<MixerPreset>`, `<PresetRef>`, `<ZoneSettings>`, optional `.vstpreset` `ProcessorState`/`ControllerState`, and macro wiring with `-1e9..1e9` range):
+  - Verified live inside Ableton Live 12.3.2 Suite: generated `Serum 2` (`4,250 B`) and `FabFilter Pro-Q 4` (`4,206 B`) `.adg` racks loaded cleanly and exposed **129/129 parameters** (`Device On` + all 128 VST3 parameters with real display units).
+- Fixed 3 additional real Ableton Live 12.3.2 LOM quirks caught during P0/P1 live testing:
+  - `audio_clip_props` (`add_warp_marker`): construct native `Live.Clip.WarpMarker(beat_time, sample_time)` inside Live instead of passing a raw `dict`; also return `file_path`.
+  - `display_values.py`: parse ratio strings such as `"3.00 : 1"` and `"inf : 1"` and step inward when `hi` formats as infinity, fixing `Compressor.Ratio` across all built-in device chains (`vocal`, `bass`, `lead`, `sidechain_duck`).
+  - `apply_device_chain`: accept both `{"name": ..., "params": ...}` dicts and `[name, params]` tuples; `lom_get`: support bracket notation (`song.tracks[0]`) alongside dot-digits (`song.tracks.0`).
+- Expanded `ml_worker/worker.py` with `audio_features` (`librosa`), `clap` (zero-shot semantic audio tagging, fp16), `muq` (`MuQ-MuLan` similarity, fp16), and `mosqito` (Zwicker loudness/sharpness/roughness) while preserving strict sequential 4 GB VRAM cleanup.
+- Added PyPI classifiers to `pyproject.toml`, manual Trusted Publishing workflow (`.github/workflows/publish-pypi.yml`), and `docs/MACOS_AND_ASIO.md`.
+
 ## 0.4.2 - 2026-12-22
 
 - Fixed 3 additional real Ableton Live 12.3.2 Suite C++ LOM quirks caught during the exhaustive live torture test:

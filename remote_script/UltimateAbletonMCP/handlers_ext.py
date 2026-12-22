@@ -294,7 +294,11 @@ class ExtendedHandlersMixin:
         track, label = self._resolve_track_ext(params)
         chain_steps: list[dict[str, Any]] = params.get("devices", [])
         loaded_summary: list[dict[str, Any]] = []
-        for step in chain_steps:
+        for raw_step in chain_steps:
+            if isinstance(raw_step, (list, tuple)) and len(raw_step) == 2:
+                step: dict[str, Any] = {"name": raw_step[0], "params": raw_step[1]}
+            else:
+                step = raw_step
             dev_name = str(step["name"])
             item = _find_browser_item(
                 self.browser,

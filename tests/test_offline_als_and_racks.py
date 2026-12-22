@@ -62,7 +62,22 @@ def test_serum2_vst3_uid_conversion_and_adg_xml():
     uid = vst3_uid_to_int32_tuple("56534558667350736572756D20320000")
     assert uid == (1448297816, 1718833267, 1701999981, 540147712)
 
-    adg_gz = build_plugin_rack_adg_xml("Serum 2", "56534558667350736572756D20320000", [0, 2000003, 7000000])
+    adg_gz = build_plugin_rack_adg_xml(
+        "Serum 2",
+        "56534558667350736572756D20320000",
+        [0, 2000003, 7000000],
+        rack_type="instrument",
+        macro_names=["Cutoff", "Drive"],
+        macro_map={0: 0, 1: 1},
+    )
     root = ET.fromstring(gzip.decompress(adg_gz))
-    param_ids = [el.attrib["Value"] for el in root.findall(".//PluginFloatParameter/ParameterId")]
+    assert root.find("./GroupDevicePreset/Device/InstrumentGroupDevice") is not None
+    assert root.find("./GroupDevicePreset/BranchPresets/InstrumentBranchPreset/ZoneSettings") is not None
+    assert root.find("./GroupDevicePreset/BranchPresets/InstrumentBranchPreset/MixerPreset") is not None
+    assert root.find("./GroupDevicePreset/PresetRef/AbletonDefaultPresetRef") is not None
+    param_ids = [el.attrib["Value"] for el in root.findall(".//PluginParameterSettings/ParameterId")]
     assert param_ids == ["0", "2000003", "7000000"]
+    macro_idxs = [el.attrib["Value"] for el in root.findall(".//PluginParameterSettings/MacroControlIndex")]
+    assert macro_idxs == ["0", "1", "-1"]
+    uid_fields = [root.find(f".//Vst3Preset/Uid/Fields.{i}").attrib["Value"] for i in range(4)]
+    assert uid_fields == ["1448297816", "1718833267", "1701999981", "540147712"]

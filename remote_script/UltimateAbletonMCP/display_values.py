@@ -14,23 +14,32 @@ PARAM_ALIASES = {
     "filter freq": ("filter freq", "frequency", "cutoff"),
 }
 
-_UNIT_RE = re.compile(r"^\s*([+-]?(?:\d+(?:,\d{3})*(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)\s*(k?hz|ms|s|db|%|st|ct)?\s*$", re.I)
+_UNIT_RE = re.compile(
+    r"^\s*([+-]?(?:\d+(?:,\d{3})*(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)\s*(k?hz|ms|s|db|%|st|ct|:\s*1)?\s*$",
+    re.I,
+)
+_INF_RE = re.compile(r"^\s*([+-])?(?:inf|∞)\s*(db|:\s*1)?\s*$", re.I)
 
 
 def parse_target_number(text: str) -> tuple[float, str] | None:
-    """Parse strings like '800 Hz', '2.5 kHz', '-6 dB', '-inf dB', 'Off', '120 ms', '1.5 s', '70 %'."""
+    """Parse strings like '800 Hz', '2.5 kHz', '-6 dB', '-inf dB', '3.00 : 1', 'inf : 1', 'Off', '120 ms', '70 %'."""
     low = text.strip().lower()
-    if low in ("-inf", "-inf db", "-∞", "-∞ db", "off"):
-        return -math.inf, "db" if "db" in low else ""
-    if low in ("+inf", "inf", "+inf db"):
-        return math.inf, "db" if "db" in low else ""
+    if low == "off":
+        return -math.inf, ""
+    inf_m = _INF_RE.match(text)
+    if inf_m:
+        sign = -math.inf if inf_m.group(1) == "-" else math.inf
+        raw_u = (inf_m.group(2) or "").lower().replace(" ", "")
+        return sign, "db" if raw_u == "db" else ""
     m = _UNIT_RE.match(text)
     if not m:
         return None
     val = float(m.group(1).replace(",", ""))
     if not math.isfinite(val):
         return None
-    unit = (m.group(2) or "").lower()
+    unit = (m.group(2) or "").lower().replace(" ", "")
+    if unit == ":1":
+        unit = ""
     if unit == "khz":
         return val * 1000.0, "hz"
     if unit == "s":
@@ -44,7 +53,9 @@ def find_parameter(device: Any, name: str) -> Any:
     if not low:
         raise ValueError("Parameter name must not be empty")
     params = list(getattr(device, "parameters", []))
-    by_low = {str(p.name).lower(): p for p in params}
+    by_low: dict[str, Any] = {}
+    for p in params:
+        by_low.setdefault(str(p.name).lower(), p)
     if low in by_low:
         return by_low[low]
     for alt in PARAM_ALIASES.get(low, ()):
@@ -70,8 +81,26 @@ def _norm_token(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", s.lower())
 
 
+def _bisect_finite_boundary(param: Any, inf_side: float, finite_side: float, steps: int = 12) -> tuple[float, tuple[float, str]]:
+    """Find the furthest finite point between an infinite endpoint and a known-finite point."""
+    best_v = finite_side
+    best_p = parse_target_number(_display_str(param, finite_side))
+    assert best_p is not None and math.isfinite(best_p[0])
+    lo_b, hi_b = inf_side, finite_side
+    for _ in range(steps):
+        mid = 0.5 * (lo_b + hi_b)
+        dm = parse_target_number(_display_str(param, mid))
+        if dm is not None and math.isfinite(dm[0]):
+            best_v = mid
+            best_p = dm
+            hi_b = mid
+        else:
+            lo_b = mid
+    return best_v, best_p
+
+
 def solve_display_value(param: Any, target: str | int | float, *, max_steps: int = 32) -> float:
-    """Map a display string (e.g. '800 Hz', '-6 dB', 'On', 'High Pass 48dB') or raw float to param.value."""
+    """Map a display string (e.g. '800 Hz', '-6 dB', 'On', '3.00 : 1', 'inf : 1') or raw float to param.value."""
     lo = float(param.min)
     hi = float(param.max)
     if isinstance(target, bool):
@@ -83,13 +112,14 @@ def solve_display_value(param: Any, target: str | int | float, *, max_steps: int
         return max(lo, min(hi, x))
 
     target_s = str(target).strip()
+    parsed_target = parse_target_number(target_s)
     target_tok = _norm_token(target_s)
-    if not target_tok and target_s not in ("-∞",):
+    if not target_tok and parsed_target is None:
         raise ValueError(f"Empty display target for parameter '{param.name}'")
 
     # 1. Quantized/enum check (On/Off, Filter Type, Mode, etc.).
     is_quantized = bool(getattr(param, "is_quantized", False))
-    if is_quantized or (hi - lo <= 16 and target_s.isalpha()):
+    if is_quantized or (parsed_target is None and hi - lo <= 16 and target_s.isalpha()):
         items = list(getattr(param, "value_items", []))
         if items:
             for idx, label in enumerate(items):
@@ -108,7 +138,6 @@ def solve_display_value(param: Any, target: str | int | float, *, max_steps: int
         raise ValueError(f"Display value '{target_s}' not found on quantized parameter '{param.name}'")
 
     # 2. Numeric unit binary search against Live's monotonic str_for_value readout.
-    parsed_target = parse_target_number(target_s)
     if parsed_target is None:
         for frac in (0.0, 1.0, 0.5):
             v = lo + (hi - lo) * frac
@@ -117,37 +146,48 @@ def solve_display_value(param: Any, target: str | int | float, *, max_steps: int
         raise ValueError(f"Could not parse display value '{target_s}' for parameter '{param.name}'")
 
     want_num, want_unit = parsed_target
-    if math.isinf(want_num):
-        return lo if want_num < 0 else hi
-
-    # Probe endpoints (step inward slightly if low endpoint formats as "-inf dB" / "Off").
     d_lo = parse_target_number(_display_str(param, lo))
     d_hi = parse_target_number(_display_str(param, hi))
-    if d_hi is None:
-        raise ValueError(f"Parameter '{param.name}' readout '{_display_str(param, hi)}' is not numeric")
 
     a, b = lo, hi
     if d_lo is None or math.isinf(d_lo[0]):
-        # Find first finite point near the bottom so binary search stays valid.
-        probe = lo
-        found_finite = False
-        for step in (0.001, 0.005, 0.02, 0.05, 0.1, 0.2):
+        probe_lo: float | None = None
+        for step in (0.001, 0.005, 0.02, 0.05, 0.1, 0.2, 0.5):
             cand = lo + (hi - lo) * step
             dp = parse_target_number(_display_str(param, cand))
             if dp is not None and math.isfinite(dp[0]):
-                probe = cand
-                d_lo = dp
-                found_finite = True
+                probe_lo = cand
                 break
-        if not found_finite or d_lo is None:
+        if probe_lo is None:
+            if math.isinf(want_num):
+                return lo if want_num < 0 else hi
             raise ValueError(f"Parameter '{param.name}' has no finite numeric range")
-        a = probe
+        a, d_lo = _bisect_finite_boundary(param, lo, probe_lo)
 
-    # Check unit compatibility when both sides declare a unit.
-    if want_unit and d_hi[1] and want_unit != d_hi[1]:
-        raise ValueError(f"Unit mismatch for '{param.name}': got '{want_unit}', device displays '{d_hi[1]}'")
+    if d_hi is None or math.isinf(d_hi[0]):
+        probe_hi: float | None = None
+        for step in (0.999, 0.995, 0.98, 0.95, 0.9, 0.8, 0.5):
+            cand = lo + (hi - lo) * step
+            dp = parse_target_number(_display_str(param, cand))
+            if dp is not None and math.isfinite(dp[0]):
+                probe_hi = cand
+                break
+        if probe_hi is None:
+            if math.isinf(want_num):
+                return lo if want_num < 0 else hi
+            raise ValueError(f"Parameter '{param.name}' readout '{_display_str(param, hi)}' is not numeric")
+        b, d_hi = _bisect_finite_boundary(param, hi, probe_hi)
+
+    ref_unit = d_hi[1] or d_lo[1]
+    if want_unit and ref_unit and want_unit != ref_unit:
+        raise ValueError(f"Unit mismatch for '{param.name}': got '{want_unit}', device displays '{ref_unit}'")
 
     ascending = d_hi[0] >= d_lo[0]
+    if math.isinf(want_num):
+        if want_num < 0:
+            return lo if ascending else hi
+        return hi if ascending else lo
+
     best_v = a
     best_err = abs(d_lo[0] - want_num)
     if abs(d_hi[0] - want_num) < best_err:
@@ -158,18 +198,32 @@ def solve_display_value(param: Any, target: str | int | float, *, max_steps: int
         mid = 0.5 * (a + b)
         dm = parse_target_number(_display_str(param, mid))
         if dm is None or not math.isfinite(dm[0]):
-            # Skip unparseable/dead zone upward toward finite display values.
-            a = mid
+            if dm is not None and math.isinf(dm[0]):
+                go_high = (dm[0] < 0) == ascending
+                if go_high:
+                    a = mid
+                else:
+                    b = mid
+            elif mid > best_v:
+                b = mid
+            else:
+                a = mid
             continue
-        err = abs(dm[0] - want_num)
+        cur = dm[0]
+        err = abs(cur - want_num)
         if err < best_err:
             best_v = mid
             best_err = err
-        if err <= max(1e-3, abs(want_num) * 0.002):
-            return round(mid, 6)
-        go_right = (dm[0] < want_num) if ascending else (dm[0] > want_num)
-        if go_right:
-            a = mid
+        if err <= max(1e-4, abs(want_num) * 0.002):
+            return mid
+        if ascending:
+            if cur < want_num:
+                a = mid
+            else:
+                b = mid
         else:
-            b = mid
-    return round(best_v, 6)
+            if cur > want_num:
+                a = mid
+            else:
+                b = mid
+    return best_v

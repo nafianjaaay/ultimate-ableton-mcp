@@ -86,7 +86,7 @@ Use `--profile default` to advertise a smaller core tool list, or `--profile ful
 | Concurrency and undo | `expected_rev` and `expected_project_rev` conflict checks, delta reads (`since_rev`), idempotent `operation_id` receipts, selective MIDI rollback, and explicit `undo_excluded` reporting. |
 | Audio perception | ITU-R BS.1770-4 LUFS, 4x oversampled true peak, sub-150 Hz phase correlation, Bark/ERB stem masking fixes, bar-aligned energy timeline, symbolic-vs-acoustic sanity checks, phone/club-mono/car/quiet translation simulations, loudness-matched `hear_diff`, and inline spectrogram PNG output. |
 | Mix critic loop | MixAgent-inspired ranked repair proposals that honor `protected_tracks` stored in the Producer Brief and flag regressions for immediate revert. |
-| Windows capture | Native Rust `wasapi-tap.exe` targeting `Ableton Live 12 Suite.exe` PID trees without virtual audio cables. |
+| Windows and ASIO capture | Native Rust `wasapi-tap.exe` targeting `Ableton Live 12 Suite.exe` PID trees (non-ASIO) plus automatic ASIO-proof and cross-platform `live_resampling_pass` via a temporary muted `Resampling` track. See [docs/MACOS_AND_ASIO.md](docs/MACOS_AND_ASIO.md). |
 | Music and offline tools | Lossless `bar|beat` MIDI notation, 7 drum styles, Euclidean rhythms, voice-led chords, basslines, humanize, Turkish makam `.ascl` export, offline `.als` inspect/diff/lint, and VST3 `.adg` rack generation. |
 | Memory and graph | Read-only Cypher-like `MATCH` queries over Live Set topology, project memory inside `.als` via `Song.set_data`, and a local A/B audition taste ledger. |
 | Arrangement and mixing (v0.2) | Browser search/load, device reorder/enable/delete/open window, display-unit parameter setting (`"800 Hz"`, `"-6 dB"`, `"High Pass 48dB"`), 8 native Live 12 chains (`vocal`, `drum_bus`, `bass`, `pad`, `lead`, `master`, `master_club`, `sidechain_duck`), Rack chains, Drum Rack pads, macros, track routing, sidechain source, scene control, section arrangement builder, and snare-roll/sweep transitions. |
@@ -109,8 +109,8 @@ Use `--profile default` to advertise a smaller core tool list, or `--profile ful
 
 - Live's volume slider maps `0.85` to `0.0 dB` (and `1.0` to `+6.0 dB`). Use `volume_db` arguments rather than guessing normalized floats.
 - Live's Python API does not record track name, solo, or arm changes in native Undo history. Tools modifying those fields return an `undo_excluded` array.
-- Exclusive Windows ASIO drivers bypass the Windows WASAPI audio engine. If `capture_audio` detects silence while Live is playing, switch to Live Resampling or an M4L signal tap.
-- Large VST3 plugins such as Serum 2 expose zero parameters in Live's Configure list by default. `generate_vst3_rack` writes an `.adg` rack preset with VST3 `ParamID` entries so Live exposes up to 128 parameters on load.
+- Exclusive Windows ASIO drivers bypass the Windows WASAPI audio engine. `capture_audio(backend="auto")` detects silence from `wasapi-tap.exe` and automatically falls back to `live_resampling_pass` (records Live's internal `Resampling` bus via a temporary muted track). See [docs/MACOS_AND_ASIO.md](docs/MACOS_AND_ASIO.md).
+- Large VST3 plugins such as Serum 2 and FabFilter Pro-Q 4 expose only `Device On` in Live's Configure list by default. `generate_vst3_rack` and `expose_plugin_rack` write Live 12 `<GroupDevicePreset>` `.adg` racks with `<PluginParameterSettings>` entries so Live exposes up to 128 VST3 parameters on load (verified live on Live 12.3.2 with 129/129 exposed parameters on both `Serum 2` and `Pro-Q 4`).
 - Optional neural extras (`ml-gpu`, `ml-basic-pitch`, `ml-demucs`, `ml-muq`, `psychoacoustics`) run sequentially in an isolated subprocess (`ml_worker/worker.py`) and clear CUDA cache after each task so they fit inside a 4 GB VRAM GPU budget (such as an RTX 3050 Laptop GPU).
 
 ## Privacy and security

@@ -99,14 +99,23 @@ class P0HandlersMixin:
         if action == "add_warp_marker":
             if not bool(getattr(clip, "warping", False)):
                 raise ValueError("Enable warping before adding warp markers")
-            beat_time = finite_float(params["beat_time"], "beat_time", 0.0)
-            sample_time = finite_float(params["sample_time"], "sample_time", 0.0)
+            beat_time = finite_float(params["beat_time"], "beat_time")
+            sample_time = finite_float(params["sample_time"], "sample_time")
             add_fn = getattr(clip, "add_warp_marker", None)
             if not callable(add_fn):
                 raise RuntimeError("Clip does not support add_warp_marker")
-            self._p0_undo(lambda: add_fn({"beat_time": beat_time, "sample_time": sample_time}))
+            wm_arg: Any = {"beat_time": beat_time, "sample_time": sample_time}
+            try:
+                import Live.Clip  # type: ignore
+
+                wm_cls = getattr(getattr(Live, "Clip", None), "WarpMarker", None)
+                if wm_cls is not None:
+                    wm_arg = wm_cls(beat_time=beat_time, sample_time=sample_time)
+            except (ImportError, TypeError, RuntimeError):
+                pass
+            self._p0_undo(lambda: add_fn(wm_arg))
         elif action == "remove_warp_marker":
-            beat_time = finite_float(params["beat_time"], "beat_time", 0.0)
+            beat_time = finite_float(params["beat_time"], "beat_time")
             rem_fn = getattr(clip, "remove_warp_marker", None)
             if not callable(rem_fn):
                 raise RuntimeError("Clip does not support remove_warp_marker")
@@ -149,10 +158,14 @@ class P0HandlersMixin:
 
         wm_val = int(getattr(clip, "warp_mode", 0))
         markers_raw = list(getattr(clip, "warp_markers", []) or [])
+        def _opt_float_m(obj: Any, attr: str, default: float = 0.0) -> float:
+            v = getattr(obj, attr, obj.get(attr, default) if isinstance(obj, dict) else default)
+            return float(v) if v is not None else default
+
         markers = [
             {
-                "beat_time": float(getattr(m, "beat_time", m.get("beat_time", 0.0) if isinstance(m, dict) else 0.0)),
-                "sample_time": float(getattr(m, "sample_time", m.get("sample_time", 0.0) if isinstance(m, dict) else 0.0)),
+                "beat_time": _opt_float_m(m, "beat_time"),
+                "sample_time": _opt_float_m(m, "sample_time"),
             }
             for m in markers_raw
         ]
@@ -160,6 +173,7 @@ class P0HandlersMixin:
             "name": str(getattr(clip, "name", "")),
             "scene_index": scene_index,
             "is_audio_clip": bool(getattr(clip, "is_audio_clip", False)),
+            "file_path": str(getattr(clip, "file_path", "") or ""),
             "warping": bool(getattr(clip, "warping", False)),
             "warp_mode": wm_val,
             "warp_mode_name": WARP_MODE_NAMES.get(wm_val, str(wm_val)),
@@ -333,7 +347,7 @@ class P0HandlersMixin:
                 if "name" in params and hasattr(scene, "name"):
                     scene.name = str(params["name"])
                 if "tempo" in params and hasattr(scene, "tempo"):
-                    scene.tempo = max(20.0, min(999.0, float(params["tempo"])))
+                    scene.tempo = finite_float(params["tempo"], "tempo", 20.0, 999.0)
                 if "tempo_enabled" in params and hasattr(scene, "tempo_enabled"):
                     scene.tempo_enabled = bool(params["tempo_enabled"])
                 if "time_signature_numerator" in params and hasattr(scene, "time_signature_numerator"):
@@ -370,7 +384,7 @@ class P0HandlersMixin:
         if action == "quantize_clip":
             _t, clip, sidx = self._p0_clip(params)
             grid = int(params.get("quantization_grid", 5))  # 5 = 1/16 in Live
-            strength = max(0.0, min(1.0, float(params.get("strength", 1.0))))
+            strength = finite_float(params.get("strength", 1.0), "strength", 0.0, 1.0)
             q_fn = getattr(clip, "quantize", None)
             if not callable(q_fn):
                 raise RuntimeError("Clip does not support quantize()")
@@ -381,7 +395,7 @@ class P0HandlersMixin:
                 if fld in params and hasattr(self.song, fld):
                     setattr(self.song, fld, int(params[fld]))
             if "swing_amount" in params and hasattr(self.song, "swing_amount"):
-                self.song.swing_amount = max(0.0, min(1.0, float(params["swing_amount"])))
+                self.song.swing_amount = finite_float(params["swing_amount"], "swing_amount", 0.0, 1.0)
         elif action != "get":
             raise ValueError("action must be get, set, or quantize_clip")
 
@@ -395,11 +409,14 @@ class P0HandlersMixin:
         file_path = str(params.get("file_path", "")).strip()
         if not file_path:
             raise ValueError("file_path is required")
-        ext = os.path.splitext(file_path)[1].lower()
+        if file_path.startswith(("\\\\", "//")):
+            raise ValueError("Network/UNC paths are not allowed for import_audio_clip")
+        resolved = os.path.realpath(file_path)
+        ext = os.path.splitext(resolved)[1].lower()
         if ext not in SUPPORTED_AUDIO_EXTS:
             raise ValueError(f"Unsupported audio extension '{ext}'")
-        if not os.path.isfile(file_path):
-            raise FileNotFoundError(f"Audio file not found: {file_path}")
+        if not os.path.isfile(resolved):
+            raise FileNotFoundError(f"Audio file not found: {resolved}")
         track, label = self._p0_track(params)
         scene_index = int(params.get("scene_index", 0))
         slots = list(getattr(track, "clip_slots", []))
@@ -409,13 +426,13 @@ class P0HandlersMixin:
         creator = getattr(slot, "create_audio_clip", None)
         if not callable(creator):
             raise RuntimeError("This Live build/track does not expose ClipSlot.create_audio_clip; drag file or load via browser.")
-        self._p0_undo(lambda: creator(file_path))
+        self._p0_undo(lambda: creator(resolved))
         clip = getattr(slot, "clip", None)
         return {
             "track": label,
             "scene_index": scene_index,
-            "file_path": file_path,
-            "clip_name": str(getattr(clip, "name", os.path.basename(file_path))),
+            "file_path": resolved,
+            "clip_name": str(getattr(clip, "name", os.path.basename(resolved))),
         }
 
     def cmd_device_snapshot(self, params: dict[str, Any]) -> dict[str, Any]:
@@ -431,7 +448,8 @@ class P0HandlersMixin:
 
         if action == "delete":
             existed = snaps.pop(name, None) is not None
-            self._write_snapshots(snaps)
+            if existed:
+                self._write_snapshots(snaps)
             return {"deleted": name, "existed": existed}
 
         track, label = self._p0_track(params)
@@ -477,7 +495,7 @@ class P0HandlersMixin:
                     pname = str(p.name)
                     if pname not in saved or not getattr(p, "is_enabled", True):
                         continue
-                    target = float(saved[pname])
+                    target = finite_float(saved[pname], pname)
                     cur = float(p.value)
                     blended = cur + (target - cur) * alpha
                     lo = float(getattr(p, "min", blended))

@@ -14,6 +14,7 @@ from ultimate_ableton_mcp.config import Settings, get_settings
 from ultimate_ableton_mcp.ears import (
     analyze_audio,
     build_bar_timeline,
+    capture_ableton_resampling,
     capture_ableton_wasapi,
     check_cloud_audio_allowed,
     check_track_sanity,
@@ -231,10 +232,24 @@ def create_server(settings: Settings | None = None, client: AbletonBridgeClient 
 
     # 5-Layer AI Ears tools
     @mcp.tool(annotations=RW)
-    def capture_audio(duration_seconds: float = 4.0, filename: str = "latest.wav", process_name: str = "Ableton Live 12 Suite.exe") -> dict[str, Any]:
-        """Capture Ableton Live output via Windows WASAPI per-process loopback (zero cables)."""
+    def capture_audio(
+        duration_seconds: float = 4.0,
+        filename: str = "latest.wav",
+        process_name: str = "Ableton Live 12 Suite.exe",
+        backend: str = "auto",
+        start_time_beats: float | None = None,
+    ) -> dict[str, Any]:
+        """Capture Ableton Live output via WASAPI loopback ('wasapi'), ASIO-proof temp Resampling track ('resampling'), or 'auto' (tries WASAPI then falls back to Resampling)."""
         out_path = cfg.captures_dir / filename
-        return capture_ableton_wasapi(duration_seconds, out_path, process_name=process_name, settings=cfg)
+        mode = backend.strip().lower()
+        if mode == "resampling":
+            return capture_ableton_resampling(bridge, duration_seconds, out_path, start_time_beats=start_time_beats)
+        res = capture_ableton_wasapi(duration_seconds, out_path, process_name=process_name, settings=cfg)
+        if res.get("ok") or mode == "wasapi":
+            return res
+        fallback = capture_ableton_resampling(bridge, duration_seconds, out_path, start_time_beats=start_time_beats)
+        fallback["wasapi_fallback_reason"] = res.get("reason")
+        return fallback
 
     @mcp.tool(annotations=RO)
     def listen_audio_file(

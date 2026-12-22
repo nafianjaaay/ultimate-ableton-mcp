@@ -1,10 +1,25 @@
 [project]
 name = "ultimate-ableton-mcp"
-version = "0.4.2"
-description = "Windows-first Ableton Live 12 Suite MCP server with 5-layer AI Ears audio perception, optimistic concurrency, VST3 rack control, offline .als tools, and MixAgent-style critic loops."
+version = "0.5.0"
+description = "Windows-first Ableton Live 12 Suite MCP server with 5-layer AI Ears audio perception, ASIO-proof Resampling capture, optimistic concurrency, live-verified VST3 .adg racks, and offline .als tools."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Sound/Audio :: MIDI",
+    "Topic :: Multimedia :: Sound/Audio :: Mixers",
+]
 dependencies = [
     "mcp>=1.6.0",
     "numpy>=1.26.0",

@@ -899,18 +899,48 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
         raise ValueError(f"Unknown memory action '{action}'")
 
     def cmd_lom_get(self, params: dict[str, Any]) -> dict[str, Any]:
-        """Read-only path traversal over the Live Object Model (no arbitrary exec)."""
+        """Read-only allowlisted path traversal over the Live Object Model (no arbitrary exec)."""
+        import re
+
         path = str(params.get("path", "")).strip()
-        if not path:
-            raise ValueError("path is required")
+        if not path or len(path) > 256:
+            raise ValueError("path must be 1..256 characters")
         parts = path.split(".")
-        if parts[0] != "song":
-            raise ValueError("Read-only LOM path must start with 'song'")
+        if parts[0] != "song" or len(parts) > 12:
+            raise ValueError("Read-only LOM path must start with 'song' and have at most 12 segments")
+        allowed_attrs = frozenset({
+            "tracks", "return_tracks", "master_track", "scenes", "cue_points", "groove_pool",
+            "grooves", "view", "mixer_device", "volume", "panning", "crossfader", "sends",
+            "clip_slots", "clip", "arrangement_clips", "devices", "parameters", "chains",
+            "drum_pads", "name", "file_path", "tempo", "signature_numerator", "signature_denominator",
+            "is_playing", "current_song_time", "root_note", "scale_name", "groove_amount",
+            "loop", "loop_start", "loop_length", "value", "min", "max", "mute", "solo", "arm",
+            "color_index", "length", "start_time", "end_time", "is_midi_clip", "is_audio_clip",
+            "has_clip", "warping", "warp_mode", "gain", "pitch_coarse", "pitch_fine", "class_name",
+        })
+        seg_re = re.compile(r"^([A-Za-z][A-Za-z0-9_]*)(?:\[([0-9]{1,6})\])?$")
         curr: Any = self.song
         for seg in parts[1:]:
-            if seg.startswith("_") or seg == "canonical_parent":
-                raise ValueError("Private or parent traversal attributes are blocked")
-            curr = curr[int(seg)] if seg.isascii() and seg.isdigit() else getattr(curr, seg)
+            if not seg or seg.startswith("_") or seg == "canonical_parent":
+                raise ValueError(f"Invalid or blocked LOM path segment '{seg}'")
+            if seg.isascii() and seg.isdigit():
+                idx = int(seg)
+                if idx < 0 or idx >= len(curr):
+                    raise IndexError(f"LOM index {idx} out of range")
+                curr = curr[idx]
+                continue
+            m = seg_re.match(seg)
+            if not m:
+                raise ValueError(f"Malformed LOM path segment '{seg}'")
+            attr, idx_s = m.group(1), m.group(2)
+            if attr not in allowed_attrs:
+                raise PermissionError(f"LOM attribute '{attr}' is not in the read-only allowlist")
+            curr = getattr(curr, attr)
+            if idx_s is not None:
+                idx = int(idx_s)
+                if idx < 0 or idx >= len(curr):
+                    raise IndexError(f"LOM index {idx} out of range for '{attr}'")
+                curr = curr[idx]
         if isinstance(curr, (int, float, bool, str)) or curr is None:
             return {"path": path, "value": curr}
         return {"path": path, "type": type(curr).__name__, "repr": str(curr)[:300]}
