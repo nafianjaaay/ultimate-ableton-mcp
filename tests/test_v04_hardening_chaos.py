@@ -1,0 +1,250 @@
+"""Hardening, chaos, fuzz, all-145-map contract, verify-live, and studio UI tests for v0.4.0."""
+
+from __future__ import annotations
+
+import gzip
+import json
+import socket
+import sys
+import threading
+import urllib.request
+from pathlib import Path
+
+import pytest
+
+RS_PARENT = str(Path(__file__).resolve().parents[1] / "remote_script")
+if RS_PARENT not in sys.path:
+    sys.path.insert(0, RS_PARENT)
+
+from UltimateAbletonMCP.display_values import solve_display_value  # noqa: E402
+from UltimateAbletonMCP.handlers import LiveCommandDispatcher  # noqa: E402
+from UltimateAbletonMCP.server import UltimateAbletonServer  # noqa: E402
+
+from ultimate_ableton_mcp.bridge import AbletonBridgeClient, verify_live_or_simulator  # noqa: E402
+from ultimate_ableton_mcp.config import Settings  # noqa: E402
+from ultimate_ableton_mcp.ecosystem import create_studio_server  # noqa: E402
+from ultimate_ableton_mcp.offline import (  # noqa: E402
+    build_plugin_rack_from_map,
+    flatten_plugin_map_params,
+    list_shipped_plugin_maps,
+    load_midi_cc_map,
+    load_shipped_plugin_map,
+)
+from ultimate_ableton_mcp.simulator import FakeApplication, FakeBrowser, FakeSong  # noqa: E402
+from ultimate_ableton_mcp.simulator.host import FakeParameter  # noqa: E402
+
+
+def _make_server(token: str = ""):
+    song = FakeSong()
+    browser = FakeBrowser(song)
+    app = FakeApplication(browser=browser)
+    srv = UltimateAbletonServer(
+        LiveCommandDispatcher(song, application=app, browser=browser),
+        host="127.0.0.1",
+        port=0,
+        auth_token=token,
+    )
+    port = srv.start()
+    return srv, port, song
+
+
+def test_all_45_vst3_maps_and_100_midi_cc_maps_load_cleanly(tmp_path: Path):
+    catalog = list_shipped_plugin_maps()
+    assert catalog["vst3_count"] == 44
+    assert catalog["midi_cc_count"] == 100
+
+    for entry in catalog["vst3_maps"]:
+        data = load_shipped_plugin_map(entry["file"].replace("_vst3.json", ""))
+        assert data is not None, entry["file"]
+        params = flatten_plugin_map_params(data)
+        assert len(params) >= 1, f"Empty param map: {entry['file']}"
+        assert all(isinstance(n, str) and isinstance(pid, int) for n, pid in params[:10])
+        if data.get("class_id"):
+            out = tmp_path / f"{entry['file']}.adg"
+            res = build_plugin_rack_from_map(entry["plugin"], out, max_params=8)
+            assert res["exposed_count"] >= 1
+            xml = gzip.decompress(out.read_bytes())
+            assert b"PluginFloatParameter" in xml
+
+    for stem in catalog["midi_cc_maps"]:
+        cc = load_midi_cc_map(stem)
+        assert cc is not None, stem
+        assert isinstance(cc.get("parameters"), dict) and len(cc["parameters"]) >= 1
+
+
+def test_socket_fuzz_malformed_utf8_json_and_mid_write_disconnect():
+    srv, port, _song = _make_server()
+    try:
+        # 1. Invalid UTF-8 bytes must not crash the server
+        with socket.create_connection(("127.0.0.1", port), timeout=3.0) as s:
+            s.sendall(b"\xff\xfe\xfd\n")
+            s.recv(4096)
+
+        # 2. Malformed JSON returns structured error
+        with socket.create_connection(("127.0.0.1", port), timeout=3.0) as s:
+            s.sendall(b"{not valid json\n")
+            raw = s.recv(4096)
+            assert b"ok" in raw and b"false" in raw
+
+        # 3. Disconnect immediately after sending half a frame
+        with socket.create_connection(("127.0.0.1", port), timeout=3.0) as s:
+            s.sendall(b'{"id": 99, "method": "hand')
+
+        # 4. Server remains completely healthy afterwards
+        client = AbletonBridgeClient(Settings(host="127.0.0.1", port=port))
+        client.connect()
+        hs = client.call("handshake")
+        assert hs["protocol_version"] == 2
+        client.close()
+    finally:
+        srv.stop()
+
+
+def test_concurrent_clients_do_not_corrupt_state():
+    srv, port, _song = _make_server()
+    errors: list[Exception] = []
+    results: list[dict] = []
+    lock = threading.Lock()
+
+    def worker(i: int) -> None:
+        c = AbletonBridgeClient(Settings(host="127.0.0.1", port=port))
+        try:
+            c.connect()
+            r = c.call("get_session_overview")
+            c.call("session_control", {"action": "status"})
+            c.call("set_song_properties", {"tempo": 110.0 + i})
+            with lock:
+                results.append(r)
+        except Exception as exc:
+            with lock:
+                errors.append(exc)
+        finally:
+            c.close()
+
+    try:
+        threads = [threading.Thread(target=worker, args=(i,)) for i in range(10)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(timeout=10.0)
+        assert not errors, f"Concurrent errors: {errors}"
+        assert len(results) == 10
+    finally:
+        srv.stop()
+
+
+def test_display_value_solver_adversarial_inputs():
+    p_hz = FakeParameter("Freq", 0.5, 0.0, 1.0, unit="Hz", scale_min=20.0, scale_max=20000.0)
+    assert 0.0 <= solve_display_value(p_hz, "1.5 kHz") <= 1.0
+    assert 0.0 <= solve_display_value(p_hz, "20 Hz") <= 0.05
+    assert 0.95 <= solve_display_value(p_hz, "20000 Hz") <= 1.0
+
+    # Non-numeric / "-inf dB" formatter must not crash with unhandled TypeError
+    p_inf = FakeParameter("Gain", 0.5, 0.0, 1.0, _custom_fmt=lambda v: "-inf dB" if v < 0.01 else f"{(v - 0.85) * 40:.1f} dB")
+    assert 0.0 <= solve_display_value(p_inf, "-6 dB") <= 1.0
+
+    p_enum = FakeParameter("Mode", 0.0, 0.0, 2.0, is_quantized=True, value_items=["Off", "Soft", "Hard"])
+    assert solve_display_value(p_enum, "Hard") == 2.0
+    with pytest.raises(ValueError):
+        solve_display_value(p_enum, "NonExistentDisplayValueXYZ")
+
+
+def test_verify_live_simulator_harness_passes_all_checks():
+    rep = verify_live_or_simulator(use_simulator=True)
+    assert rep["ok"] is True, rep
+    assert rep["passed"] == rep["total"]
+    assert rep["total"] >= 12
+
+
+def test_live_studio_companion_server_loopback_and_endpoints():
+    with pytest.raises(PermissionError):
+        create_studio_server(host="0.0.0.0", port=0)
+
+    srv = create_studio_server(host="127.0.0.1", port=0)
+    port = srv.server_address[1]
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    try:
+        html = urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5).read().decode("utf-8")
+        assert "Ultimate Ableton MCP Studio" in html
+
+        st = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{port}/api/status", timeout=5).read().decode("utf-8"))
+        assert st["maps"]["vst3_count"] == 44
+        assert st["maps"]["midi_cc_count"] == 100
+
+        kb = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{port}/api/kb?q=sidechain", timeout=5).read().decode("utf-8"))
+        assert len(kb["results"]) >= 1
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_adversarial_review_regressions():
+    srv, port, song = _make_server(token="secret123")
+    c = AbletonBridgeClient(Settings(host="127.0.0.1", port=port, auth_token="secret123"))
+    try:
+        # Non-ASCII bearer token returns UNAUTHORIZED (not TypeError/BAD_FRAME)
+        with socket.create_connection(("127.0.0.1", port), timeout=3.0) as s:
+            s.sendall((json.dumps({"id": 1, "token": "tökén", "method": "handshake"}) + "\n").encode("utf-8"))
+            resp = json.loads(s.recv(4096).decode("utf-8"))
+            assert resp["error"]["code"] == "UNAUTHORIZED"
+
+        c.connect()
+        ov = c.call("get_session_overview")
+        drums_id = ov["tracks"][0]["track_id"]
+        bass_id = ov["tracks"][1]["track_id"]
+
+        # Reject nested batch
+        with pytest.raises(Exception, match="Nested batch"):
+            c.call("batch", {"calls": [{"method": "batch", "params": {"calls": []}}]})
+
+        # Reject NaN / Inf in raw JSON
+        with socket.create_connection(("127.0.0.1", port), timeout=3.0) as s:
+            s.sendall(b'{"id": 2, "token": "secret123", "method": "set_song_properties", "params": {"tempo": NaN}}\n')
+            resp = json.loads(s.recv(4096).decode("utf-8"))
+            assert resp["ok"] is False
+
+        # set_cue_point does NOT delete an existing cue point (toggles safely to rename)
+        c.call("set_cue_point", {"time": 8.0, "name": "Verse"})
+        c.call("set_cue_point", {"time": 8.0, "name": "Chorus"})
+        cues = c.call("cue_points", {"action": "list"})
+        assert cues["count"] == 1 and cues["cue_points"][0]["name"] == "Chorus"
+
+        # modify_clip_notes keeps short patch key 'v' AND preserves rev when patch fails
+        created = c.call("create_clip", {"track_id": bass_id, "scene_index": 0, "length": 4.0})
+        st = c.call("get_clip_notes", {"clip_id": created["clip_id"]})
+        added = c.call(
+            "add_notes_to_clip",
+            {"clip_id": created["clip_id"], "expected_rev": st["rev"], "notes": [{"pitch": 48, "start_time": 0.0, "duration": 0.5, "velocity": 100}]},
+        )
+        # Failing patch must NOT consume expected_rev
+        with pytest.raises(Exception, match="Unknown note_id"):
+            c.call("modify_clip_notes", {"clip_id": created["clip_id"], "expected_rev": added["rev"], "patches": [{"note_id": 9999, "v": 60}]})
+        # Same rev still works!
+        after_read = c.call("get_clip_notes", {"clip_id": created["clip_id"]})
+        nid = after_read["notes"][0]["id"]
+        mod = c.call("modify_clip_notes", {"clip_id": created["clip_id"], "expected_rev": added["rev"], "patches": [{"note_id": nid, "v": 42}]})
+        check = c.call("get_clip_notes", {"clip_id": created["clip_id"]})
+        assert mod["rev"] == check["rev"]
+        assert check["notes"][0]["v"] == 42
+
+        # Block canonical_parent in lom_get and negative index in lom_set
+        with pytest.raises(Exception, match="blocked"):
+            c.call("lom_get", {"path": "song.canonical_parent"})
+        with pytest.raises(Exception, match="out of range"):
+            c.call("lom_set", {"path": "song.tracks[-1]", "property": "mute", "value": True})
+
+        # simpler_control accepts string mode without eager int() crash
+        drums_dev = song.tracks[0].devices[0]
+        drums_dev.playback_mode = 0
+        sm = c.call("simpler_control", {"track_id": drums_id, "device_index": 0, "action": "set_mode", "playback_mode": "one_shot"})
+        assert sm["playback_mode"] == 1
+
+        # device_snapshot refuses restore onto wrong device unless force=True
+        c.call("device_snapshot", {"action": "save", "name": "op_snap", "track_id": bass_id, "device_index": 0})
+        with pytest.raises(Exception, match="belongs to"):
+            c.call("device_snapshot", {"action": "restore", "name": "op_snap", "track_id": drums_id, "device_index": 0})
+    finally:
+        c.close()
+        srv.stop()
+

@@ -6,7 +6,14 @@ import json
 import time
 from typing import Any
 
-from .concurrency import ConcurrencyError, ConcurrencyStore, compact_note, normalize_note
+from .concurrency import (
+    NOTE_FIELDS,
+    SHORT_KEYS,
+    ConcurrencyError,
+    ConcurrencyStore,
+    compact_note,
+    normalize_note,
+)
 from .handlers_ext import ExtendedHandlersMixin
 from .handlers_p0 import P0HandlersMixin
 from .handlers_p1 import P1HandlersMixin
@@ -16,8 +23,27 @@ from .protocol import (
     SCRIPT_VERSION,
     UNDO_EXCLUDED_FIELDS,
     db_to_volume,
+    finite_float,
     volume_to_db,
 )
+
+try:
+    import Live.Clip  # type: ignore
+except ImportError:
+    Live = None  # Outside Ableton Live (tests/simulator).
+
+SHORT_TO_FULL = {short: full for full, short in SHORT_KEYS.items()}
+
+
+def _to_live_note_specs(notes: list[dict[str, Any]]) -> Any:
+    """Convert normalized note dicts to Live.Clip.MidiNoteSpecification tuple when inside Live."""
+    spec_cls = getattr(getattr(Live, "Clip", None), "MidiNoteSpecification", None) if Live is not None else None
+    if spec_cls is not None:
+        return tuple(
+            spec_cls(**{k: n[k] for k in NOTE_FIELDS if k in n})
+            for n in notes
+        )
+    return [dict(n) for n in notes]
 
 SET_MEMORY_KEY = "ultimate_ableton_mcp_memory"
 SET_BRIEF_KEY = "ultimate_ableton_mcp_brief"
@@ -203,8 +229,15 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
         )
 
     def dispatch(self, method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
-        params = params or {}
+        if not isinstance(method, str) or not method:
+            raise ValueError("method must be a non-empty string")
+        if params is None:
+            params = {}
+        if not isinstance(params, dict):
+            raise ValueError("params must be an object")
         op_id = params.get("operation_id")
+        if op_id is not None and not isinstance(op_id, str):
+            raise ValueError("operation_id must be a string")
         if op_id:
             replayed = self.concurrency.check_receipt(op_id, {"method": method, "params": params})
             if replayed is not None:
@@ -426,6 +459,7 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
         if label == "master":
             raise ValueError("Cannot delete master track")
         idx = int(label.split(":")[1])
+        deleted_id = _obj_id(target, label)
 
         def _apply() -> None:
             if label.startswith("return:"):
@@ -435,10 +469,11 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
 
         _run_undo_step(self.song, _apply)
         new_struct = _structure_payload(self.song)
-        return {"deleted": _obj_id(target, label), "project_rev": self.concurrency.compute_project_rev(new_struct)}
+        return {"deleted": deleted_id, "project_rev": self.concurrency.compute_project_rev(new_struct)}
 
     def cmd_set_track_mixer(self, params: dict[str, Any]) -> dict[str, Any]:
-        track, _ = _resolve_track(self.song, params)
+        track, label = _resolve_track(self.song, params)
+        is_master = label == "master"
         mixer = track.mixer_device
         changed: dict[str, Any] = {}
         undo_excluded: list[str] = []
@@ -449,45 +484,64 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
                 changed["name"] = track.name
                 undo_excluded.append("track_name")
             if "volume_db" in params:
-                val = db_to_volume(float(params["volume_db"]))
+                vdb = finite_float(params["volume_db"], "volume_db")
+                val = db_to_volume(vdb)
                 mixer.volume.value = val
-                changed["volume_db"] = float(params["volume_db"])
+                changed["volume_db"] = vdb
                 changed["volume"] = val
             elif "volume" in params:
-                val = max(0.0, min(1.0, float(params["volume"])))
+                val = finite_float(params["volume"], "volume", 0.0, 1.0)
                 mixer.volume.value = val
                 changed["volume"] = val
                 changed["volume_db"] = volume_to_db(val)
             if "pan" in params:
-                val = max(-1.0, min(1.0, float(params["pan"])))
+                val = finite_float(params["pan"], "pan", -1.0, 1.0)
                 mixer.panning.value = val
                 changed["pan"] = val
             if "mute" in params:
+                if is_master:
+                    raise ValueError("Cannot mute master track")
                 track.mute = bool(params["mute"])
                 changed["mute"] = track.mute
             if "solo" in params:
+                if is_master:
+                    raise ValueError("Cannot solo master track")
                 track.solo = bool(params["solo"])
                 changed["solo"] = track.solo
                 undo_excluded.append("solo")
             if "arm" in params:
+                if not _safe_get(track, "can_be_armed", False) and (is_master or label.startswith("return:")):
+                    raise ValueError(f"Track '{label}' cannot be armed")
                 track.arm = bool(params["arm"])
                 changed["arm"] = track.arm
                 undo_excluded.append("arm")
             if "sends" in params and isinstance(params["sends"], dict):
+                if is_master:
+                    raise ValueError("Master track has no sends")
+                sends = list(_safe_get(mixer, "sends", []))
                 for sidx_s, sval in params["sends"].items():
                     sidx = int(sidx_s)
-                    mixer.sends[sidx].value = max(0.0, min(1.0, float(sval)))
+                    if not (0 <= sidx < len(sends)):
+                        raise IndexError(f"send index {sidx} out of range")
+                    sends[sidx].value = finite_float(sval, f"sends[{sidx}]", 0.0, 1.0)
                 changed["sends"] = params["sends"]
 
         _run_undo_step(self.song, _apply)
         return {"track_id": _obj_id(track, ""), "changed": changed, "undo_excluded": undo_excluded}
 
     def cmd_create_clip(self, params: dict[str, Any]) -> dict[str, Any]:
-        track, _ = _resolve_track(self.song, params)
+        track, label = _resolve_track(self.song, params)
+        if label == "master" or label.startswith("return:"):
+            raise ValueError(f"Cannot create clip on '{label}' track")
+        if not bool(_safe_get(track, "has_midi_input", True)):
+            raise ValueError("create_clip requires a MIDI track")
         scene_index = int(params.get("scene_index", 0))
-        length = float(params.get("length", 4.0))
+        slots = list(track.clip_slots)
+        if not (0 <= scene_index < len(slots)):
+            raise IndexError(f"scene_index {scene_index} out of range")
+        length = finite_float(params.get("length", 4.0), "length", 0.0625, 10000.0)
         name = params.get("name")
-        slot = track.clip_slots[scene_index]
+        slot = slots[scene_index]
         if slot.has_clip:
             raise ValueError(f"Clip slot {scene_index} already has a clip")
 
@@ -530,18 +584,22 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
         }
 
     def _mutate_clip_notes(self, clip: Any, cid: str, expected_rev: str | None, require_full: bool, mutator: Any) -> dict[str, Any]:
+        if not bool(_safe_get(clip, "is_midi_clip", True)):
+            raise ValueError("MIDI note operations require a MIDI clip")
         if self._is_recording():
             raise ConcurrencyError("RECORDING_ACTIVE", "Stop recording before editing MIDI notes.", "stop_recording")
-        before_list = _read_clip_notes_raw(clip)
+        scope = None if require_full else self.concurrency.peek_snapshot_scope(cid, expected_rev)
+        before_list = _read_clip_notes_raw(clip, scope=scope)
         meta = _clip_meta(clip)
         snap = self.concurrency.verify_clip_write(cid, expected_rev, before_list, meta, require_full_scope=require_full)
-        self.concurrency.mark_consumed(cid, snap.rev)
 
         def _apply() -> None:
             mutator(clip)
 
         _run_undo_step(self.song, _apply)
-        after_list = _read_clip_notes_raw(clip)
+        # Consume expected_rev only after mutation succeeds.
+        self.concurrency.mark_consumed(cid, snap.rev)
+        after_list = _read_clip_notes_raw(clip, scope=snap.scope)
         new_meta = _clip_meta(clip)
         new_snap = self.concurrency.record_clip_state(cid, after_list, new_meta, scope=snap.scope)
         hid = self.concurrency.record_undo(cid, snap.notes_by_id, new_snap.notes_by_id)
@@ -554,7 +612,7 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
         def _do(c: Any) -> None:
             if hasattr(c, "remove_notes_extended"):
                 c.remove_notes_extended(0, 128, -1000.0, 100000.0)
-                c.add_new_notes(new_notes)
+                c.add_new_notes(_to_live_note_specs(new_notes))
             else:
                 c.notes = list(new_notes)
 
@@ -566,7 +624,7 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
 
         def _do(c: Any) -> None:
             if hasattr(c, "add_new_notes"):
-                c.add_new_notes(new_notes)
+                c.add_new_notes(_to_live_note_specs(new_notes))
             else:
                 c.notes.extend(new_notes)
 
@@ -579,22 +637,41 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
         if len(patch_ids) != len(set(patch_ids)):
             raise ValueError("Duplicate note_id in patches")
 
+        def _expand_patch(p: dict[str, Any]) -> dict[str, Any]:
+            out: dict[str, Any] = {}
+            for k, v in p.items():
+                if k in ("note_id", "id"):
+                    continue
+                out[SHORT_TO_FULL.get(k, k)] = v
+            return out
+
         def _do(c: Any) -> None:
             existing = {n["note_id"]: n for n in _read_clip_notes_raw(c)}
+            expanded_by_id: dict[int, dict[str, Any]] = {}
             for p in patches:
                 nid = int(p["note_id"])
                 if nid not in existing:
                     raise ValueError(f"Unknown note_id {nid}")
-                updated = dict(existing[nid])
-                for k, v in p.items():
-                    if k != "note_id":
-                        updated[k] = v
-                existing[nid] = normalize_note(updated)
+                exp = _expand_patch(p)
+                expanded_by_id[nid] = exp
+                existing[nid] = normalize_note({**existing[nid], **exp})
             if hasattr(c, "apply_note_modifications"):
-                c.apply_note_modifications(list(existing.values()))
+                # Inside Live, mutate native note objects in-place; simulator accepts dicts.
+                if Live is not None and hasattr(c, "get_all_notes_extended"):
+                    raw_objs = list(c.get_all_notes_extended())
+                    mutated = []
+                    for obj in raw_objs:
+                        nid = int(getattr(obj, "note_id", -1))
+                        if nid in expanded_by_id:
+                            for fk, fv in expanded_by_id[nid].items():
+                                setattr(obj, fk, fv)
+                            mutated.append(obj)
+                    c.apply_note_modifications(mutated)
+                else:
+                    c.apply_note_modifications(list(existing.values()))
             elif hasattr(c, "remove_notes_extended"):
                 c.remove_notes_extended(0, 128, -1000.0, 100000.0)
-                c.add_new_notes(list(existing.values()))
+                c.add_new_notes(_to_live_note_specs(list(existing.values())))
             else:
                 c.notes = list(existing.values())
 
@@ -602,12 +679,13 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
 
     def cmd_rollback_by_history_id(self, params: dict[str, Any]) -> dict[str, Any]:
         clip, _, cid = _resolve_clip(self.song, params)
+        if not bool(_safe_get(clip, "is_midi_clip", True)):
+            raise ValueError("MIDI rollback requires a MIDI clip")
         hid = str(params["history_id"])
         before_list = _read_clip_notes_raw(clip)
         meta = _clip_meta(clip)
         snap = self.concurrency.verify_clip_write(cid, params.get("expected_rev"), before_list, meta, require_full_scope=True)
         ids_del, notes_restore, patches = self.concurrency.plan_selective_rollback(hid, cid, before_list)
-        self.concurrency.mark_consumed(cid, snap.rev)
 
         def _apply() -> None:
             curr = {n["note_id"]: n for n in _read_clip_notes_raw(clip)}
@@ -620,11 +698,13 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
             final_notes = list(curr.values()) + [normalize_note(n) for n in notes_restore]
             if hasattr(clip, "remove_notes_extended"):
                 clip.remove_notes_extended(0, 128, -1000.0, 100000.0)
-                clip.add_new_notes(final_notes)
+                clip.add_new_notes(_to_live_note_specs(final_notes))
             else:
                 clip.notes = final_notes
 
         _run_undo_step(self.song, _apply)
+        self.concurrency.mark_consumed(cid, snap.rev)
+        self.concurrency.mark_undo_consumed(hid)
         after_list = _read_clip_notes_raw(clip)
         new_snap = self.concurrency.record_clip_state(cid, after_list, _clip_meta(clip))
         return {"status": "ok", "rolled_back": hid, "clip_id": cid, "rev": new_snap.rev}
@@ -634,13 +714,21 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
         device = _resolve_device(track, params)
         out = []
         for idx, p in enumerate(_safe_get(device, "parameters", [])):
+            val = float(_safe_get(p, "value", 0.0))
+            if hasattr(p, "str_for_value"):
+                try:
+                    disp = str(p.str_for_value(val))
+                except Exception:
+                    disp = f"{val:.4f}"
+            else:
+                disp = f"{val:.4f}"
             out.append({
                 "index": idx,
                 "name": str(_safe_get(p, "name", "")),
-                "value": float(_safe_get(p, "value", 0.0)),
+                "value": val,
                 "min": float(_safe_get(p, "min", 0.0)),
                 "max": float(_safe_get(p, "max", 1.0)),
-                "display": str(p.str_for_value(p.value)) if hasattr(p, "str_for_value") else str(_safe_get(p, "value", 0.0)),
+                "display": disp,
             })
         return {"device_id": _obj_id(device, ""), "name": str(_safe_get(device, "name", "")), "parameters": out}
 
@@ -656,9 +744,10 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
                 p = by_name.get(key.lower())
                 if p is None:
                     raise ValueError(f"Parameter '{key}' not found on device '{device.name}'")
-                target = float(raw)
-                p.value = max(float(p.min), min(float(p.max), target))
-                updated[p.name] = p.value
+                if not getattr(p, "is_enabled", True):
+                    raise ValueError(f"Parameter '{p.name}' is disabled or macro-mapped")
+                p.value = finite_float(raw, str(p.name), float(p.min), float(p.max))
+                updated[p.name] = float(p.value)
 
         _run_undo_step(self.song, _apply)
         return {"device_id": _obj_id(device, ""), "updated": updated}
@@ -691,14 +780,23 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
         return {"status": "ok", "destination_time": dest_time}
 
     def cmd_set_cue_point(self, params: dict[str, Any]) -> dict[str, Any]:
-        t = float(params.get("time", 0.0))
+        t = finite_float(params.get("time", 0.0), "time", 0.0, 1_000_000.0)
         name = str(params.get("name", ""))
-        self.song.current_song_time = t
-        self.song.set_or_delete_cue()
-        for cp in _safe_get(self.song, "cue_points", []):
-            if abs(float(cp.time) - t) < 1e-4 and name:
-                cp.name = name
-        return {"time": t, "name": name}
+        existing = next((cp for cp in _safe_get(self.song, "cue_points", []) if abs(float(cp.time) - t) < 1e-4), None)
+        if existing is not None:
+            if name:
+                existing.name = name
+            return {"time": float(existing.time), "name": str(existing.name), "updated": True}
+        prev_time = float(_safe_get(self.song, "current_song_time", 0.0))
+        try:
+            self.song.current_song_time = t
+            self.song.set_or_delete_cue()
+            for cp in _safe_get(self.song, "cue_points", []):
+                if abs(float(cp.time) - t) < 1e-4 and name:
+                    cp.name = name
+        finally:
+            self.song.current_song_time = prev_time
+        return {"time": t, "name": name, "updated": False}
 
     def cmd_measure_levels(self, params: dict[str, Any]) -> dict[str, Any]:
         tracks = []
@@ -725,9 +823,20 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
 
     def cmd_batch(self, params: dict[str, Any]) -> dict[str, Any]:
         calls = params.get("calls", [])
+        if not isinstance(calls, list):
+            raise ValueError("calls must be a list")
+        if len(calls) > 64:
+            raise ValueError("batch supports at most 64 calls")
         results = []
         for c in calls:
-            results.append(self.dispatch(c["method"], c.get("params", {})))
+            if not isinstance(c, dict) or not isinstance(c.get("method"), str):
+                raise ValueError("Each batch entry must be an object with string 'method'")
+            if c["method"] == "batch":
+                raise ValueError("Nested batch calls are forbidden")
+            sub_params = c.get("params") or {}
+            if not isinstance(sub_params, dict):
+                raise ValueError("Batch entry 'params' must be an object")
+            results.append(self.dispatch(c["method"], sub_params))
         return {"count": len(results), "results": results}
 
     def _get_set_data(self, key: str) -> Any:
@@ -788,9 +897,9 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
             raise ValueError("Read-only LOM path must start with 'song'")
         curr: Any = self.song
         for seg in parts[1:]:
-            if seg.startswith("_"):
-                raise ValueError("Private attributes are blocked")
-            curr = curr[int(seg)] if seg.isdigit() else getattr(curr, seg)
+            if seg.startswith("_") or seg == "canonical_parent":
+                raise ValueError("Private or parent traversal attributes are blocked")
+            curr = curr[int(seg)] if seg.isascii() and seg.isdigit() else getattr(curr, seg)
         if isinstance(curr, (int, float, bool, str)) or curr is None:
             return {"path": path, "value": curr}
         return {"path": path, "type": type(curr).__name__, "repr": str(curr)[:300]}

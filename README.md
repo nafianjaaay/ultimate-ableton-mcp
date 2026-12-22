@@ -32,7 +32,7 @@ cd UltimateAbletonMCP
 uv sync --python 3.12 --extra dev
 ```
 
-2. Install the Remote Script into Ableton Live (automatically checks `Library.cfg` and backs up any existing copy):
+2. Install the Remote Script into Ableton Live (automatically checks `Library.cfg` and backs up any existing copy). On Windows you can also run `.\install.ps1` for one-click setup:
 
 ```powershell
 uv run ultimate-ableton-mcp install
@@ -91,7 +91,7 @@ Use `--profile default` to advertise a smaller core tool list, or `--profile ful
 | Memory and graph | Read-only Cypher-like `MATCH` queries over Live Set topology, project memory inside `.als` via `Song.set_data`, and a local A/B audition taste ledger. |
 | Arrangement and mixing (v0.2) | Browser search/load, device reorder/enable/delete/open window, display-unit parameter setting (`"800 Hz"`, `"-6 dB"`, `"High Pass 48dB"`), 8 native Live 12 chains (`vocal`, `drum_bus`, `bass`, `pad`, `lead`, `master`, `master_club`, `sidechain_duck`), Rack chains, Drum Rack pads, macros, track routing, sidechain source, scene control, section arrangement builder, and snare-roll/sweep transitions. |
 | VST3 and presets (v0.2) | Non-executing VST3 scanner (both `moduleinfo.json` layouts, trailing-comma tolerant, multi-class bundles), bundled MIT Serum 2 (541 params) and Serum 2 FX maps, Steinberg `.vstpreset` reader/writer, `.vital` JSON editor, and read-only `.ffp` header inspector. |
-| P0-P2 completeness (v0.3) | 45 VST3 maps + 100 MIDI CC maps, `expose_plugin_rack`, audio clip warp/markers/gain/pitch, duplicate track/scene/clip, colors, follow actions, native undo/redo/tap tempo, scene tempo/signature, quantization, device snapshot + morph, Return CRUD + send dB, sub-routing channels, track delay, groove pool, song scale, cue points CRUD, Simpler slicing, macro variations, chain selector, allowlisted `lom_set`/`lom_call`, stdlib `.mid` codec, MIDI transforms, 8 genre blueprints, reference-track EQ/LUFS matcher, key/BPM detector, `.adv`/`.alc`/`.fxp`/`.fxb`/`.nksf`/`.h2p` inspectors, safe `.als` patcher, M4L `.maxpat` generator, hardware profiles, multi-agent roles, and local BM25 producer KB. |
+| P0-P2 completeness (v0.3-v0.4) | 44 VST3 maps + 100 MIDI CC maps (verified non-empty), `expose_plugin_rack`, audio clip warp/markers/gain/pitch, duplicate track/scene/clip, colors, follow actions, native undo/redo/tap tempo, scene tempo/signature, quantization, device snapshot + morph, Return CRUD + send dB, sub-routing channels, groove pool, song scale, cue points CRUD, Simpler slicing, macro variations, allowlisted `lom_set`/`lom_call`, stdlib `.mid` codec, MIDI transforms, 8 genre blueprints, reference-track EQ/LUFS matcher, key/BPM detector, `.adv`/`.alc`/`.fxp`/`.fxb`/`.nksf`/`.h2p` inspectors, safe `.als` patcher, M4L `.maxpat` generator, hardware profiles, multi-agent roles, local BM25 KB, loopback live Studio UI (`serve-ui`), and `verify-live` contract harness. |
 | Opt-in Windows UI bridge (v0.2) | Foreground-verified hotkey bridge disabled by default (`ULTIMATE_ABLETON_ENABLE_UI_BRIDGE=1`) for Live actions blocked from Python (`group_tracks`, `ungroup_tracks`, `save_set`, `export_audio_dialog`, `toggle_browser`, `toggle_view`). |
 
 ## Quick comparison
@@ -138,6 +138,8 @@ uv run ultimate-ableton-mcp genre house
 uv run ultimate-ableton-mcp kb "sidechain duck"
 uv run ultimate-ableton-mcp m4l-tap tap.maxpat
 uv run ultimate-ableton-mcp als-patch in.als out.als --tempo 128
+uv run ultimate-ableton-mcp verify-live --simulator
+uv run ultimate-ableton-mcp serve-ui
 ```
 
 ## Development

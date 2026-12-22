@@ -1,0 +1,30 @@
+{
+  "dxt_version": "0.1",
+  "name": "ultimate-ableton-mcp",
+  "display_name": "Ultimate Ableton MCP",
+  "version": "0.4.0",
+  "description": "Windows-first Ableton Live 12 Suite MCP server with 5-layer AI Ears, 144 MIT plugin maps, guarded MIDI edits, and live studio UI.",
+  "author": {
+    "name": "Nafian Falah Akbar",
+    "url": "https://github.com/nafianjaaay/UltimateAbletonMCP"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nafianjaaay/UltimateAbletonMCP"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "python",
+    "entry_point": "src/ultimate_ableton_mcp/__main__.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "ultimate-ableton-mcp", "serve", "--profile", "full"]
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32", "darwin", "linux"],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  }
+}

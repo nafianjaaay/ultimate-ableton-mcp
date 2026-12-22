@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 - 2026-12-22
+
+- Hardened the entire Remote Script following a fresh-context adversarial audit of all 9 modules (38 findings addressed):
+  - Construct `Live.Clip.MidiNoteSpecification` tuples on `add_new_notes` and mutate native note objects on `apply_note_modifications` when running inside Ableton Live 11/12.
+  - Enforced `MAX_FRAME_BYTES` before buffering newlines in `server.py` (prevents OOM DoS inside Live), added thread-safe `schedule_message(1, ...)` coalescing with cancellation on timeout, per-tick task caps, IPv6 `::1` support, Windows `SO_EXCLUSIVEADDRUSE`, active socket cap/cleanup, and UTF-8 byte comparison for Bearer tokens.
+  - Rejected `NaN`/`Inf`/`bool` via `finite_float()` and `allow_nan=False` / `parse_constant` in `protocol.py`.
+  - Fixed eager `int()` crash on `simpler_control` string modes, `transpose` out-of-range note duplication, short patch key handling (`p`/`t`/`d`/`v`/`m`/`pr`/`vd`/`rv`), scoped `expected_rev` reads, post-commit token consumption, TTL eviction, duplicate `note_id` checks, added-note edit detection in selective rollback, `set_or_delete_cue()` silent deletion, arrangement clip `start_time`/`end_time`, `track_delay`/zone `NotImplementedError` honesty, `display_values.py` handling of `"-inf dB"`/`"Off"` and unit mismatches, browser walk time budget/node cap, nested `batch` rejection, `lom_get` `canonical_parent` block, `lom_set` range/index validation, `device_snapshot` cap and device mismatch guard, and accurate `undo_excluded` reporting (`color_index`, `selected_track`).
+- Verified live `wasapi-tap.exe` capture against running `Ableton Live 12 Suite.exe` on Windows 11 Build 26200; upgraded `wasapi-tap` to `0.2.0` with strict flag validation (`--help`, exit 64 on unknown flags) and final audio drain before stream stop.
+- Added loopback-only live Dark Obsidian Studio companion server (`serve-ui`), contract verifier (`verify-live --simulator` or live bridge), 1-click `install.ps1`, `.mcpb`-compatible `manifest.json`, and slim `sdist` excluding `docs/media`.
+- Removed empty `neutron5visualmixer_vst3.json` so all **44 VST3 maps + 100 MIDI CC maps** are verified non-empty and generate valid `.adg` rack XMLs.
+- Expanded automated suite to 52 tests covering fuzzing, concurrent clients, adversarial display-value formatting, all 144 plugin maps, and review regressions.
+
 ## 0.3.0 - 2026-12-22
 
 - Bundled 45 MIT-licensed VST3 parameter maps (FabFilter Pro-Q 4 / Pro-C 3 / Pro-L 2, iZotope Ozone 12 suite, Neutron 5 suite, ShaperBox 3, RC-20, Trash, Glitch 2, FXEQ, Surge XT, Massive, Serum 2 / FX) plus 100 MIT MIDI CC synth/sampler maps (Kontakt 8, Arturia V Collection, Massive X) with full license notices under `plugin_maps/`.

@@ -552,7 +552,7 @@ def create_server(settings: Settings | None = None, client: AbletonBridgeClient 
         # --- v0.3.0 P0/P1/P2 Consolidated Tools (full profile) ---
         @mcp.tool(annotations=RO)
         def list_plugin_maps() -> dict[str, Any]:
-            """List all 45 bundled MIT VST3 parameter maps and 100 MIDI CC synth maps."""
+            """List all 44 bundled MIT VST3 parameter maps and 100 MIDI CC synth maps."""
             return list_shipped_plugin_maps()
 
         @mcp.tool(annotations=RW)

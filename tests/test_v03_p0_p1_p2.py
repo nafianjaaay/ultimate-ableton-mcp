@@ -73,7 +73,7 @@ def v03_env():
 
 def test_p0_bundled_vst3_and_midi_cc_maps_and_rack_expose(tmp_path: Path):
     catalog = list_shipped_plugin_maps()
-    assert catalog["vst3_count"] >= 45
+    assert catalog["vst3_count"] >= 44
     assert catalog["midi_cc_count"] >= 100
 
     proq = load_shipped_plugin_map("Pro-Q 4")

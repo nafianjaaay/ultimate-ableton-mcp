@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .protocol import db_to_volume
+from .protocol import db_to_volume, finite_float
 
 # Strict allowlists for safe generic LOM mutation (no arbitrary exec/eval/traversal).
 SAFE_LOM_SET_PROPS = frozenset({
@@ -58,10 +58,14 @@ class P1HandlersMixin:
         return _run_undo_step(self.song, fn)
 
     def _resolve_lom_object(self, path: str) -> Any:
+        raw_path = path.strip()
+        if not raw_path:
+            raise ValueError("path is required")
         cur: Any = self.song
-        parts = [p.strip() for p in path.strip().split(".") if p.strip()]
-        if parts and parts[0] == "song":
-            parts = parts[1:]
+        parts = [p.strip() for p in raw_path.split(".") if p.strip()]
+        if not parts or parts[0] != "song":
+            raise PermissionError("LOM path must start with 'song'")
+        parts = parts[1:]
         allowed_roots = {
             "tracks", "return_tracks", "master_track", "scenes", "cue_points",
             "groove_pool", "view", "mixer_device", "volume", "panning", "sends",
@@ -74,8 +78,10 @@ class P1HandlersMixin:
                 attr, idx_s = part[:-1].split("[", 1)
                 if attr not in allowed_roots:
                     raise PermissionError(f"Path segment not allowlisted: '{attr}'")
-                seq = list(getattr(cur, attr))
                 idx = int(idx_s)
+                seq = list(getattr(cur, attr))
+                if not (0 <= idx < len(seq)):
+                    raise IndexError(f"Index {idx} out of range for '{attr}'")
                 cur = seq[idx]
             else:
                 if part not in allowed_roots:
@@ -145,9 +151,11 @@ class P1HandlersMixin:
                         track.output_routing_channel = ch
                         changed["output_routing_channel"] = str(ch.display_name)
                         break
-            if "track_delay_ms" in params and hasattr(track.mixer_device, "track_delay"):
-                td = track.mixer_device.track_delay
-                ms = max(-1000.0, min(1000.0, float(params["track_delay_ms"])))
+            if "track_delay_ms" in params:
+                td = getattr(track.mixer_device, "track_delay", None)
+                if td is None:
+                    raise NotImplementedError("Live MixerDevice does not expose track_delay via Python LOM on this build")
+                ms = finite_float(params["track_delay_ms"], "track_delay_ms", -1000.0, 1000.0)
                 td.value = ms
                 changed["track_delay_ms"] = float(td.value)
             if "crossfade_assign" in params and hasattr(track.mixer_device, "crossfade_assign"):
@@ -184,7 +192,7 @@ class P1HandlersMixin:
         pool = getattr(self.song, "groove_pool", None)
         grooves = list(getattr(pool, "grooves", []) or []) if pool is not None else []
         if action == "set_amount" and hasattr(self.song, "groove_amount"):
-            self.song.groove_amount = max(0.0, min(1.3, float(params["amount"])))
+            self.song.groove_amount = finite_float(params["amount"], "amount", 0.0, 1.0)
         elif action == "assign":
             _t, clip, sidx = self._p1_clip(params)
             gidx = int(params.get("groove_index", 0))
@@ -265,7 +273,10 @@ class P1HandlersMixin:
         sample = getattr(dev, "sample", None)
         if action == "set_mode" and hasattr(dev, "playback_mode"):
             raw = params.get("playback_mode", "classic")
-            dev.playback_mode = mode_map.get(str(raw).lower(), int(raw)) if isinstance(raw, str) else max(0, min(2, int(raw)))
+            if isinstance(raw, str) and raw.strip().lower() in mode_map:
+                dev.playback_mode = mode_map[raw.strip().lower()]
+            else:
+                dev.playback_mode = max(0, min(2, int(raw)))
         elif action == "insert_slice" and sample is not None and callable(getattr(sample, "insert_slice", None)):
             sample.insert_slice(int(params["slice_time"]))
         elif action == "clear_slices" and sample is not None and callable(getattr(sample, "clear_slices", None)):
@@ -302,10 +313,13 @@ class P1HandlersMixin:
             self._p1_undo(fn)
             return {"op": "clear_all_envelopes", "scene_index": sidx}
         if op == "transpose":
-            from .handlers import _read_clip_notes_raw
+            from .handlers import _read_clip_notes_raw, _to_live_note_specs
 
+            if not bool(getattr(clip, "is_midi_clip", True)):
+                raise ValueError("transpose requires a MIDI clip")
+            if bool(getattr(self.song, "record_mode", False)) or bool(getattr(self.song, "session_record", False)):
+                raise RuntimeError("Stop recording before transposing MIDI notes")
             semis = max(-48, min(48, int(params.get("semitones", 0))))
-            clip_len = float(getattr(clip, "length", 4.0))
             notes = _read_clip_notes_raw(clip)
             updated = []
             for n in notes:
@@ -322,8 +336,8 @@ class P1HandlersMixin:
                 })
 
             def _replace() -> None:
-                clip.remove_notes_extended(0, 128, 0.0, clip_len)
-                clip.add_new_notes(updated)
+                clip.remove_notes_extended(0, 128, -1000.0, 100000.0)
+                clip.add_new_notes(_to_live_note_specs(updated))
 
             self._p1_undo(_replace)
             return {"op": "transpose", "semitones": semis, "note_count": len(updated)}
@@ -366,10 +380,19 @@ class P1HandlersMixin:
         if not 0 <= cidx < len(chains):
             raise IndexError(f"chain_index {cidx} out of range")
         ch = chains[cidx]
-        if str(params.get("action", "get")).lower() == "set":
+        action = str(params.get("action", "get")).lower()
+        if action == "set":
+            changed_any = False
             for fld in ("in_note_min", "in_note_max", "out_note_min", "vel_min", "vel_max"):
-                if fld in params and hasattr(ch, fld):
+                if fld in params:
+                    if not hasattr(ch, fld):
+                        raise NotImplementedError(f"Chain does not expose '{fld}' via Python LOM on this build")
                     setattr(ch, fld, max(0, min(127, int(params[fld]))))
+                    changed_any = True
+            if not changed_any and any(k in params for k in ("in_note_min", "in_note_max", "out_note_min", "vel_min", "vel_max")):
+                raise NotImplementedError("Chain zone properties unavailable")
+        elif action != "get":
+            raise ValueError("action must be get or set")
         return {
             "chain_index": cidx,
             "name": str(getattr(ch, "name", "")),
@@ -411,14 +434,37 @@ class P1HandlersMixin:
             raise PermissionError(f"Property '{prop}' is not in SAFE_LOM_SET_PROPS allowlist")
         obj = self._resolve_lom_object(path)
         val = params.get("value")
+        range_map: dict[str, tuple[float, float]] = {
+            "tempo": (20.0, 999.0),
+            "swing_amount": (0.0, 1.0),
+            "groove_amount": (0.0, 1.0),
+            "root_note": (0.0, 11.0),
+            "color_index": (0.0, 69.0),
+            "volume": (0.0, 1.0),
+            "panning": (-1.0, 1.0),
+            "gain": (0.0, 1.0),
+            "pitch_coarse": (-48.0, 48.0),
+            "pitch_fine": (-50.0, 50.0),
+            "crossfade_assign": (0.0, 2.0),
+        }
+        if prop in range_map:
+            lo, hi = range_map[prop]
+            val = finite_float(val, prop, lo, hi)
+            if prop in ("root_note", "color_index", "pitch_coarse", "pitch_fine", "crossfade_assign"):
+                val = int(round(val))
+        undo_excl = [prop] if prop in ("name", "solo", "arm", "color_index") else []
         self._p1_undo(lambda: setattr(obj, prop, val))
-        return {"path": path, "property": prop, "read_back": getattr(obj, prop, None)}
+        return {"path": path, "property": prop, "read_back": getattr(obj, prop, None), "undo_excluded": undo_excl}
 
     def cmd_lom_call(self, params: dict[str, Any]) -> dict[str, Any]:
         path = str(params.get("path", ""))
         method = str(params.get("method", ""))
         if method not in SAFE_LOM_CALL_METHODS:
             raise PermissionError(f"Method '{method}' is not in SAFE_LOM_CALL_METHODS allowlist")
+        if method in ("crop", "duplicate_loop", "clear_all_envelopes") and (
+            bool(getattr(self.song, "record_mode", False)) or bool(getattr(self.song, "session_record", False))
+        ):
+            raise RuntimeError(f"Stop recording before calling '{method}'")
         obj = self._resolve_lom_object(path)
         fn = getattr(obj, method)
         args = list(params.get("args", []))

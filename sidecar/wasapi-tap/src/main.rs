@@ -37,8 +37,22 @@ fn find_pid(process_name: &str) -> Option<u32> {
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.iter().any(|a| a == "--version") {
-        println!("wasapi-tap 0.1.0");
+        println!("wasapi-tap 0.2.0");
         return;
+    }
+    if args.iter().any(|a| a == "--help" || a == "-h") {
+        println!("Usage: wasapi-tap [--process NAME] [--duration SECS] [--output PATH]");
+        return;
+    }
+    let known = ["--process", "--duration", "--output"];
+    let mut i = 1usize;
+    while i < args.len() {
+        if known.contains(&args[i].as_str()) {
+            i += 2;
+        } else {
+            eprintln!("Unknown flag: {} (expected --process, --duration, or --output)", args[i]);
+            std::process::exit(64);
+        }
     }
 
     let process_name = parse_arg(&args, "--process").unwrap_or_else(|| "Ableton Live 12 Suite.exe".to_string());
@@ -106,6 +120,21 @@ fn run_capture(pid: u32, process_name: &str, duration_s: f64, output_path: &Path
                 }
                 frames_written += 1;
             }
+        }
+    }
+    // Final drain before stopping the stream so tail audio is preserved.
+    if let Ok(_info) = capture_client.read_from_device_to_deque(&mut buf) {
+        while buf.len() >= block_align {
+            for _ in 0..channels {
+                let b = [
+                    buf.pop_front().unwrap_or(0),
+                    buf.pop_front().unwrap_or(0),
+                    buf.pop_front().unwrap_or(0),
+                    buf.pop_front().unwrap_or(0),
+                ];
+                writer.write_sample(f32::from_le_bytes(b))?;
+            }
+            frames_written += 1;
         }
     }
 

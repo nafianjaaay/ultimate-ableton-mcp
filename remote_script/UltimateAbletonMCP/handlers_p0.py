@@ -6,6 +6,8 @@ import json
 import os
 from typing import Any
 
+from .protocol import finite_float
+
 WARP_MODE_MAP = {
     "beats": 0,
     "tones": 1,
@@ -16,15 +18,20 @@ WARP_MODE_MAP = {
 }
 WARP_MODE_NAMES = {v: k for k, v in WARP_MODE_MAP.items()}
 SNAPSHOT_DATA_KEY = "ua_mcp_device_snapshots_v1"
+MAX_SNAPSHOTS = 32
 SUPPORTED_AUDIO_EXTS = (".wav", ".aif", ".aiff", ".flac", ".mp3", ".ogg")
 
 
 def _db_to_gain_norm(db: float) -> float:
     """Approximate Live clip gain (0.4 = 0 dB, 0.0 = -inf, 1.0 = +24 dB) safely clamped."""
-    if db <= -70.0:
+    val = finite_float(db, "gain_db")
+    if val <= -70.0:
         return 0.0
-    # Empirical linear-in-dB mapping matching Live's audio clip gain slider anchor points.
-    return max(0.0, min(1.0, 0.4 + (float(db) / 40.0) * 0.6)) if db >= 0.0 else max(0.0, min(1.0, 0.4 * (10.0 ** (float(db) / 24.0))))
+    if val >= 24.0:
+        return 1.0
+    if val >= 0.0:
+        return max(0.0, min(1.0, 0.4 + (val / 24.0) * 0.6))
+    return max(0.0, min(1.0, 0.4 * (10.0 ** (val / 24.0))))
 
 
 class P0HandlersMixin:
@@ -85,17 +92,21 @@ class P0HandlersMixin:
 
     def cmd_audio_clip_props(self, params: dict[str, Any]) -> dict[str, Any]:
         _track, clip, scene_index = self._p0_clip(params)
+        if not bool(getattr(clip, "is_audio_clip", False)):
+            raise ValueError("audio_clip_props requires an Audio clip")
         action = str(params.get("action", "get")).lower()
 
         if action == "add_warp_marker":
-            beat_time = float(params["beat_time"])
-            sample_time = float(params["sample_time"])
+            if not bool(getattr(clip, "warping", False)):
+                raise ValueError("Enable warping before adding warp markers")
+            beat_time = finite_float(params["beat_time"], "beat_time", 0.0)
+            sample_time = finite_float(params["sample_time"], "sample_time", 0.0)
             add_fn = getattr(clip, "add_warp_marker", None)
             if not callable(add_fn):
                 raise RuntimeError("Clip does not support add_warp_marker")
             self._p0_undo(lambda: add_fn({"beat_time": beat_time, "sample_time": sample_time}))
         elif action == "remove_warp_marker":
-            beat_time = float(params["beat_time"])
+            beat_time = finite_float(params["beat_time"], "beat_time", 0.0)
             rem_fn = getattr(clip, "remove_warp_marker", None)
             if not callable(rem_fn):
                 raise RuntimeError("Clip does not support remove_warp_marker")
@@ -112,11 +123,14 @@ class P0HandlersMixin:
                             raise ValueError(f"Unknown warp_mode '{wm}'")
                         clip.warp_mode = WARP_MODE_MAP[key]
                     else:
-                        clip.warp_mode = max(0, min(6, int(wm)))
+                        wmi = int(wm)
+                        if wmi not in WARP_MODE_NAMES:
+                            raise ValueError(f"Invalid warp_mode {wmi}; valid values: {sorted(WARP_MODE_NAMES)}")
+                        clip.warp_mode = wmi
                 if "gain_db" in params and hasattr(clip, "gain"):
-                    clip.gain = _db_to_gain_norm(float(params["gain_db"]))
+                    clip.gain = _db_to_gain_norm(finite_float(params["gain_db"], "gain_db"))
                 elif "gain" in params and hasattr(clip, "gain"):
-                    clip.gain = max(0.0, min(1.0, float(params["gain"])))
+                    clip.gain = finite_float(params["gain"], "gain", 0.0, 1.0)
                 if "pitch_coarse" in params and hasattr(clip, "pitch_coarse"):
                     clip.pitch_coarse = max(-48, min(48, int(params["pitch_coarse"])))
                 if "pitch_fine" in params and hasattr(clip, "pitch_fine"):
@@ -127,7 +141,7 @@ class P0HandlersMixin:
                     clip.looping = bool(params["looping"])
                 for fld in ("start_marker", "end_marker", "loop_start", "loop_end"):
                     if fld in params and hasattr(clip, fld):
-                        setattr(clip, fld, max(0.0, float(params[fld])))
+                        setattr(clip, fld, finite_float(params[fld], fld, 0.0))
 
             self._p0_undo(_apply)
         elif action != "get":
@@ -165,9 +179,12 @@ class P0HandlersMixin:
         kind = str(params.get("kind", "")).lower()
         if kind == "track":
             tracks = list(self.song.tracks)
-            idx = int(params.get("track_index", -1))
-            if idx < 0:
-                t, _ = self._p0_track(params)
+            if "track_index" in params and params["track_index"] is not None:
+                idx = int(params["track_index"])
+            else:
+                t, label = self._p0_track(params)
+                if label == "master" or label.startswith("return:"):
+                    raise ValueError(f"Cannot duplicate '{label}' track")
                 idx = tracks.index(t)
             if not 0 <= idx < len(tracks):
                 raise IndexError(f"track_index {idx} out of range")
@@ -418,6 +435,8 @@ class P0HandlersMixin:
         }
 
         if action == "save":
+            if name not in snaps and len(snaps) >= MAX_SNAPSHOTS:
+                raise ValueError(f"Snapshot limit reached ({MAX_SNAPSHOTS}); delete an old snapshot first")
             snaps[name] = {
                 "track": label,
                 "device": str(getattr(device, "name", "")),
@@ -428,6 +447,10 @@ class P0HandlersMixin:
 
         if name not in snaps:
             raise KeyError(f"Snapshot '{name}' not found")
+        snap_device = str(snaps[name].get("device", ""))
+        cur_device = str(getattr(device, "name", ""))
+        if snap_device and cur_device != snap_device and not bool(params.get("force", False)):
+            raise ValueError(f"Snapshot '{name}' belongs to '{snap_device}', not '{cur_device}' (pass force=True to override)")
         saved = snaps[name]["params"]
 
         if action == "diff":
@@ -438,7 +461,7 @@ class P0HandlersMixin:
             return {"name": name, "diff_count": len(diffs), "diffs": diffs}
 
         if action in ("restore", "morph"):
-            alpha = 1.0 if action == "restore" else max(0.0, min(1.0, float(params.get("alpha", 0.5))))
+            alpha = 1.0 if action == "restore" else finite_float(params.get("alpha", 0.5), "alpha", 0.0, 1.0)
             applied: dict[str, float] = {}
 
             def _apply() -> None:

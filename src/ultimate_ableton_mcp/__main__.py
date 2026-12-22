@@ -6,7 +6,11 @@ import argparse
 import json
 from pathlib import Path
 
-from ultimate_ableton_mcp.bridge import install_remote_script, run_doctor
+from ultimate_ableton_mcp.bridge import (
+    install_remote_script,
+    run_doctor,
+    verify_live_or_simulator,
+)
 from ultimate_ableton_mcp.config import get_settings
 from ultimate_ableton_mcp.ears import (
     analyze_audio,
@@ -17,7 +21,7 @@ from ultimate_ableton_mcp.ears import (
     psychoacoustic_profile,
     simulate_translation,
 )
-from ultimate_ableton_mcp.ecosystem import search_producer_kb
+from ultimate_ableton_mcp.ecosystem import create_studio_server, search_producer_kb
 from ultimate_ableton_mcp.music import get_genre_blueprint, list_device_chains
 from ultimate_ableton_mcp.offline import (
     build_plugin_rack_from_map,
@@ -100,6 +104,14 @@ def main() -> None:
     kd_p = sub.add_parser("key-bpm", help="Estimate musical key and BPM from an audio file")
     kd_p.add_argument("path", type=Path)
 
+    vl_p = sub.add_parser("verify-live", help="Run contract checks against live Ableton or --simulator")
+    vl_p.add_argument("--simulator", action="store_true")
+    vl_p.add_argument("--allow-edits", action="store_true")
+
+    ui_p = sub.add_parser("serve-ui", help="Start loopback-only Dark Obsidian Studio dashboard")
+    ui_p.add_argument("--host", default="127.0.0.1")
+    ui_p.add_argument("--port", type=int, default=8765)
+
     args = parser.parse_args()
     cmd = args.command or "serve"
 
@@ -162,6 +174,17 @@ def main() -> None:
     elif cmd == "key-bpm":
         arr, sr = load_audio_file(args.path)
         print(json.dumps(estimate_key_and_bpm(arr, sr), indent=2))
+    elif cmd == "verify-live":
+        print(json.dumps(verify_live_or_simulator(use_simulator=args.simulator, safe_readonly=not args.allow_edits), indent=2))
+    elif cmd == "serve-ui":
+        ui_srv = create_studio_server(host=args.host, port=args.port)
+        print(f"Studio UI listening on http://{args.host}:{args.port}", flush=True)
+        try:
+            ui_srv.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            ui_srv.server_close()
 
 
 if __name__ == "__main__":

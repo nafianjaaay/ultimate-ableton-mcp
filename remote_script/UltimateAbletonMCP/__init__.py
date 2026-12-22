@@ -18,25 +18,35 @@ except ImportError:
 class UltimateAbletonMCP(ControlSurface):
     def __init__(self, c_instance: Any):
         super().__init__(c_instance)
+        self._bridge: UltimateAbletonServer | None = None
         song = self.song()
         app = self.application()
         browser = app.browser if hasattr(app, "browser") else None
         dispatcher = LiveCommandDispatcher(song, application=app, browser=browser)
         token = os.environ.get("ULTIMATE_ABLETON_TOKEN") or None
-        port = int(os.environ.get("ULTIMATE_ABLETON_PORT", str(DEFAULT_PORT)))
-        self._bridge = UltimateAbletonServer(
+        raw_port = os.environ.get("ULTIMATE_ABLETON_PORT", "").strip()
+        try:
+            port = int(raw_port) if raw_port else DEFAULT_PORT
+            if not (1 <= port <= 65535):
+                port = DEFAULT_PORT
+        except ValueError:
+            port = DEFAULT_PORT
+        bridge = UltimateAbletonServer(
             dispatcher,
             host=DEFAULT_HOST,
             port=port,
             auth_token=token,
             schedule_fn=getattr(self, "schedule_message", None),
         )
-        self._bridge.start()
+        bridge.start()
+        self._bridge = bridge
         if hasattr(self, "log_message"):
-            self.log_message(f"UltimateAbletonMCP listening on {DEFAULT_HOST}:{self._bridge.port}")
+            self.log_message(f"UltimateAbletonMCP listening on {DEFAULT_HOST}:{bridge.port}")
 
     def disconnect(self) -> None:
-        self._bridge.stop()
+        if self._bridge is not None:
+            self._bridge.stop()
+            self._bridge = None
         if ControlSurface is not object:
             super().disconnect()
 

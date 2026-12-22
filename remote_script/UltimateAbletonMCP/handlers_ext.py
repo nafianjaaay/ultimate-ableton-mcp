@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import time
 from typing import Any
 
 from .display_values import find_parameter, solve_display_value
-from .protocol import CAPABILITIES, UNDO_EXCLUDED_FIELDS
+from .protocol import CAPABILITIES, UNDO_EXCLUDED_FIELDS, finite_float
+
+BROWSER_MAX_NODES = 2500
+BROWSER_DEADLINE_S = 2.0
 
 BROWSER_CATEGORIES = (
     "instruments",
@@ -21,9 +25,24 @@ BROWSER_CATEGORIES = (
 )
 
 
-def _walk_browser(item: Any, query: str, results: list[dict[str, Any]], *, max_results: int = 30, depth: int = 0, max_depth: int = 5, path: str = "") -> None:
+def _walk_browser(
+    item: Any,
+    query: str,
+    results: list[dict[str, Any]],
+    *,
+    max_results: int = 30,
+    depth: int = 0,
+    max_depth: int = 4,
+    path: str = "",
+    state: dict[str, Any] | None = None,
+) -> None:
+    if state is None:
+        state = {"visited": 0, "deadline": time.monotonic() + BROWSER_DEADLINE_S}
     if len(results) >= max_results or depth > max_depth:
         return
+    if state["visited"] >= BROWSER_MAX_NODES or time.monotonic() > state["deadline"]:
+        return
+    state["visited"] += 1
     name = str(getattr(item, "name", ""))
     cur_path = f"{path}/{name}" if path else name
     is_loadable = bool(getattr(item, "is_loadable", False))
@@ -35,9 +54,13 @@ def _walk_browser(item: Any, query: str, results: list[dict[str, Any]], *, max_r
             "is_device": bool(getattr(item, "is_device", False)),
             "is_folder": bool(getattr(item, "is_folder", False)),
         })
-    for child in getattr(item, "children", []):
-        _walk_browser(child, query, results, max_results=max_results, depth=depth + 1, max_depth=max_depth, path=cur_path)
-        if len(results) >= max_results:
+    try:
+        children = list(getattr(item, "children", []) or [])
+    except Exception:
+        return
+    for child in children:
+        _walk_browser(child, query, results, max_results=max_results, depth=depth + 1, max_depth=max_depth, path=cur_path, state=state)
+        if len(results) >= max_results or state["visited"] >= BROWSER_MAX_NODES or time.monotonic() > state["deadline"]:
             return
 
 
@@ -46,10 +69,12 @@ def _find_browser_item(browser: Any, *, uri: str | None = None, name: str | None
         raise RuntimeError("Browser API unavailable on this Live instance")
     target_uri = uri.lower() if uri else None
     target_name = name.lower() if name else None
+    state = {"visited": 0, "deadline": time.monotonic() + BROWSER_DEADLINE_S}
 
     def _search(item: Any, depth: int = 0) -> Any:
-        if depth > 6:
+        if depth > 5 or state["visited"] >= BROWSER_MAX_NODES or time.monotonic() > state["deadline"]:
             return None
+        state["visited"] += 1
         is_loadable = bool(getattr(item, "is_loadable", False))
         item_uri = str(getattr(item, "uri", "")).lower()
         item_name = str(getattr(item, "name", "")).lower()
@@ -58,7 +83,11 @@ def _find_browser_item(browser: Any, *, uri: str | None = None, name: str | None
                 return item
             if target_name and item_name == target_name:
                 return item
-        for child in getattr(item, "children", []):
+        try:
+            children = list(getattr(item, "children", []) or [])
+        except Exception:
+            return None
+        for child in children:
             hit = _search(child, depth + 1)
             if hit is not None:
                 return hit
@@ -175,9 +204,14 @@ class ExtendedHandlersMixin:
         def _apply() -> None:
             for pname, target in values.items():
                 p = find_parameter(device, pname)
+                if not getattr(p, "is_enabled", True):
+                    raise ValueError(f"Parameter '{p.name}' is disabled or macro-mapped")
                 solved = solve_display_value(p, target)
                 p.value = solved
-                disp = str(p.str_for_value(p.value)) if hasattr(p, "str_for_value") else str(p.value)
+                try:
+                    disp = str(p.str_for_value(p.value)) if hasattr(p, "str_for_value") else str(p.value)
+                except Exception:
+                    disp = f"{float(p.value):.4f}"
                 applied[p.name] = {"value": round(float(p.value), 6), "display": disp, "requested": target}
 
         self._undo(_apply)
@@ -193,19 +227,30 @@ class ExtendedHandlersMixin:
             if item is None:
                 loaded_summary.append({"name": dev_name, "loaded": False, "reason": "not found in browser"})
                 continue
+            before_count = len(list(getattr(track, "devices", [])))
             self._undo(lambda it=item: (setattr(self.song.view, "selected_track", track) if hasattr(self.song, "view") else None, self.browser.load_item(it)))
-            dev = track.devices[-1]
+            devs = list(getattr(track, "devices", []))
+            if len(devs) == 0 or len(devs) == before_count:
+                loaded_summary.append({"name": dev_name, "loaded": False, "reason": "browser load did not add a device"})
+                continue
+            dev = devs[-1]
             param_results: dict[str, Any] = {}
             for pname, target in (step.get("params") or {}).items():
                 try:
                     p = find_parameter(dev, pname)
+                    if not getattr(p, "is_enabled", True):
+                        param_results[p.name] = "skipped: disabled or macro-mapped"
+                        continue
                     solved = solve_display_value(p, target)
                     p.value = solved
-                    param_results[p.name] = str(p.str_for_value(p.value)) if hasattr(p, "str_for_value") else p.value
-                except ValueError as exc:
+                    try:
+                        param_results[p.name] = str(p.str_for_value(p.value)) if hasattr(p, "str_for_value") else p.value
+                    except Exception:
+                        param_results[p.name] = round(float(p.value), 6)
+                except (ValueError, RuntimeError) as exc:
                     param_results[pname] = f"skipped: {exc}"
             loaded_summary.append({"name": str(dev.name), "loaded": True, "params": param_results})
-        return {"track": label, "chain": loaded_summary}
+        return {"track": label, "chain": loaded_summary, "undo_excluded": ["selected_track"]}
 
     def cmd_get_rack_chains(self, params: dict[str, Any]) -> dict[str, Any]:
         track, _ = self._resolve_track_ext(params)
@@ -325,30 +370,42 @@ class ExtendedHandlersMixin:
         return {"track": label, "device": str(device.name), "sidechain_source": match.display_name}
 
     def cmd_manage_scene(self, params: dict[str, Any]) -> dict[str, Any]:
-        action = str(params.get("action", "list"))
+        action = str(params.get("action", "list")).lower()
+        scenes = list(self.song.scenes)
         if action == "create":
             idx = int(params.get("index", -1))
+            if idx < -1 or idx > len(scenes):
+                raise IndexError(f"scene index {idx} out of range")
             self._undo(lambda: self.song.create_scene(idx))
-            scene = self.song.scenes[idx if idx >= 0 else -1]
+            scenes = list(self.song.scenes)
+            scene = scenes[idx if idx >= 0 else -1]
             if params.get("name"):
                 scene.name = str(params["name"])
-            return {"action": "create", "name": str(scene.name), "scene_count": len(self.song.scenes)}
+            return {"action": "create", "name": str(scene.name), "scene_count": len(scenes)}
         if action == "delete":
             idx = int(params["index"])
+            if not (0 <= idx < len(scenes)):
+                raise IndexError(f"scene index {idx} out of range")
             self._undo(lambda: self.song.delete_scene(idx))
             return {"action": "delete", "scene_count": len(self.song.scenes)}
         if action == "rename":
             idx = int(params["index"])
-            self.song.scenes[idx].name = str(params["name"])
+            if not (0 <= idx < len(scenes)):
+                raise IndexError(f"scene index {idx} out of range")
+            scenes[idx].name = str(params["name"])
             return {"action": "rename", "index": idx, "name": str(params["name"])}
         if action == "fire":
             idx = int(params["index"])
-            self.song.scenes[idx].fire()
+            if not (0 <= idx < len(scenes)):
+                raise IndexError(f"scene index {idx} out of range")
+            scenes[idx].fire()
             return {"action": "fire", "index": idx}
-        return {"scenes": [{"index": i, "name": str(s.name)} for i, s in enumerate(self.song.scenes)]}
+        if action != "list":
+            raise ValueError("action must be list, create, delete, rename, or fire")
+        return {"scenes": [{"index": i, "name": str(s.name)} for i, s in enumerate(scenes)]}
 
     def cmd_set_crossfader(self, params: dict[str, Any]) -> dict[str, Any]:
-        val = max(-1.0, min(1.0, float(params["value"])))
+        val = finite_float(params["value"], "value", -1.0, 1.0)
         self.song.master_track.mixer_device.crossfader.value = val
         return {"crossfader": val}
 
@@ -359,7 +416,8 @@ class ExtendedHandlersMixin:
             clips.append({
                 "index": idx,
                 "name": str(getattr(c, "name", "")),
-                "start_time": float(getattr(c, "start_marker", getattr(c, "start_time", 0.0))),
+                "start_time": float(getattr(c, "start_time", getattr(c, "start_marker", 0.0))),
+                "end_time": float(getattr(c, "end_time", float(getattr(c, "start_time", 0.0)) + float(getattr(c, "length", 0.0)))),
                 "length": float(getattr(c, "length", 0.0)),
                 "is_midi": bool(getattr(c, "is_midi_clip", True)),
             })
@@ -367,38 +425,57 @@ class ExtendedHandlersMixin:
 
     def cmd_delete_arrangement_clips(self, params: dict[str, Any]) -> dict[str, Any]:
         track, label = self._resolve_track_ext(params)
-        start = float(params["start_time"])
-        end = float(params["end_time"])
+        start = finite_float(params["start_time"], "start_time", 0.0)
+        end = finite_float(params["end_time"], "end_time", 0.0)
+        if end < start:
+            raise ValueError("end_time must be >= start_time")
         clips = list(getattr(track, "arrangement_clips", []))
-        removed = 0
+        to_del = []
         for c in clips:
             ct = float(getattr(c, "start_time", getattr(c, "start_marker", 0.0)))
-            ce = ct + float(getattr(c, "length", 0.0))
+            ce = float(getattr(c, "end_time", ct + float(getattr(c, "length", 0.0))))
             if ct >= start - 1e-6 and ce <= end + 1e-6:
+                to_del.append(c)
+
+        def _del() -> None:
+            for c in to_del:
                 track.delete_clip(c)
-                removed += 1
-        return {"track": label, "deleted_count": removed}
+
+        if to_del:
+            self._undo(_del)
+        return {"track": label, "deleted_count": len(to_del)}
 
     def cmd_build_arrangement(self, params: dict[str, Any]) -> dict[str, Any]:
         sections: list[dict[str, Any]] = params.get("sections", [])
         placed: list[dict[str, Any]] = []
-        for sec in sections:
-            scene_idx = int(sec.get("scene_index", 0))
-            start_beat = float(sec["start_beat"])
-            muted = {str(x).lower() for x in sec.get("muted_tracks", [])}
-            self.song.current_song_time = start_beat
-            self.song.set_or_delete_cue()
-            for cp in getattr(self.song, "cue_points", []):
-                if abs(float(cp.time) - start_beat) < 1e-4:
-                    cp.name = str(sec.get("name", "Section"))
-            sec_placed = 0
-            for t in self.song.tracks:
-                if str(t.name).lower() in muted:
-                    continue
-                slots = getattr(t, "clip_slots", [])
-                if scene_idx < len(slots) and slots[scene_idx].has_clip:
-                    t.duplicate_clip_to_arrangement(slots[scene_idx].clip, start_beat)
-                    sec_placed += 1
-            placed.append({"section": sec.get("name"), "start_beat": start_beat, "clips_placed": sec_placed})
+        prev_time = float(getattr(self.song, "current_song_time", 0.0))
+        try:
+            for sec in sections:
+                scene_idx = int(sec.get("scene_index", 0))
+                if scene_idx < 0:
+                    raise IndexError(f"scene_index {scene_idx} must be >= 0")
+                start_beat = finite_float(sec["start_beat"], "start_beat", 0.0)
+                muted = {str(x).lower() for x in sec.get("muted_tracks", [])}
+                sec_name = str(sec.get("name", "Section"))
+                existing = next((cp for cp in getattr(self.song, "cue_points", []) if abs(float(cp.time) - start_beat) < 1e-4), None)
+                if existing is not None:
+                    existing.name = sec_name
+                else:
+                    self.song.current_song_time = start_beat
+                    self.song.set_or_delete_cue()
+                    for cp in getattr(self.song, "cue_points", []):
+                        if abs(float(cp.time) - start_beat) < 1e-4:
+                            cp.name = sec_name
+                sec_placed = 0
+                for t in self.song.tracks:
+                    if str(t.name).lower() in muted:
+                        continue
+                    slots = getattr(t, "clip_slots", [])
+                    if scene_idx < len(slots) and slots[scene_idx].has_clip:
+                        t.duplicate_clip_to_arrangement(slots[scene_idx].clip, start_beat)
+                        sec_placed += 1
+                placed.append({"section": sec_name, "start_beat": start_beat, "clips_placed": sec_placed})
+        finally:
+            self.song.current_song_time = prev_time
         self.song.back_to_arranger = False
         return {"status": "ok", "sections_placed": placed}
