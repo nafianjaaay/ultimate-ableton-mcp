@@ -7,6 +7,7 @@ import itertools
 import json
 import socket
 import threading
+import time
 from typing import Any
 
 from ultimate_ableton_mcp.config import Settings, get_settings
@@ -61,6 +62,22 @@ class AbletonBridgeClient:
         self._buf = b""
 
     def call(self, method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
+        for attempt in range(2):
+            try:
+                return self._call_once(method, params)
+            except BridgeError as exc:
+                # Ableton Live updates playhead asynchronously across ticks; retry once for cue toggles.
+                if (
+                    attempt == 0
+                    and method in ("set_cue_point", "cue_points")
+                    and "did not reach" in exc.message
+                ):
+                    time.sleep(0.08)
+                    continue
+                raise
+        raise BridgeError("RETRY_EXHAUSTED", f"Failed to execute '{method}'")
+
+    def _call_once(self, method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
         req_id = next(self._seq)
         frame: dict[str, Any] = {"id": req_id, "method": method, "params": params or {}}
         if self.settings.auth_token:

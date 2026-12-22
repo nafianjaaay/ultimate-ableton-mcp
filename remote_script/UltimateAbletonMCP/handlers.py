@@ -656,17 +656,20 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
                 expanded_by_id[nid] = exp
                 existing[nid] = normalize_note({**existing[nid], **exp})
             if hasattr(c, "apply_note_modifications"):
-                # Inside Live, mutate native note objects in-place; simulator accepts dicts.
+                # Inside Live, mutate native MidiNoteVector objects in-place (Boost.Python requires the vector type, not a Python list).
                 if Live is not None and hasattr(c, "get_all_notes_extended"):
-                    raw_objs = list(c.get_all_notes_extended())
-                    mutated = []
-                    for obj in raw_objs:
+                    raw_vec = c.get_all_notes_extended()
+                    mutated_any = False
+                    for obj in raw_vec:
                         nid = int(getattr(obj, "note_id", -1))
                         if nid in expanded_by_id:
-                            for fk, fv in expanded_by_id[nid].items():
-                                setattr(obj, fk, fv)
-                            mutated.append(obj)
-                    c.apply_note_modifications(mutated)
+                            norm = existing[nid]
+                            for fk in expanded_by_id[nid]:
+                                if fk in norm:
+                                    setattr(obj, fk, norm[fk])
+                            mutated_any = True
+                    if mutated_any:
+                        c.apply_note_modifications(raw_vec)
                 else:
                     c.apply_note_modifications(list(existing.values()))
             elif hasattr(c, "remove_notes_extended"):
@@ -782,20 +785,28 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
     def cmd_set_cue_point(self, params: dict[str, Any]) -> dict[str, Any]:
         t = finite_float(params.get("time", 0.0), "time", 0.0, 1_000_000.0)
         name = str(params.get("name", ""))
-        existing = next((cp for cp in _safe_get(self.song, "cue_points", []) if abs(float(cp.time) - t) < 1e-4), None)
+        existing = next((cp for cp in _safe_get(self.song, "cue_points", []) if abs(float(cp.time) - t) < 1e-3), None)
         if existing is not None:
             if name:
                 existing.name = name
             return {"time": float(existing.time), "name": str(existing.name), "updated": True}
         prev_time = float(_safe_get(self.song, "current_song_time", 0.0))
-        try:
+        if abs(prev_time - t) >= 1e-3:
             self.song.current_song_time = t
+            cur_t = float(_safe_get(self.song, "current_song_time", prev_time))
+            if abs(cur_t - t) >= 1e-3:
+                raise RuntimeError(
+                    f"Playhead at {cur_t} did not reach cue time {t} synchronously; "
+                    "retry on the next tick."
+                )
+        try:
             self.song.set_or_delete_cue()
             for cp in _safe_get(self.song, "cue_points", []):
-                if abs(float(cp.time) - t) < 1e-4 and name:
+                if abs(float(cp.time) - t) < 1e-3 and name:
                     cp.name = name
         finally:
-            self.song.current_song_time = prev_time
+            if abs(prev_time - t) >= 1e-3:
+                self.song.current_song_time = prev_time
         return {"time": t, "name": name, "updated": False}
 
     def cmd_measure_levels(self, params: dict[str, Any]) -> dict[str, Any]:

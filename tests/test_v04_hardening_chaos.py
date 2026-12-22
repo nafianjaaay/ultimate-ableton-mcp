@@ -311,3 +311,200 @@ def test_live_1232_real_lom_quirks():
         srv.stop()
 
 
+def test_live_1232_browser_bfs_and_uri_routing():
+    """Large instruments preset tree must never starve audio_effects or plugins lookup."""
+    import sys
+    from pathlib import Path
+
+    rs_root = str(Path(__file__).resolve().parents[1] / "remote_script")
+    if rs_root not in sys.path:
+        sys.path.insert(0, rs_root)
+    from UltimateAbletonMCP.handlers_ext import _find_browser_item
+
+    class _Item:
+        def __init__(self, name: str, uri: str, *, is_loadable: bool = False, is_device: bool = False, children=None):
+            self.name = name
+            self.uri = uri
+            self.is_loadable = is_loadable
+            self.is_device = is_device
+            self.is_folder = bool(children)
+            self.children = children or []
+
+    # Huge preset subtree under instruments (would exhaust DFS 2500-node budget)
+    deep_presets = [_Item(f"Preset {i}", f"query:Synths#Analog:P{i}", is_loadable=True) for i in range(3000)]
+    inst_root = _Item("Instruments", "query:Synths", children=[_Item("Analog", "query:Synths#Analog", children=deep_presets)])
+    eq8_dev = _Item("EQ Eight", "query:AudioFx#EQ%20Eight", is_loadable=True, is_device=True)
+    eq8_preset = _Item("EQ Eight", "query:AudioFx#Rack:EQ%20Eight", is_loadable=True, is_device=False)
+    ae_root = _Item("Audio Effects", "query:AudioFx", children=[_Item("Rack", "query:AudioFx#Rack", children=[eq8_preset]), eq8_dev])
+    proq4 = _Item("Pro-Q 4", "query:Plugins#VST3:FabFilter:Pro-Q%204", is_loadable=True, is_device=False)
+    plugins_root = _Item("Plug-Ins", "query:Plugins", children=[_Item("VST3", "query:Plugins#VST3", children=[_Item("FabFilter", "query:Plugins#VST3:FabFilter", children=[proq4])])])
+
+    class _Browser:
+        instruments = inst_root
+        audio_effects = ae_root
+        plugins = plugins_root
+
+    # By name: finds native EQ Eight device (not preset, not starved by instruments)
+    hit = _find_browser_item(_Browser(), name="EQ Eight")
+    assert hit is eq8_dev
+    # By URI: routes directly to plugins category and finds VST3 (is_device=False)
+    hit_pq = _find_browser_item(_Browser(), uri="query:Plugins#VST3:FabFilter:Pro-Q%204")
+    assert hit_pq is proq4
+
+
+def test_live_1232_modify_notes_keeps_native_vector_type():
+    """apply_note_modifications must receive the native vector object returned by get_all_notes_extended."""
+    import sys
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    rs_root = str(Path(__file__).resolve().parents[1] / "remote_script")
+    if rs_root not in sys.path:
+        sys.path.insert(0, rs_root)
+    import UltimateAbletonMCP.handlers as hmod
+
+    class _NativeNote:
+        def __init__(self, note_id, pitch, start_time, duration, velocity):
+            self.note_id = note_id
+            self.pitch = pitch
+            self.start_time = start_time
+            self.duration = duration
+            self.velocity = velocity
+            self.mute = False
+            self.probability = 1.0
+            self.velocity_deviation = 0.0
+            self.release_velocity = 64.0
+
+    class _NativeVector:
+        """Simulates Boost.Python MidiNoteVector that rejects plain Python lists."""
+
+        def __init__(self, items):
+            self._items = list(items)
+
+        def __iter__(self):
+            return iter(self._items)
+
+    class _FakeLiveClip:
+        is_midi_clip = True
+        length = 4.0
+        loop_start = 0.0
+        loop_end = 4.0
+        looping = True
+        start_marker = 0.0
+        end_marker = 4.0
+        _live_ptr = 777
+
+        def __init__(self):
+            self._notes = [_NativeNote(1, 60, 0.0, 0.5, 100.0)]
+            self.received_type = None
+
+        def get_all_notes_extended(self):
+            return _NativeVector(self._notes)
+
+        def get_notes_extended(self, from_pitch, pitch_span, from_time, time_span):
+            return _NativeVector(self._notes)
+
+        def apply_note_modifications(self, vec):
+            self.received_type = type(vec)
+            if not isinstance(vec, _NativeVector):
+                raise TypeError("apply_note_modifications expects MidiNoteVector, not list")
+
+    clip = _FakeLiveClip()
+    slot = SimpleNamespace(has_clip=True, clip=clip)
+    track = SimpleNamespace(clip_slots=[slot], arrangement_clips=[], _live_ptr=10, name="T", has_midi_input=True, devices=[])
+    song = SimpleNamespace(tracks=[track], return_tracks=[], scenes=[], record_mode=False, session_record=False)
+    disp = hmod.LiveCommandDispatcher(song)
+    orig_live = hmod.Live
+    hmod.Live = SimpleNamespace(Clip=SimpleNamespace())
+    try:
+        got = disp.dispatch("get_clip_notes", {"clip_id": "777"})
+        disp.dispatch("modify_clip_notes", {
+            "clip_id": "777",
+            "expected_rev": got["rev"],
+            "patches": [{"note_id": 1, "velocity": 80.0}],
+        })
+        assert clip.received_type is _NativeVector
+        assert clip._notes[0].velocity == 80.0
+    finally:
+        hmod.Live = orig_live
+
+
+def test_live_1232_cue_delete_guards_unsynced_playhead():
+    """cue_points delete must NOT create a stray cue at the old playhead and must restore prev_time."""
+    import sys
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    rs_root = str(Path(__file__).resolve().parents[1] / "remote_script")
+    if rs_root not in sys.path:
+        sys.path.insert(0, rs_root)
+    from UltimateAbletonMCP.handlers import LiveCommandDispatcher
+
+    class _Cue:
+        def __init__(self, name, time_pos, sync_jump=True):
+            self.name = name
+            self.time = time_pos
+            self._sync_jump = sync_jump
+
+        def jump(self):
+            if self._sync_jump:
+                song.current_song_time = self.time
+
+    cues = [_Cue("DROP", 16.0, sync_jump=False)]
+    toggled_at = []
+
+    def _toggle():
+        toggled_at.append(song.current_song_time)
+
+    song = SimpleNamespace(
+        cue_points=cues,
+        current_song_time=0.0,
+        set_or_delete_cue=_toggle,
+        tracks=[],
+        return_tracks=[],
+        scenes=[],
+    )
+    disp = LiveCommandDispatcher(song)
+    try:
+        disp.dispatch("cue_points", {"action": "delete", "cue_index": 0})
+        raise AssertionError("Expected RuntimeError when playhead did not reach target cue")
+    except RuntimeError as exc:
+        assert "did not reach cue" in str(exc)
+    assert toggled_at == []
+    assert song.current_song_time == 0.0
+
+    # When jump() moves playhead synchronously, delete succeeds and restores prev_time
+    cues[0]._sync_jump = True
+    disp.dispatch("cue_points", {"action": "delete", "cue_index": 0})
+    assert toggled_at == [16.0]
+    assert song.current_song_time == 0.0
+
+    # set_cue_point also refuses to toggle on the same tick when playhead lags
+    song.current_song_time = 0.0
+    toggled_at.clear()
+    try:
+        # Simulate Live ignoring immediate current_song_time assignment
+        class _LagSong:
+            cue_points = []
+            set_or_delete_cue = staticmethod(lambda: toggled_at.append("STRAY"))
+            tracks = []
+            return_tracks = []
+            scenes = []
+
+            @property
+            def current_song_time(self):
+                return 0.0
+
+            @current_song_time.setter
+            def current_song_time(self, _val):
+                pass
+
+        lag_disp = LiveCommandDispatcher(_LagSong())
+        lag_disp.dispatch("set_cue_point", {"time": 16.0, "name": "DROP"})
+        raise AssertionError("Expected RuntimeError when set_cue_point playhead lags")
+    except RuntimeError as exc:
+        assert "did not reach" in str(exc)
+    assert toggled_at == []
+
+
+

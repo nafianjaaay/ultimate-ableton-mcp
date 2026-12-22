@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 - 2026-12-22
+
+- Fixed 3 additional real Ableton Live 12.3.2 Suite C++ LOM quirks caught during the exhaustive live torture test:
+  - `modify_clip_notes`: keep the native Boost.Python `MidiNoteVector` returned by `get_all_notes_extended()` instead of converting to a Python `list`, matching Live's `apply_note_modifications(AClip, std::vector<NClipApi::TNoteInfo>)` signature.
+  - `browser_load` / `browser_search` / `apply_device_chain` / `browser_preview`: switched from DFS (where `instruments` exhausted the node/time budget before reaching `audio_effects` or `plugins`) to breadth-first search with per-category fair budgets, URI prefix routing (`query:AudioFx#`, `query:Synths#`, `query:Plugins#`, etc.), optional `category` parameter, and exact `is_device` priority.
+  - `set_cue_point` / `cue_points` (`delete`) / `build_arrangement`: Ableton Live updates `current_song_time` asynchronously across ticks; guarded `set_or_delete_cue()` so it never creates stray cues at the previous playhead position, and added an automatic 1-tick retry in `AbletonBridgeClient.call()` for single-call cue create/delete.
+
 ## 0.4.1 - 2026-12-22
 
 - Fixed 4 real Ableton Live 12.3.2 Suite C++ LOM quirks caught during live `verify-live` testing:

@@ -252,10 +252,29 @@ class P1HandlersMixin:
             if not 0 <= idx < len(cues):
                 raise IndexError("cue_index out of range")
             cue = cues[idx]
-            self.song.current_song_time = float(getattr(cue, "time", 0.0))
-            fn = getattr(self.song, "set_or_delete_cue", None)
-            if callable(fn):
-                fn()
+            target_time = float(getattr(cue, "time", 0.0))
+            prev_time = float(getattr(self.song, "current_song_time", 0.0))
+            jump_fn = getattr(cue, "jump", None)
+            del_fn = getattr(self.song, "set_or_delete_cue", None)
+            if abs(prev_time - target_time) >= 1e-3:
+                if callable(jump_fn):
+                    jump_fn()
+                else:
+                    self.song.current_song_time = target_time
+                # Only toggle when Live actually reports the playhead at target_time;
+                # otherwise leave playhead moving to target_time and retry next tick.
+                cur_t = float(getattr(self.song, "current_song_time", -1.0))
+                if abs(cur_t - target_time) >= 1e-3:
+                    raise RuntimeError(
+                        f"Playhead at {cur_t} did not reach cue at {target_time} synchronously; "
+                        "retry delete on the next tick."
+                    )
+            try:
+                if callable(del_fn):
+                    del_fn()
+            finally:
+                if abs(prev_time - target_time) >= 1e-3:
+                    self.song.current_song_time = prev_time
         elif action == "rename":
             idx = int(params["cue_index"])
             if not 0 <= idx < len(cues):
@@ -428,7 +447,12 @@ class P1HandlersMixin:
         if action == "preview":
             from .handlers_ext import _find_browser_item
 
-            item = _find_browser_item(self.browser, uri=params.get("uri"), name=params.get("name"))
+            item = _find_browser_item(
+                self.browser,
+                uri=params.get("uri"),
+                name=params.get("name"),
+                category=params.get("category"),
+            )
             if item is None:
                 raise ValueError("Browser item not found")
             fn = getattr(self.browser, "preview_item", None)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import collections
 import time
 from typing import Any
 
@@ -9,20 +10,45 @@ from .display_values import find_parameter, solve_display_value
 from .protocol import CAPABILITIES, UNDO_EXCLUDED_FIELDS, finite_float
 
 BROWSER_MAX_NODES = 2500
+BROWSER_PER_CAT_NODES = 1200
 BROWSER_DEADLINE_S = 2.0
+BROWSER_PER_CAT_DEADLINE_S = 0.8
 
 BROWSER_CATEGORIES = (
-    "instruments",
     "audio_effects",
+    "instruments",
     "midi_effects",
     "drums",
-    "sounds",
     "plugins",
+    "sounds",
     "user_library",
     "packs",
     "samples",
     "clips",
 )
+
+URI_PREFIX_TO_CATEGORY = (
+    ("query:audiofx", "audio_effects"),
+    ("query:synths", "instruments"),
+    ("query:midifx", "midi_effects"),
+    ("query:drums", "drums"),
+    ("query:plugins", "plugins"),
+    ("query:sounds", "sounds"),
+    ("query:userlibrary", "user_library"),
+    ("query:packs", "packs"),
+    ("query:samples", "samples"),
+    ("query:clips", "clips"),
+)
+
+
+def _infer_category_from_uri(uri: str | None) -> str | None:
+    if not uri:
+        return None
+    low = uri.lower()
+    for prefix, cat in URI_PREFIX_TO_CATEGORY:
+        if low.startswith(prefix):
+            return cat
+    return None
 
 
 def _walk_browser(
@@ -31,74 +57,116 @@ def _walk_browser(
     results: list[dict[str, Any]],
     *,
     max_results: int = 30,
-    depth: int = 0,
-    max_depth: int = 4,
+    max_depth: int = 5,
     path: str = "",
     state: dict[str, Any] | None = None,
 ) -> None:
+    """Breadth-first walk so top-level native devices are returned before deep presets."""
     if state is None:
-        state = {"visited": 0, "deadline": time.monotonic() + BROWSER_DEADLINE_S}
-    if len(results) >= max_results or depth > max_depth:
-        return
-    if state["visited"] >= BROWSER_MAX_NODES or time.monotonic() > state["deadline"]:
-        return
-    state["visited"] += 1
-    name = str(getattr(item, "name", ""))
-    cur_path = f"{path}/{name}" if path else name
-    is_loadable = bool(getattr(item, "is_loadable", False))
-    if is_loadable and (not query or query in name.lower() or query in cur_path.lower()):
-        results.append({
-            "name": name,
-            "path": cur_path,
-            "uri": str(getattr(item, "uri", cur_path)),
-            "is_device": bool(getattr(item, "is_device", False)),
-            "is_folder": bool(getattr(item, "is_folder", False)),
-        })
-    try:
-        children = list(getattr(item, "children", []) or [])
-    except Exception:
-        return
-    for child in children:
-        _walk_browser(child, query, results, max_results=max_results, depth=depth + 1, max_depth=max_depth, path=cur_path, state=state)
-        if len(results) >= max_results or state["visited"] >= BROWSER_MAX_NODES or time.monotonic() > state["deadline"]:
+        state = {"visited": 0, "deadline": time.monotonic() + BROWSER_PER_CAT_DEADLINE_S, "max_nodes": BROWSER_PER_CAT_NODES}
+    max_nodes = int(state.get("max_nodes", BROWSER_MAX_NODES))
+    queue: collections.deque[tuple[Any, int, str]] = collections.deque([(item, 0, path)])
+    while queue and len(results) < max_results:
+        if state["visited"] >= max_nodes or time.monotonic() > state["deadline"]:
             return
+        cur, depth, cur_prefix = queue.popleft()
+        state["visited"] += 1
+        name = str(getattr(cur, "name", ""))
+        cur_path = f"{cur_prefix}/{name}" if cur_prefix else name
+        is_loadable = bool(getattr(cur, "is_loadable", False))
+        if is_loadable and (not query or query in name.lower() or query in cur_path.lower()):
+            results.append({
+                "name": name,
+                "path": cur_path,
+                "uri": str(getattr(cur, "uri", cur_path)),
+                "is_device": bool(getattr(cur, "is_device", False)),
+                "is_folder": bool(getattr(cur, "is_folder", False)),
+            })
+            if len(results) >= max_results:
+                return
+        if depth >= max_depth:
+            continue
+        try:
+            children = list(getattr(cur, "children", []) or [])
+        except Exception:
+            continue
+        for child in children:
+            queue.append((child, depth + 1, cur_path))
 
 
-def _find_browser_item(browser: Any, *, uri: str | None = None, name: str | None = None) -> Any:
+def _find_browser_item(
+    browser: Any,
+    *,
+    uri: str | None = None,
+    name: str | None = None,
+    category: str | None = None,
+) -> Any:
+    """Find a loadable browser item via category-routed BFS so large categories never starve others."""
     if browser is None:
         raise RuntimeError("Browser API unavailable on this Live instance")
     target_uri = uri.lower() if uri else None
     target_name = name.lower() if name else None
-    state = {"visited": 0, "deadline": time.monotonic() + BROWSER_DEADLINE_S}
 
-    def _search(item: Any, depth: int = 0) -> Any:
-        if depth > 5 or state["visited"] >= BROWSER_MAX_NODES or time.monotonic() > state["deadline"]:
-            return None
-        state["visited"] += 1
-        is_loadable = bool(getattr(item, "is_loadable", False))
-        item_uri = str(getattr(item, "uri", "")).lower()
-        item_name = str(getattr(item, "name", "")).lower()
-        if is_loadable:
-            if target_uri and item_uri == target_uri:
-                return item
-            if target_name and item_name == target_name:
-                return item
-        try:
-            children = list(getattr(item, "children", []) or [])
-        except Exception:
-            return None
-        for child in children:
-            hit = _search(child, depth + 1)
-            if hit is not None:
-                return hit
-        return None
-
+    explicit_cat = category.strip().lower() if isinstance(category, str) and category.strip() else None
+    inferred_cat = _infer_category_from_uri(uri)
+    ordered_cats: list[str] = []
+    if explicit_cat and explicit_cat in BROWSER_CATEGORIES:
+        ordered_cats.append(explicit_cat)
+    if inferred_cat and inferred_cat not in ordered_cats:
+        ordered_cats.append(inferred_cat)
     for cat in BROWSER_CATEGORIES:
+        if cat not in ordered_cats:
+            ordered_cats.append(cat)
+
+    single_cat = bool(explicit_cat or inferred_cat)
+
+    def _bfs_category(root: Any, max_nodes: int, deadline_s: float) -> Any:
+        visited = 0
+        deadline = time.monotonic() + deadline_s
+        queue: collections.deque[tuple[Any, int]] = collections.deque([(root, 0)])
+        fallback_match: Any = None
+        fallback_depth: int | None = None
+        while queue:
+            if visited >= max_nodes or time.monotonic() > deadline:
+                break
+            item, depth = queue.popleft()
+            if fallback_depth is not None and depth > fallback_depth:
+                return fallback_match
+            visited += 1
+            is_loadable = bool(getattr(item, "is_loadable", False))
+            item_uri = str(getattr(item, "uri", "")).lower()
+            item_name = str(getattr(item, "name", "")).lower()
+            if is_loadable:
+                if target_uri and item_uri == target_uri:
+                    return item
+                if target_name and item_name == target_name:
+                    if bool(getattr(item, "is_device", False)):
+                        return item
+                    if fallback_match is None:
+                        fallback_match = item
+                        fallback_depth = depth
+            if depth >= 6:
+                continue
+            try:
+                children = list(getattr(item, "children", []) or [])
+            except Exception:
+                continue
+            for child in children:
+                queue.append((child, depth + 1))
+        return fallback_match
+
+    for idx, cat in enumerate(ordered_cats):
         root = getattr(browser, cat, None)
-        if root is not None:
-            hit = _search(root)
-            if hit is not None:
-                return hit
+        if root is None:
+            continue
+        is_fast = single_cat and idx == 0
+        hit = _bfs_category(
+            root,
+            BROWSER_MAX_NODES if is_fast else BROWSER_PER_CAT_NODES,
+            BROWSER_DEADLINE_S if is_fast else BROWSER_PER_CAT_DEADLINE_S,
+        )
+        if hit is not None:
+            return hit
     return None
 
 
@@ -145,7 +213,12 @@ class ExtendedHandlersMixin:
 
     def cmd_browser_load(self, params: dict[str, Any]) -> dict[str, Any]:
         track, label = self._resolve_track_ext(params)
-        item = _find_browser_item(self.browser, uri=params.get("uri"), name=params.get("name"))
+        item = _find_browser_item(
+            self.browser,
+            uri=params.get("uri"),
+            name=params.get("name"),
+            category=params.get("category"),
+        )
         if item is None:
             raise ValueError(f"Browser item not found: uri={params.get('uri')} name={params.get('name')}")
         before_count = len(getattr(track, "devices", []))
@@ -223,7 +296,12 @@ class ExtendedHandlersMixin:
         loaded_summary: list[dict[str, Any]] = []
         for step in chain_steps:
             dev_name = str(step["name"])
-            item = _find_browser_item(self.browser, name=dev_name)
+            item = _find_browser_item(
+                self.browser,
+                uri=step.get("uri"),
+                name=dev_name,
+                category=step.get("category"),
+            )
             if item is None:
                 loaded_summary.append({"name": dev_name, "loaded": False, "reason": "not found in browser"})
                 continue
@@ -488,15 +566,20 @@ class ExtendedHandlersMixin:
                 start_beat = finite_float(sec["start_beat"], "start_beat", 0.0)
                 muted = {str(x).lower() for x in sec.get("muted_tracks", [])}
                 sec_name = str(sec.get("name", "Section"))
-                existing = next((cp for cp in getattr(self.song, "cue_points", []) if abs(float(cp.time) - start_beat) < 1e-4), None)
+                existing = next((cp for cp in getattr(self.song, "cue_points", []) if abs(float(cp.time) - start_beat) < 1e-3), None)
+                cue_created = False
                 if existing is not None:
                     existing.name = sec_name
+                    cue_created = True
                 else:
                     self.song.current_song_time = start_beat
-                    self.song.set_or_delete_cue()
-                    for cp in getattr(self.song, "cue_points", []):
-                        if abs(float(cp.time) - start_beat) < 1e-4:
-                            cp.name = sec_name
+                    cur_t = float(getattr(self.song, "current_song_time", -1.0))
+                    if abs(cur_t - start_beat) < 1e-3:
+                        self.song.set_or_delete_cue()
+                        for cp in getattr(self.song, "cue_points", []):
+                            if abs(float(cp.time) - start_beat) < 1e-3:
+                                cp.name = sec_name
+                                cue_created = True
                 sec_placed = 0
                 for t in self.song.tracks:
                     if str(t.name).lower() in muted:
@@ -505,7 +588,12 @@ class ExtendedHandlersMixin:
                     if scene_idx < len(slots) and slots[scene_idx].has_clip:
                         t.duplicate_clip_to_arrangement(slots[scene_idx].clip, start_beat)
                         sec_placed += 1
-                placed.append({"section": sec_name, "start_beat": start_beat, "clips_placed": sec_placed})
+                placed.append({
+                    "section": sec_name,
+                    "start_beat": start_beat,
+                    "clips_placed": sec_placed,
+                    "cue_created": cue_created,
+                })
         finally:
             self.song.current_song_time = prev_time
         self.song.back_to_arranger = False

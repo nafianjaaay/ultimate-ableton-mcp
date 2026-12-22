@@ -2,7 +2,7 @@
   "dxt_version": "0.1",
   "name": "ultimate-ableton-mcp",
   "display_name": "Ultimate Ableton MCP",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Windows-first Ableton Live 12 Suite MCP server with 5-layer AI Ears, 144 MIT plugin maps, guarded MIDI edits, and live studio UI.",
   "author": {
     "name": "Nafian Falah Akbar",
