@@ -371,13 +371,26 @@ class LiveCommandDispatcher(ExtendedHandlersMixin, P0HandlersMixin, P1HandlersMi
         elif action == "back_to_arranger":
             self.song.back_to_arranger = False
         elif action == "jump_to_time":
-            self.song.current_song_time = float(params.get("time", 0.0))
+            self.song.current_song_time = finite_float(params.get("time", 0.0), "time", 0.0)
         elif action == "set_loop":
             self.song.loop = bool(params.get("enabled", True))
-            if "start" in params:
-                self.song.loop_start = float(params["start"])
-            if "length" in params:
-                self.song.loop_length = float(params["length"])
+            has_start = "start" in params
+            has_length = "length" in params
+            if has_start and has_length:
+                new_start = finite_float(params["start"], "start", 0.0)
+                new_len = finite_float(params["length"], "length", 0.0625)
+                cur_start = float(_safe_get(self.song, "loop_start", 0.0))
+                # Avoid 'Cannot set the Loopstart behind the Songlength' when shifting forward.
+                if new_start >= cur_start:
+                    self.song.loop_length = new_len
+                    self.song.loop_start = new_start
+                else:
+                    self.song.loop_start = new_start
+                    self.song.loop_length = new_len
+            elif has_start:
+                self.song.loop_start = finite_float(params["start"], "start", 0.0)
+            elif has_length:
+                self.song.loop_length = finite_float(params["length"], "length", 0.0625)
         elif action != "status":
             raise ValueError(f"Unsupported transport action '{action}'")
         return {

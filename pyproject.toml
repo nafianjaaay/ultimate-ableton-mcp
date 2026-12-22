@@ -1,6 +1,6 @@
 [project]
 name = "ultimate-ableton-mcp"
-version = "0.5.0"
+version = "0.5.1"
 description = "Windows-first Ableton Live 12 Suite MCP server with 5-layer AI Ears audio perception, ASIO-proof Resampling capture, optimistic concurrency, live-verified VST3 .adg racks, and offline .als tools."
 readme = "README.md"
 license = { text = "MIT" }

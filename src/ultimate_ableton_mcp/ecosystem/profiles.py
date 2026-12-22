@@ -79,6 +79,11 @@ _LIVE_QUIRKS_KB = [
     ("vst3_configure", "Large VST3 plugins like Serum 2 and Pro-Q 4 expose 0 params until exposed via an .adg rack with ParamIDs."),
     ("clip_gain_anchor", "Audio clip gain slider puts 0.0 dB near 0.4 normalized, not 0.5 or 0.85."),
     ("sub_phase", "Check sub-bass phase correlation below 150 Hz; keep kick and sub mono for club translation."),
+    ("collapsed_group_select", "Selecting a child track inside a folded Group Track raises 'The given Track is invisible'; browser_load and apply_device_chain auto-unfold folded groups."),
+    ("play_before_jump", "In Live 12.3, play() resets to start_marker and continue_playing() resets to last stopped time; call play() then jump_to_time() to start cleanly at an arbitrary beat."),
+    ("set_loop_order", "Setting loop_start before shrinking loop_length can raise 'Cannot set the Loopstart behind the Songlength'; set loop_length first when moving forward."),
+    ("limiter_input_gain", "Ableton Live 12's Limiter names its drive parameter 'Input Gain' (not 'Gain'), with True Peak ceiling parameter 'Ceiling'."),
+    ("instrument_replace", "Loading an instrument onto a MIDI track that already holds an instrument replaces it in place (device_count_after == device_count_before)."),
 ]
 
 

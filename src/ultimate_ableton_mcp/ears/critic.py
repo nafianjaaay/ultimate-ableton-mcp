@@ -79,7 +79,7 @@ def critique_mix(
             "defect": "LOUDNESS_OFF_TARGET",
             "reason": f"Integrated loudness is {master['lufs']} LUFS vs target {target_lufs} LUFS ({lufs_err:+.2f} LU).",
             "action": "adjust_limiter_gain",
-            "parameters": {"gain_delta_db": max(-6.0, min(6.0, lufs_err))},
+            "parameters": {"parameter_name": "Input Gain", "gain_delta_db": max(-6.0, min(6.0, lufs_err))},
         })
 
     proposals.sort(key=lambda p: p["priority"])

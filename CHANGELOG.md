@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.1 - 2026-12-22
+
+- Applied real-world fixes discovered while producing and mastering the 160-bar Liquid Drum & Bass track *Velvet Horizon* inside Ableton Live 12.3.2 Suite:
+  - `browser_load` / `apply_device_chain`: auto-unfold collapsed Group Tracks when Live raises `RuntimeError: The given Track is invisible` during `selected_track` assignment, and return `replaced`, `unfolded_groups`, and `undo_excluded: ["selected_track"]`.
+  - `transport` (`set_loop`): order `loop_length` before `loop_start` when shifting forward (preventing `RuntimeError: Cannot set the Loopstart behind the Songlength`), and validate `time`, `start`, and `length` with `finite_float()`.
+  - `ears/capture.py` (`capture_ableton_resampling`): start playback before calling `jump_to_time(start_time_beats)` so Live 12.3 locks to the requested section instead of resetting to `start_marker`, and release Windows `WinError 32` locks before invoking `sf.info()`.
+  - `ears/critic.py`: include `parameter_name: "Input Gain"` on `adjust_limiter_gain` proposals to match Live 12's Limiter parameter naming.
+  - `ecosystem/profiles.py`: added 5 empirically verified Live 12.3.2 quirks (`collapsed_group_select`, `play_before_jump`, `set_loop_order`, `limiter_input_gain`, `instrument_replace`) to the bundled BM25 producer knowledge base.
+
 ## 0.5.0 - 2026-12-22
 
 - Implemented automated ASIO-proof & cross-platform `live_resampling_pass` (`capture_ableton_resampling`) in `ears/capture.py`:

@@ -164,3 +164,108 @@ def test_ml_worker_probe_and_missing_optional_deps():
     assert p2.returncode == 0
     err = json.loads(p2.stdout.strip())
     assert err["ok"] is False and "Available:" in err["error"]
+
+
+def test_browser_load_auto_unfolds_collapsed_group_and_reports_replaced():
+    class _Group:
+        name = "DRUMS"
+        is_foldable = True
+        fold_state = True
+        has_midi_input = False
+        devices: list = []
+
+    class _Child:
+        name = "KICK & SNARE"
+        is_foldable = False
+        has_midi_input = True
+
+        def __init__(self):
+            self.devices = [SimpleNamespace(name="Simpler")]
+
+    group = _Group()
+    child = _Child()
+
+    class _View:
+        @property
+        def selected_track(self):
+            return None
+
+        @selected_track.setter
+        def selected_track(self, t):
+            if t is child and group.fold_state:
+                raise RuntimeError("The given Track is invisible")
+
+    class _Item:
+        name = "909 Core Kit"
+        uri = "query:Drums#909"
+        is_loadable = True
+        is_device = True
+        children: list = []
+
+    class _Browser:
+        drums = SimpleNamespace(name="Drums", uri="query:Drums", is_loadable=False, is_device=False, children=[_Item()])
+
+        @staticmethod
+        def load_item(it):
+            child.devices[0] = SimpleNamespace(name=it.name)
+
+    song = SimpleNamespace(tracks=[group, child], return_tracks=[], scenes=[], view=_View())
+    disp = LiveCommandDispatcher(song, browser=_Browser())
+    res = disp.dispatch("browser_load", {"track_index": 1, "name": "909 Core Kit"})
+    assert group.fold_state is False
+    assert res["unfolded_groups"] == ["DRUMS"]
+    assert res["replaced"] is True
+    assert res["undo_excluded"] == ["selected_track"]
+
+
+def test_transport_set_loop_orders_length_before_forward_start():
+    order: list[str] = []
+
+    class _LoopSong:
+        loop = False
+        _start = 0.0
+        _length = 640.0
+        song_length = 640.0
+        is_playing = False
+        record_mode = False
+        current_song_time = 0.0
+        back_to_arranger = False
+
+        @property
+        def loop_start(self):
+            return self._start
+
+        @loop_start.setter
+        def loop_start(self, val):
+            order.append("start")
+            if val + self._length > self.song_length:
+                raise RuntimeError("Cannot set the Loopstart behind the Songlength")
+            self._start = val
+
+        @property
+        def loop_length(self):
+            return self._length
+
+        @loop_length.setter
+        def loop_length(self, val):
+            order.append("length")
+            self._length = val
+
+    disp = LiveCommandDispatcher(_LoopSong())
+    disp.dispatch("transport", {"action": "set_loop", "enabled": True, "start": 256.0, "length": 32.0})
+    assert order == ["length", "start"]
+
+
+def test_critic_limiter_param_name_and_live_quirks_kb():
+    from ultimate_ableton_mcp.ears.critic import critique_mix
+    from ultimate_ableton_mcp.ecosystem.profiles import search_producer_kb
+
+    sr = 44100
+    t = np.linspace(0, 1.0, sr, endpoint=False)
+    sig = 0.05 * np.sin(2 * np.pi * 220.0 * t)
+    crit = critique_mix(np.column_stack([sig, sig]), sr, target_lufs=-11.0)
+    lim_props = [p for p in crit["proposals"] if p["action"] == "adjust_limiter_gain"]
+    assert lim_props and lim_props[0]["parameters"]["parameter_name"] == "Input Gain"
+
+    kb_hits = [r["id"] for r in search_producer_kb("invisible collapsed group track")]
+    assert "quirk:collapsed_group_select" in kb_hits

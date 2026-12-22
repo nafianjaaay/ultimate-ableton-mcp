@@ -211,6 +211,28 @@ class ExtendedHandlersMixin:
                 break
         return {"query": query, "count": len(results), "items": results}
 
+    def _select_track_safe(self, track: Any) -> list[str]:
+        """Select a track, auto-unfolding collapsed group tracks if Live reports 'invisible'."""
+        view = getattr(self.song, "view", None)
+        if view is None or not hasattr(view, "selected_track"):
+            return []
+        try:
+            view.selected_track = track
+            return []
+        except RuntimeError as exc:
+            if "invisible" not in str(exc).lower():
+                raise
+        unfolded: list[str] = []
+        for t in getattr(self.song, "tracks", []):
+            try:
+                if getattr(t, "is_foldable", False) and getattr(t, "fold_state", False):
+                    t.fold_state = False
+                    unfolded.append(str(getattr(t, "name", "")))
+            except (RuntimeError, AttributeError):
+                continue
+        view.selected_track = track
+        return unfolded
+
     def cmd_browser_load(self, params: dict[str, Any]) -> dict[str, Any]:
         track, label = self._resolve_track_ext(params)
         item = _find_browser_item(
@@ -222,16 +244,29 @@ class ExtendedHandlersMixin:
         if item is None:
             raise ValueError(f"Browser item not found: uri={params.get('uri')} name={params.get('name')}")
         before_count = len(getattr(track, "devices", []))
+        unfolded_groups: list[str] = []
 
         def _apply() -> None:
-            if hasattr(self.song, "view") and hasattr(self.song.view, "selected_track"):
-                self.song.view.selected_track = track
+            nonlocal unfolded_groups
+            unfolded_groups = self._select_track_safe(track)
             self.browser.load_item(item)
 
         self._undo(_apply)
         devices = list(getattr(track, "devices", []))
-        loaded = devices[-1].name if len(devices) > before_count else str(getattr(item, "name", ""))
-        return {"track": label, "loaded": loaded, "device_count_before": before_count, "device_count_after": len(devices)}
+        after_count = len(devices)
+        replaced = after_count == before_count and before_count > 0
+        loaded = devices[-1].name if after_count > before_count else str(getattr(item, "name", ""))
+        out: dict[str, Any] = {
+            "track": label,
+            "loaded": loaded,
+            "device_count_before": before_count,
+            "device_count_after": after_count,
+            "replaced": replaced,
+            "undo_excluded": ["selected_track"],
+        }
+        if unfolded_groups:
+            out["unfolded_groups"] = unfolded_groups
+        return out
 
     def cmd_delete_device(self, params: dict[str, Any]) -> dict[str, Any]:
         track, label = self._resolve_track_ext(params)
@@ -310,7 +345,12 @@ class ExtendedHandlersMixin:
                 loaded_summary.append({"name": dev_name, "loaded": False, "reason": "not found in browser"})
                 continue
             before_count = len(list(getattr(track, "devices", [])))
-            self._undo(lambda it=item: (setattr(self.song.view, "selected_track", track) if hasattr(self.song, "view") else None, self.browser.load_item(it)))
+
+            def _load_step(it: Any = item) -> None:
+                self._select_track_safe(track)
+                self.browser.load_item(it)
+
+            self._undo(_load_step)
             devs = list(getattr(track, "devices", []))
             if len(devs) == 0 or len(devs) == before_count:
                 loaded_summary.append({"name": dev_name, "loaded": False, "reason": "browser load did not add a device"})
