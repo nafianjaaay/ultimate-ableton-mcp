@@ -18,7 +18,7 @@ SAFE_LOM_SET_PROPS = frozenset({
 SAFE_LOM_CALL_METHODS = frozenset({
     "start_playing", "stop_playing", "continue_playing", "stop_all_clips",
     "fire", "stop", "tap_tempo", "undo", "redo", "re_enable_automation",
-    "crop", "duplicate_loop", "clear_all_envelopes",
+    "crop", "duplicate_loop", "clear_all_envelopes", "delete_clip",
     "store_variation", "recall_last_used_variation", "randomize_macros",
 })
 ROOT_NOTE_NAMES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
@@ -326,6 +326,13 @@ class P1HandlersMixin:
     def cmd_clip_edit_ops(self, params: dict[str, Any]) -> dict[str, Any]:
         _t, clip, sidx = self._p1_clip(params)
         op = str(params.get("op", "")).lower()
+        if op == "delete":
+            slot = list(getattr(_t, "clip_slots", []))[sidx]
+            fn = getattr(slot, "delete_clip", None)
+            if not callable(fn):
+                raise RuntimeError("ClipSlot does not support delete_clip()")
+            self._p1_undo(fn)
+            return {"op": "delete", "scene_index": sidx, "deleted": True}
         if op == "crop":
             fn = getattr(clip, "crop", None)
             if not callable(fn):
@@ -373,7 +380,7 @@ class P1HandlersMixin:
 
             self._p1_undo(_replace)
             return {"op": "transpose", "semitones": semis, "note_count": len(updated)}
-        raise ValueError("op must be crop, duplicate_loop, clear_all_envelopes, or transpose")
+        raise ValueError("op must be delete, crop, duplicate_loop, clear_all_envelopes, or transpose")
 
     def cmd_macro_variations(self, params: dict[str, Any]) -> dict[str, Any]:
         track, _ = self._p1_track(params)

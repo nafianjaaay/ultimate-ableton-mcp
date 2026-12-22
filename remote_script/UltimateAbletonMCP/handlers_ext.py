@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import collections
+import contextlib
 import time
 from typing import Any
 
@@ -320,6 +321,22 @@ class ExtendedHandlersMixin:
                     disp = str(p.str_for_value(p.value)) if hasattr(p, "str_for_value") else str(p.value)
                 except Exception:
                     disp = f"{float(p.value):.4f}"
+                # Readback assertion for string/enum targets so silent mismatches (e.g. EQ Eight Filter Type) never pass.
+                if isinstance(target, str) and not any(ch.isdigit() for ch in target[:3]):
+                    norm_req = " ".join(target.lower().replace("_", " ").split())
+                    norm_got = " ".join(disp.lower().replace("_", " ").split())
+                    if norm_req and norm_req != norm_got and norm_req not in norm_got:
+                        valid_opts: list[str] = []
+                        lo_i = int(round(float(getattr(p, "min", 0.0))))
+                        hi_i = int(round(float(getattr(p, "max", 0.0))))
+                        if 0 < hi_i - lo_i <= 16 and hasattr(p, "str_for_value"):
+                            for iv in range(lo_i, hi_i + 1):
+                                with contextlib.suppress(Exception):
+                                    valid_opts.append(f"{iv}={p.str_for_value(float(iv))}")
+                        hint = f" Valid enum values: {', '.join(valid_opts)}" if valid_opts else ""
+                        raise ValueError(
+                            f"Parameter '{p.name}' readback '{disp}' did not match requested '{target}'.{hint}"
+                        )
                 applied[p.name] = {"value": round(float(p.value), 6), "display": disp, "requested": target}
 
         self._undo(_apply)

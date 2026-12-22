@@ -17,6 +17,7 @@ from .dsp import (
     true_peak_db,
 )
 from .ml_client import PrivacyConsentError, check_cloud_audio_allowed, probe_ml_capabilities
+from .musical_qa import artifact_smearing_proxy, evaluate_musical_quality, sensory_dissonance_proxy
 from .psychoacoustics import detect_stem_masking, hz_to_bark, hz_to_erb_rate, psychoacoustic_profile
 from .reference import compare_to_reference, estimate_key_and_bpm
 from .room_sim import simulate_translation
@@ -27,6 +28,7 @@ from .timeline import build_bar_timeline
 __all__ = [
     "PrivacyConsentError",
     "analyze_audio",
+    "artifact_smearing_proxy",
     "build_bar_timeline",
     "capture_ableton_resampling",
     "capture_ableton_wasapi",
@@ -36,6 +38,7 @@ __all__ = [
     "critique_mix",
     "detect_stem_masking",
     "estimate_key_and_bpm",
+    "evaluate_musical_quality",
     "hear_diff",
     "hz_to_bark",
     "hz_to_erb_rate",
@@ -48,6 +51,7 @@ __all__ = [
     "psychoacoustic_profile",
     "render_spectrogram_b64",
     "render_spectrogram_png",
+    "sensory_dissonance_proxy",
     "simulate_translation",
     "stereo_width",
     "sub_phase_correlation",

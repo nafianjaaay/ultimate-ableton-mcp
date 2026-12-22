@@ -22,6 +22,7 @@ from ultimate_ableton_mcp.ears import (
     critique_mix,
     detect_stem_masking,
     estimate_key_and_bpm,
+    evaluate_musical_quality,
     hear_diff,
     list_capture_backends,
     load_audio_file,
@@ -42,8 +43,12 @@ from ultimate_ableton_mcp.memory import TasteStore
 from ultimate_ableton_mcp.music import (
     DEVICE_CHAINS,
     build_automation_sweep,
+    build_research_brief,
     build_section_plan,
+    build_section_timeline,
     build_snare_roll,
+    check_arrangement_against_bible,
+    check_midi_harmony,
     decode_clip_notation,
     detect_key_from_notes,
     encode_clip_notation,
@@ -63,22 +68,38 @@ from ultimate_ableton_mcp.music import (
     retrograde_notes,
     strum_notes,
     transpose_notes,
+    validate_research_brief,
     velocity_curve,
+    verify_arrangement_meters,
     write_midi_file,
 )
 from ultimate_ableton_mcp.offline import (
+    SERUM2_ARCHETYPES,
+    analyze_serum2_preset,
+    build_coherent_kit,
     build_plugin_rack_from_map,
+    build_serum2_rack_with_preset,
+    compare_samples,
+    create_serum2_preset,
     diff_als,
+    diff_serum2_presets,
     edit_vital_preset,
+    index_sample_pack,
     inspect_extra_preset,
     inspect_preset_file,
+    inspect_sample_deep,
+    inspect_serum2_preset,
     lint_als,
     list_shipped_plugin_maps,
     load_midi_cc_map,
     load_shipped_plugin_map,
+    match_presets_to_samples,
     patch_als_safe,
+    query_indexed_samples,
+    recipe_from_audio,
     scan_installed_vst3s,
     search_local_samples,
+    search_serum2_presets,
     summarize_als,
     write_m4l_telemetry_patch,
     write_plugin_rack_adg,
@@ -89,11 +110,16 @@ RW = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hi
 DESTR = ToolAnnotations(read_only_hint=False, destructive_hint=True, idempotent_hint=False)
 
 SERVER_INSTRUCTIONS = (
-    "Ultimate Ableton MCP connects to Ableton Live 12 Suite with 5-layer AI Ears. "
-    "Always read clips via get_clip_notes before writing (expected_rev guard) and call get_session_overview "
-    "before structural track edits (expected_project_rev). Use bar|beat notation to save tokens. "
+    "Ultimate Ableton MCP connects to Ableton Live 12 Suite with 5-layer AI Ears and musical QA. "
+    "MANDATORY WORKFLOW: (1) Before producing a track, research reference artists, flagship tracks, and tutorials "
+    "and store a verified GenreBible via create_research_brief (check_research_readiness must pass). "
+    "(2) Analyze sample packs with index_sample_pack and select key-locked, kit-coherent palettes via build_coherent_kit. "
+    "(3) Use inspect_serum2_preset / build_serum2_preset_rack (serum2-preset-loader) for .SerumPreset files — never inject raw bytes. "
+    "(4) Validate concurrent MIDI via check_midi_harmony before writing clips (expected_rev guard). "
+    "(5) After building, run verify_arrangement_sections to catch silent clips (prefer warp_mode=0 Beats for exact-BPM stems). "
+    "(6) Run audit_musical_quality (harmonic clash, roughness, artifacts, optional Audiobox Aesthetics) and hear_diff; revert on regression. "
+    "Always read clips via get_clip_notes before writing and get_session_overview before structural edits (expected_project_rev). "
     "Never ignore evidence tags ([MEASURED], [MODEL], [HEURISTIC], [TASTE]). "
-    "After mix changes, run hear_diff and revert if verdict is 'revert'. "
     "Cloud audio upload is disabled by default; never send audio externally without user consent."
 )
 
@@ -780,6 +806,269 @@ def create_server(settings: Settings | None = None, client: AbletonBridgeClient 
                 out = write_m4l_telemetry_patch(Path(path))
                 return {"written": str(out)}
             raise ValueError("action must be inspect_extra, patch_als, or m4l_tap")
+
+    # v0.6.0 Research-First, Sample/Preset Intelligence & Musical QA tools
+    @mcp.tool(annotations=RW)
+    def create_research_brief(
+        genre: str,
+        bpm_min: float,
+        bpm_max: float,
+        target_key: str,
+        reference_artists: list[str],
+        reference_tracks: list[str],
+        tutorial_sources: list[str],
+        do_rules: list[str],
+        dont_rules: list[str],
+        subgenre: str = "",
+        chosen_pack_family: str = "",
+        chosen_serum_presets: list[str] | None = None,
+        prefer_oneshots: bool = True,
+        max_loops: int = 4,
+    ) -> dict[str, Any]:
+        """Store and validate a GenreBible research brief before building any track."""
+        bible = build_research_brief(
+            genre=genre,
+            subgenre=subgenre,
+            bpm_range=[bpm_min, bpm_max],
+            target_key=target_key,
+            reference_artists=reference_artists,
+            reference_tracks=reference_tracks,
+            tutorial_sources=tutorial_sources,
+            do_rules=do_rules,
+            dont_rules=dont_rules,
+            chosen_pack_family=chosen_pack_family or None,
+            chosen_serum_presets=chosen_serum_presets,
+            prefer_oneshots=prefer_oneshots,
+            max_loops=max_loops,
+        )
+        return bible
+
+    @mcp.tool(annotations=RO)
+    def check_research_readiness(brief: dict[str, Any] | None = None, plan: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Verify GenreBible completeness and optionally audit a track plan against DO/DON'T rules."""
+        val = validate_research_brief(brief)
+        if plan and brief and val["ready_to_produce"]:
+            val["plan_check"] = check_arrangement_against_bible(plan, brief)
+        return val
+
+    @mcp.tool(annotations=RW)
+    def index_pack(root_dir: str, pack_name: str = "", db_path: str = "") -> dict[str, Any]:
+        """Incrementally analyze audio samples (key/Camelot/BPM/role/kit family/dynamics) and Serum 2 presets into SQLite."""
+        return index_sample_pack(
+            Path(root_dir),
+            db_path=Path(db_path) if db_path else None,
+            pack_name=pack_name or None,
+        )
+
+    @mcp.tool(annotations=RO)
+    def inspect_sample(
+        sample_path: str,
+        num_segments: int = 8,
+        target_key: str = "",
+    ) -> dict[str, Any]:
+        """Deeply analyze any audio sample from start to end: loudness/true-peak/phase, silence & click risks, true attack/decay, onsets/swing/BPM, f0 pitch drop/note/cents, full-duration spectrum, 8-segment evolution timeline, and actionable mix notes."""
+        return inspect_sample_deep(
+            Path(sample_path),
+            num_segments=num_segments,
+            target_key=target_key or None,
+        )
+
+    @mcp.tool(annotations=RO)
+    def compare_two_samples(
+        sample_a_path: str,
+        sample_b_path: str,
+        target_key: str = "",
+    ) -> dict[str, Any]:
+        """Compare two audio samples side-by-side across punch, loudness, brightness, pitch, stereo width, sub phase, and key fit."""
+        return compare_samples(
+            Path(sample_a_path),
+            Path(sample_b_path),
+            target_key=target_key or None,
+        )
+
+    @mcp.tool(annotations=RO)
+    def search_sample_index(
+        pack: str = "",
+        role: str = "",
+        asset_type: str = "",
+        kit_family: str = "",
+        target_key: str = "",
+        max_camelot_distance: int = 2,
+        text: str = "",
+        limit: int = 30,
+        db_path: str = "",
+    ) -> list[dict[str, Any]]:
+        """Query the MIR sample index by role, kit family, asset type, and Camelot harmonic compatibility."""
+        return query_indexed_samples(
+            db_path=Path(db_path) if db_path else None,
+            pack=pack or None,
+            role=role or None,
+            asset_type=asset_type or None,
+            kit_family=kit_family or None,
+            target_key=target_key or None,
+            max_camelot_distance=max_camelot_distance,
+            text=text or None,
+            limit=limit,
+        )
+
+    @mcp.tool(annotations=RO)
+    def select_coherent_kit(
+        target_key: str,
+        target_bpm: float,
+        pack: str = "",
+        preferred_family: str = "",
+        prefer_oneshots: bool = True,
+        max_loops: int = 4,
+        db_path: str = "",
+    ) -> dict[str, Any]:
+        """Build a key-locked, stretch-safe, kit-coherent sample palette and matching Serum 2 preset list."""
+        return build_coherent_kit(
+            db_path=Path(db_path) if db_path else None,
+            pack=pack or None,
+            target_key=target_key,
+            target_bpm=target_bpm,
+            preferred_family=preferred_family or None,
+            prefer_oneshots=prefer_oneshots,
+            max_loops=max_loops,
+        )
+
+    @mcp.tool(annotations=RO)
+    def inspect_serum2_patch(preset_path: str, sample_dir: str = "") -> dict[str, Any]:
+        """Inspect a .SerumPreset (XferJson header, tags, converter status) and optionally match pack audio renders."""
+        pp = Path(preset_path)
+        info = inspect_serum2_preset(pp)
+        if sample_dir and Path(sample_dir).is_dir():
+            wavs = [p for p in Path(sample_dir).rglob("*.wav") if not p.name.startswith(".")][:400]
+            info["matched_samples"] = match_presets_to_samples([pp], wavs)
+        return info
+
+    @mcp.tool(annotations=RW)
+    def build_serum2_preset_rack(
+        preset_path: str,
+        output_adg_path: str,
+        vst3_cid_hex: str,
+        parameter_ids: list[int],
+        rack_name: str = "",
+    ) -> dict[str, Any]:
+        """Build a Live 12 .adg Instrument Rack with a real Serum 2 .SerumPreset embedded (fails closed if converter missing)."""
+        return build_serum2_rack_with_preset(
+            Path(preset_path),
+            Path(output_adg_path),
+            vst3_cid_hex,
+            parameter_ids,
+            rack_name=rack_name or None,
+        )
+
+    @mcp.tool(annotations=RO)
+    def analyze_serum2_patch(preset_path: str) -> dict[str, Any]:
+        """Deeply decode a .SerumPreset: oscillators, wavetables, filters, envelopes, LFOs, macros, mod matrix, FX chain, and sonic profile."""
+        return analyze_serum2_preset(Path(preset_path))
+
+    @mcp.tool(annotations=RO)
+    def diff_serum2_patches(preset_a_path: str, preset_b_path: str) -> dict[str, Any]:
+        """Structurally diff two .SerumPreset files across oscillators, filters, envs, macros, mod matrix, and FX rack."""
+        return diff_serum2_presets(Path(preset_a_path), Path(preset_b_path))
+
+    @mcp.tool(annotations=RO)
+    def search_serum2_library(
+        preset_dir: str,
+        category: str = "",
+        filter_type: str = "",
+        min_unison: int = 0,
+        require_sub: bool = False,
+        fx_required: str = "",
+        trait: str = "",
+        text: str = "",
+        limit: int = 25,
+    ) -> dict[str, Any]:
+        """Analyze and search a .SerumPreset library by synthesis attributes (category, filter, unison, sub, FX, sonic traits)."""
+        return search_serum2_presets(
+            Path(preset_dir),
+            category=category or None,
+            filter_type=filter_type or None,
+            min_unison=min_unison,
+            require_sub=require_sub,
+            fx_required=fx_required or None,
+            trait=trait or None,
+            text=text or None,
+            limit=limit,
+        )
+
+    @mcp.tool(annotations=RO)
+    def serum2_recipe_from_audio(audio_path: str, hint_name: str = "") -> dict[str, Any]:
+        """Extract a [HEURISTIC] Serum 2 synthesis recipe (osc/unison/sub/filter/ADSR/FX) from a reference WAV."""
+        arr, sr = load_audio_file(Path(audio_path))
+        return recipe_from_audio(arr, sr, hint_name=hint_name or Path(audio_path).stem)
+
+    @mcp.tool(annotations=RW)
+    def create_serum2_patch(
+        output_path: str,
+        name: str,
+        archetype: str = "",
+        recipe: dict[str, Any] | None = None,
+        author: str = "Ultimate Ableton MCP",
+        description: str = "",
+        tags: list[str] | None = None,
+        base_preset_path: str = "",
+        output_adg_path: str = "",
+        vst3_cid_hex: str = "",
+        parameter_ids: list[int] | None = None,
+    ) -> dict[str, Any]:
+        """Create a validated .SerumPreset (and optional Live 12 .adg rack) from an archetype or custom recipe.
+
+        Available archetypes: speed_garage_bass, dancehall_wobble_bass, reese_bass, acid_303_bass,
+        ukg_organ_chord, donk_pluck, warm_pad, bright_lead, clean_sub.
+        """
+        if archetype and archetype not in SERUM2_ARCHETYPES:
+            raise ValueError(f"Unknown archetype {archetype!r}. Valid: {sorted(SERUM2_ARCHETYPES)}")
+        return create_serum2_preset(
+            Path(output_path),
+            name=name,
+            archetype=archetype or None,
+            recipe=recipe,
+            author=author,
+            description=description,
+            tags=tags,
+            base_preset_path=Path(base_preset_path) if base_preset_path else None,
+            output_adg_path=Path(output_adg_path) if output_adg_path else None,
+            vst3_cid_hex=vst3_cid_hex or None,
+            parameter_ids=parameter_ids,
+        )
+
+    @mcp.tool(annotations=RO)
+    def check_midi_harmony_tool(
+        tracks_notes: dict[str, list[dict[str, Any]]],
+        target_key: str,
+        allow_tensions: bool = False,
+    ) -> dict[str, Any]:
+        """Check concurrent MIDI tracks for minor-2nd clashes, low-register mud, and out-of-scale notes before writing."""
+        return check_midi_harmony(tracks_notes, target_key=target_key, allow_tensions=allow_tensions)
+
+    @mcp.tool(annotations=RO)
+    def audit_musical_quality(
+        audio_path: str,
+        target_key: str = "",
+        kit_families_used: list[str] | None = None,
+        stretch_warnings: list[str] | None = None,
+    ) -> dict[str, Any]:
+        """Audit audio for key clash, Plomp-Levelt roughness, phase-vocoder smearing, and kit coherence."""
+        arr, sr = load_audio_file(Path(audio_path))
+        return evaluate_musical_quality(
+            arr,
+            sr,
+            target_key=target_key or None,
+            kit_families_used=kit_families_used,
+            stretch_warnings=stretch_warnings,
+        )
+
+    @mcp.tool(annotations=RW)
+    def verify_arrangement_sections(
+        sections: list[dict[str, Any]],
+        active_track_indices: list[int] | None = None,
+    ) -> dict[str, Any]:
+        """Sweep playhead across every arrangement section in Live 12 to catch silent clips (e.g. Complex warp bug)."""
+        timeline = build_section_timeline(sections) if sections and "start_beat" not in sections[0] else sections
+        return verify_arrangement_meters(bridge, timeline, active_track_indices)
 
     @mcp.prompt()
     def mix_and_verify(target_lufs: float = -14.0) -> str:

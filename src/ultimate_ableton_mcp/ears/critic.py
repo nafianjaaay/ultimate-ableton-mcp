@@ -7,6 +7,7 @@ from typing import Any
 import numpy as np
 
 from .dsp import analyze_audio
+from .musical_qa import evaluate_musical_quality
 from .psychoacoustics import detect_stem_masking
 from .room_sim import simulate_translation
 
@@ -18,15 +19,39 @@ def critique_mix(
     stems: dict[str, tuple[np.ndarray, int]] | None = None,
     target_lufs: float = -14.0,
     target_true_peak_db: float = -1.0,
+    target_key: str | None = None,
+    kit_families_used: list[str] | None = None,
+    audiobox_scores: dict[str, float] | None = None,
+    genre_match_margin: float | None = None,
     protected_tracks: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Produce a ranked defect list and bounded, reversible edit proposals."""
+    """Produce a ranked defect list combining DSP, masking, harmonic/musical QA, and optional ML scores."""
     protected = {t.lower() for t in (protected_tracks or [])}
     master = analyze_audio(master_audio, sample_rate)
     trans = simulate_translation(master_audio, sample_rate)
     masking = detect_stem_masking(stems) if stems else {"clashes": []}
+    mqa = evaluate_musical_quality(
+        master_audio,
+        sample_rate,
+        target_key=target_key,
+        stems=stems,
+        kit_families_used=kit_families_used,
+        audiobox_scores=audiobox_scores,
+        genre_match_margin=genre_match_margin,
+    )
 
     proposals: list[dict[str, Any]] = []
+
+    for iss in mqa["issues"]:
+        proposals.append({
+            "priority": 1 if iss["severity"] == "high" else 2,
+            "scope": "musical_qa",
+            "evidence": iss["evidence"],
+            "defect": iss["code"],
+            "reason": iss["detail"],
+            "action": "fix_musical_coherence",
+            "parameters": {"target_key": target_key},
+        })
 
     if master["clipped_samples"] > 0 or master["true_peak_db"] > target_true_peak_db:
         delta = round(target_true_peak_db - master["true_peak_db"], 2)
@@ -91,6 +116,7 @@ def critique_mix(
             "crest_db": master["crest_db"],
             "sub_phase_correlation": master["sub_phase_correlation"],
         },
+        "musical_qa": mqa,
         "translation_warnings": trans["warnings"],
         "protected_tracks": sorted(protected),
         "proposal_count": len(proposals),

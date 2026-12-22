@@ -169,12 +169,28 @@ class P0HandlersMixin:
             }
             for m in markers_raw
         ]
-        return {
+        warping_on = bool(getattr(clip, "warping", False))
+        end_m = float(getattr(clip, "end_marker", 0.0))
+        loop_e = float(getattr(clip, "loop_end", 0.0))
+        warnings: list[str] = []
+        if not warping_on and end_m > 0.0 and loop_e > 0.0 and abs(end_m - loop_e) > 1.0:
+            warnings.append(
+                "warping=False with end_marker != loop_end: Live 12.3 uses duration_seconds as "
+                "arrangement clip length when unwarped; keep warping=True (warp_mode=0 Beats) "
+                "before duplicate_clip_to_arrangement for exact beat alignment."
+            )
+        if warping_on and wm_val == 4 and end_m >= 64.0 and len(markers) <= 2:
+            warnings.append(
+                "warp_mode=4 (Complex) on a >=64-beat clip with <=2 warp_markers can play silent "
+                "in Live 12.3 if duplicated before decode completes; prefer warp_mode=0 (Beats) "
+                "for 1.0x exact-BPM stems and verify live meters."
+            )
+        out: dict[str, Any] = {
             "name": str(getattr(clip, "name", "")),
             "scene_index": scene_index,
             "is_audio_clip": bool(getattr(clip, "is_audio_clip", False)),
             "file_path": str(getattr(clip, "file_path", "") or ""),
-            "warping": bool(getattr(clip, "warping", False)),
+            "warping": warping_on,
             "warp_mode": wm_val,
             "warp_mode_name": WARP_MODE_NAMES.get(wm_val, str(wm_val)),
             "gain": round(float(getattr(clip, "gain", 0.4)), 4),
@@ -183,11 +199,14 @@ class P0HandlersMixin:
             "ram_mode": bool(getattr(clip, "ram_mode", False)),
             "looping": bool(getattr(clip, "looping", False)),
             "start_marker": float(getattr(clip, "start_marker", 0.0)),
-            "end_marker": float(getattr(clip, "end_marker", 0.0)),
+            "end_marker": end_m,
             "loop_start": float(getattr(clip, "loop_start", 0.0)),
-            "loop_end": float(getattr(clip, "loop_end", 0.0)),
+            "loop_end": loop_e,
             "warp_markers": markers,
         }
+        if warnings:
+            out["warnings"] = warnings
+        return out
 
     def cmd_duplicate_object(self, params: dict[str, Any]) -> dict[str, Any]:
         kind = str(params.get("kind", "")).lower()

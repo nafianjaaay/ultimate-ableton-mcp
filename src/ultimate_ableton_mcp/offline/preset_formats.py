@@ -16,6 +16,11 @@ def inspect_extra_preset(path: Path) -> dict[str, Any]:
     ext = path.suffix.lower()
     raw = path.read_bytes()
 
+    if ext == ".serumpreset":
+        from .serum2_presets import inspect_serum2_preset
+
+        return inspect_serum2_preset(path)
+
     if ext in (".adv", ".alc"):
         xml_bytes = gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
         root = ET.fromstring(xml_bytes)

@@ -1,6 +1,6 @@
 [project]
 name = "ultimate-ableton-mcp"
-version = "0.5.1"
+version = "0.6.0"
 description = "Windows-first Ableton Live 12 Suite MCP server with 5-layer AI Ears audio perception, ASIO-proof Resampling capture, optimistic concurrency, live-verified VST3 .adg racks, and offline .als tools."
 readme = "README.md"
 license = { text = "MIT" }
@@ -51,6 +51,13 @@ ml-muq = [
 ]
 psychoacoustics = [
     "mosqito>=1.2.0",
+]
+serum2 = [
+    "serum2-preset-loader>=0.7.0",
+]
+audio-qa = [
+    "audiobox-aesthetics>=0.0.4",
+    "beat-this>=0.1.0",
 ]
 dev = [
     "pytest>=8.0.0",

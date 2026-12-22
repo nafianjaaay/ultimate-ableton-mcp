@@ -93,7 +93,7 @@ def _release_vram() -> None:
 
 def handle_probe(_payload: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {"ok": True, "evidence": "[MODEL]", "available": {}}
-    for mod in ("torch", "librosa", "basic_pitch", "demucs", "muq", "transformers", "mosqito"):
+    for mod in ("torch", "librosa", "basic_pitch", "demucs", "muq", "transformers", "mosqito", "audiobox_aesthetics", "beat_this"):
         try:
             __import__(mod)
             out["available"][mod] = True
@@ -273,6 +273,46 @@ def handle_mosqito(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def handle_audiobox_aesthetics(payload: dict[str, Any]) -> dict[str, Any]:
+    """Run Meta Audiobox Aesthetics (PQ/PC/CE/CU, 1-10 scale) sequentially with strict VRAM release."""
+    from audiobox_aesthetics.infer import initialize_predictor
+
+    audio_path = _validate_audio_path(payload.get("audio_path"))
+    req_item: dict[str, Any] = {"path": audio_path}
+    if payload.get("start_time") is not None:
+        req_item["start_time"] = float(payload["start_time"])
+    if payload.get("end_time") is not None:
+        req_item["end_time"] = float(payload["end_time"])
+
+    predictor = initialize_predictor()
+    try:
+        preds = predictor.forward([req_item])
+        raw = preds[0] if isinstance(preds, list) and preds else {}
+        scores = {axis: round(float(raw[axis]), 3) for axis in ("PQ", "PC", "CE", "CU") if axis in raw}
+        return {"ok": True, "evidence": "[MODEL]", "model": "facebook/audiobox-aesthetics", "scores": scores}
+    finally:
+        del predictor
+
+
+def handle_beat_this(payload: dict[str, Any]) -> dict[str, Any]:
+    """Run CPJKU/beat_this downbeat/beat tracker (4 GB VRAM safe, dbn=False)."""
+    from beat_this.inference import File2Beats
+
+    audio_path = _validate_audio_path(payload.get("audio_path"))
+    f2b = File2Beats(checkpoint_path="final0", dbn=False)
+    try:
+        beats, downbeats = f2b(audio_path)
+        return {
+            "ok": True,
+            "evidence": "[MODEL]",
+            "model": "CPJKU/beat_this",
+            "beats_s": [round(float(t), 4) for t in list(beats)[:256]],
+            "downbeats_s": [round(float(t), 4) for t in list(downbeats)[:128]],
+        }
+    finally:
+        del f2b
+
+
 def main() -> None:
     handlers = {
         "probe": handle_probe,
@@ -282,6 +322,8 @@ def main() -> None:
         "clap": handle_clap,
         "muq": handle_muq,
         "mosqito": handle_mosqito,
+        "audiobox_aesthetics": handle_audiobox_aesthetics,
+        "beat_this": handle_beat_this,
     }
     result: dict[str, Any]
     try:

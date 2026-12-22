@@ -129,9 +129,13 @@ def _resolve_track(song: Any, params: dict[str, Any]) -> tuple[Any, str]:
 
     if params.get("is_master") or params.get("track_index") == -1:
         return song.master_track, "master"
+    if params.get("master"):
+        raise ValueError("Use 'is_master': true (not 'master') to target the Master track.")
     if params.get("is_return"):
         ridx = int(params.get("track_index", 0))
         return song.return_tracks[ridx], f"return:{ridx}"
+    if "return_index" in params:
+        raise ValueError("Use 'is_return': true with 'track_index': N (not 'return_index') to target a Return track.")
     idx = int(params.get("track_index", 0))
     return song.tracks[idx], f"track:{idx}"
 

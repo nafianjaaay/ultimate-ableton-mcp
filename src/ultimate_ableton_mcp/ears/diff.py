@@ -6,7 +6,8 @@ from typing import Any
 
 import numpy as np
 
-from .dsp import analyze_audio, ensure_2d, integrated_lufs
+from .dsp import analyze_audio, ensure_2d, integrated_lufs, to_mono
+from .musical_qa import artifact_smearing_proxy, sensory_dissonance_proxy
 
 
 def match_loudness(target: np.ndarray, reference_lufs: float, sample_rate: int) -> np.ndarray:
@@ -92,6 +93,22 @@ def hear_diff(
                 "detail": f"Distance to {target_lufs} LUFS grew from {err_before:.2f} to {err_after:.2f} LU.",
             })
 
+    # Perceptual/musical regression guards: never report 'improved' if roughness or smearing spikes!
+    b_rough = sensory_dissonance_proxy(to_mono(before), sample_rate)
+    a_rough = sensory_dissonance_proxy(to_mono(after), sample_rate)
+    if a_rough > b_rough + 0.12 and a_rough >= 0.45:
+        regressions.append({
+            "code": "ROUGHNESS_WORSE",
+            "detail": f"Sensory dissonance/roughness rose from {b_rough:.3f} to {a_rough:.3f}.",
+        })
+    b_smear = artifact_smearing_proxy(to_mono(before), sample_rate)["smear_risk"]
+    a_smear = artifact_smearing_proxy(to_mono(after), sample_rate)["smear_risk"]
+    if a_smear > b_smear + 0.12 and a_smear >= 0.50:
+        regressions.append({
+            "code": "ARTIFACT_SMEAR_WORSE",
+            "detail": f"Artifact/smearing risk rose from {b_smear:.3f} to {a_smear:.3f}.",
+        })
+
     return {
         "evidence": "[MEASURED]",
         "loudness_matched": loudness_match,
@@ -100,6 +117,8 @@ def hear_diff(
         "crest_delta_db": round(a_stats["crest_db"] - b_stats["crest_db"], 2),
         "width_delta": round(a_stats["stereo_width"] - b_stats["stereo_width"], 4),
         "centroid_delta_hz": round(a_stats["spectral_centroid_hz"] - b_stats["spectral_centroid_hz"], 1),
+        "roughness_delta": round(a_rough - b_rough, 4),
+        "smear_delta": round(a_smear - b_smear, 4),
         "band_deltas_db": band_deltas,
         "improvements": improvements,
         "regressions": regressions,

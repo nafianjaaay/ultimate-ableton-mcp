@@ -45,6 +45,11 @@ CONTROL_SURFACE_PROFILES: dict[str, dict[str, Any]] = {
 }
 
 PRODUCER_ROLES: dict[str, dict[str, Any]] = {
+    "researcher": {
+        "goal": "Research genre leaders, flagship tracks, and production tutorials into a verified GenreBible before building.",
+        "tools": ["create_research_brief", "check_research_readiness", "index_sample_pack", "build_coherent_kit"],
+        "guardrail": "Never start arrangement or write MIDI until reference artists, tracks, tutorials, DO/DONT rules, and kit family are verified.",
+    },
     "arranger": {
         "goal": "Structure song sections, transitions, contrast, and MIDI density across bars.",
         "tools": ["build_arrangement", "generate_transition", "manage_scene", "duplicate_object", "genre_blueprint"],
@@ -84,6 +89,11 @@ _LIVE_QUIRKS_KB = [
     ("set_loop_order", "Setting loop_start before shrinking loop_length can raise 'Cannot set the Loopstart behind the Songlength'; set loop_length first when moving forward."),
     ("limiter_input_gain", "Ableton Live 12's Limiter names its drive parameter 'Input Gain' (not 'Gain'), with True Peak ceiling parameter 'Ceiling'."),
     ("instrument_replace", "Loading an instrument onto a MIDI track that already holds an instrument replaces it in place (device_count_after == device_count_before)."),
+    ("complex_warp_silent", "In Live 12.3, >=64-beat audio clips set to warp_mode=4 (Complex) and duplicated to Arrangement before decode can play silent; prefer warp_mode=0 (Beats) for exact-BPM stems and sweep live meters."),
+    ("unwarped_loop_end_secs", "Setting warping=False on an audio clip before duplicate_clip_to_arrangement causes Live 12.3 to use duration_seconds as beat length (truncating the clip). Keep warping=True."),
+    ("eq8_enum_readback", "EQ Eight '1 Filter Type A' uses integer enum 0..7 (0=HP48, 1=HP12, 6=LP12, 7=LP48). Always assert str_for_value readback."),
+    ("delete_group_child", "Live cannot delete the last child track inside a collapsed group; unfold the group or delete the group track itself."),
+    ("serum2_preset_cbor", "Raw .SerumPreset bytes injected into SetState silently revert to Init; translate XferJson+zstd CBOR into both processor and controller states via serum2-preset-loader."),
 ]
 
 

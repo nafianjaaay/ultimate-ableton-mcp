@@ -1,5 +1,11 @@
 """Music theory, notation, and MIDI generators."""
 
+from .arrangement_builder import (
+    GROUP_COLOR_MAP,
+    SECTION_COLOR_MAP,
+    build_section_timeline,
+    verify_arrangement_meters,
+)
 from .generators import (
     DRUM_PATTERNS_16,
     euclidean_pattern,
@@ -14,8 +20,14 @@ from .genres import (
     get_genre_blueprint,
     list_live12_synth_presets,
 )
+from .harmony_check import check_midi_harmony
 from .notation import decode_clip_notation, encode_clip_notation, name_to_pitch, pitch_to_name
 from .recipes import DEVICE_CHAINS, list_device_chains
+from .research_protocol import (
+    build_research_brief,
+    check_arrangement_against_bible,
+    validate_research_brief,
+)
 from .theory import (
     MAKAM_COMMAS,
     SCALES,
@@ -50,12 +62,18 @@ __all__ = [
     "DEVICE_CHAINS",
     "DRUM_PATTERNS_16",
     "GENRE_BLUEPRINTS",
+    "GROUP_COLOR_MAP",
     "LIVE12_SYNTH_PRESETS",
     "MAKAM_COMMAS",
     "SCALES",
+    "SECTION_COLOR_MAP",
     "build_automation_sweep",
+    "build_research_brief",
     "build_section_plan",
+    "build_section_timeline",
     "build_snare_roll",
+    "check_arrangement_against_bible",
+    "check_midi_harmony",
     "chord_pitches",
     "clip_segments",
     "cut_gap",
@@ -83,7 +101,9 @@ __all__ = [
     "strum_notes",
     "transpose_notes",
     "unroll_notes",
+    "validate_research_brief",
     "velocity_curve",
+    "verify_arrangement_meters",
     "voice_lead_chord",
     "write_midi_file",
 ]
