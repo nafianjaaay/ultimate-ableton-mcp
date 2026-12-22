@@ -1,4 +1,4 @@
-"""CLI entry point: serve | install | doctor | analyze | als."""
+"""CLI entry point: serve | install | doctor | analyze | als | vst3-scan | preset-inspect | chains."""
 
 from __future__ import annotations
 
@@ -15,7 +15,14 @@ from ultimate_ableton_mcp.ears import (
     psychoacoustic_profile,
     simulate_translation,
 )
-from ultimate_ableton_mcp.offline import diff_als, lint_als, summarize_als
+from ultimate_ableton_mcp.music import list_device_chains
+from ultimate_ableton_mcp.offline import (
+    diff_als,
+    inspect_preset_file,
+    lint_als,
+    scan_installed_vst3s,
+    summarize_als,
+)
 from ultimate_ableton_mcp.server import create_server
 
 
@@ -42,6 +49,14 @@ def main() -> None:
     als_p.add_argument("path", type=Path)
     als_p.add_argument("--action", choices=("summary", "lint", "diff"), default="summary")
     als_p.add_argument("--compare", type=Path, default=None)
+
+    vst_p = sub.add_parser("vst3-scan", help="Scan installed VST3 plugins and class IDs")
+    vst_p.add_argument("--query", default="")
+
+    preset_p = sub.add_parser("preset-inspect", help="Inspect .vstpreset, .vital, or .ffp metadata")
+    preset_p.add_argument("path", type=Path)
+
+    sub.add_parser("chains", help="List built-in native Live 12 device chains")
 
     args = parser.parse_args()
     cmd = args.command or "serve"
@@ -74,6 +89,13 @@ def main() -> None:
             print(json.dumps(lint_als(args.path), indent=2))
         else:
             print(json.dumps(summarize_als(args.path), indent=2))
+    elif cmd == "vst3-scan":
+        items = scan_installed_vst3s(query=args.query)
+        print(json.dumps({"count": len(items), "plugins": items}, indent=2))
+    elif cmd == "preset-inspect":
+        print(json.dumps(inspect_preset_file(args.path), indent=2))
+    elif cmd == "chains":
+        print(json.dumps(list_device_chains(), indent=2))
 
 
 if __name__ == "__main__":

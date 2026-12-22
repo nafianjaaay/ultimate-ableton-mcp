@@ -7,6 +7,7 @@ import time
 from typing import Any
 
 from .concurrency import ConcurrencyError, ConcurrencyStore, compact_note, normalize_note
+from .handlers_ext import ExtendedHandlersMixin
 from .protocol import (
     CAPABILITIES,
     PROTOCOL_VERSION,
@@ -184,7 +185,7 @@ def _run_undo_step(song: Any, fn: Any) -> Any:
             song.end_undo_step()
 
 
-class LiveCommandDispatcher:
+class LiveCommandDispatcher(ExtendedHandlersMixin):
     """Executes protocol v2 commands synchronously on Live's main thread."""
 
     def __init__(self, song: Any, application: Any = None, browser: Any = None):

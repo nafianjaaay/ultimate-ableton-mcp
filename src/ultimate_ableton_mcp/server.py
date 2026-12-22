@@ -9,7 +9,7 @@ from typing import Any
 from mcp.server import MCPServer
 from mcp.types import ImageContent, TextContent, ToolAnnotations
 
-from ultimate_ableton_mcp.bridge import AbletonBridgeClient, run_doctor
+from ultimate_ableton_mcp.bridge import AbletonBridgeClient, run_doctor, send_ableton_hotkey
 from ultimate_ableton_mcp.config import Settings, get_settings
 from ultimate_ableton_mcp.ears import (
     analyze_audio,
@@ -30,6 +30,10 @@ from ultimate_ableton_mcp.ears import (
 from ultimate_ableton_mcp.graph import query_graph
 from ultimate_ableton_mcp.memory import TasteStore
 from ultimate_ableton_mcp.music import (
+    DEVICE_CHAINS,
+    build_automation_sweep,
+    build_section_plan,
+    build_snare_roll,
     decode_clip_notation,
     detect_key_from_notes,
     encode_clip_notation,
@@ -39,8 +43,18 @@ from ultimate_ableton_mcp.music import (
     generate_chord_progression,
     generate_drum_pattern,
     humanize_notes,
+    list_device_chains,
 )
-from ultimate_ableton_mcp.offline import diff_als, lint_als, summarize_als, write_plugin_rack_adg
+from ultimate_ableton_mcp.offline import (
+    diff_als,
+    edit_vital_preset,
+    inspect_preset_file,
+    lint_als,
+    load_shipped_plugin_map,
+    scan_installed_vst3s,
+    summarize_als,
+    write_plugin_rack_adg,
+)
 
 RO = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True)
 RW = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=False)
@@ -356,6 +370,157 @@ def create_server(settings: Settings | None = None, client: AbletonBridgeClient 
         def get_taste_ledger(limit: int = 20) -> list[dict[str, Any]]:
             """Retrieve recent A/B audition choices and producer preferences."""
             return taste.get_taste_ledger(limit=limit)
+
+        # Browser, native mixing/mastering chains, racks, routing & sidechain
+        @mcp.tool(annotations=RO)
+        def browser_search(query: str = "", category: str = "", max_results: int = 30) -> dict[str, Any]:
+            """Search Ableton Live's browser for native devices, presets, samples, or VST3/VST2 plugins."""
+            return bridge.call("browser_search", {"query": query, "category": category, "max_results": max_results})
+
+        @mcp.tool(annotations=RW)
+        def browser_load(track_id: str, uri: str | None = None, name: str | None = None) -> dict[str, Any]:
+            """Load a browser item (instrument, effect, VST3 plugin, or .adg rack) onto a track."""
+            return bridge.call("browser_load", {"track_id": track_id, "uri": uri, "name": name})
+
+        @mcp.tool(annotations=RW)
+        def manage_device(
+            track_id: str,
+            action: str,
+            device_index: int = 0,
+            to_index: int = 0,
+            enabled: bool = True,
+            visible: bool = True,
+        ) -> dict[str, Any]:
+            """Manage a track device: delete, move, enable/disable, or toggle plugin window."""
+            if action == "delete":
+                return bridge.call("delete_device", {"track_id": track_id, "device_index": device_index})
+            if action == "move":
+                return bridge.call("move_device", {"track_id": track_id, "from_index": device_index, "to_index": to_index})
+            if action == "enable":
+                return bridge.call("set_device_enabled", {"track_id": track_id, "device_index": device_index, "enabled": enabled})
+            if action == "window":
+                return bridge.call("show_plugin_window", {"track_id": track_id, "device_index": device_index, "visible": visible})
+            raise ValueError("action must be delete, move, enable, or window")
+
+        @mcp.tool(annotations=RW)
+        def set_device_parameter_by_display(track_id: str, values: dict[str, str | float], device_index: int = 0) -> dict[str, Any]:
+            """Set device parameters using human units (e.g. '800 Hz', '-6 dB', '120 ms', 'On', 'True Peak')."""
+            return bridge.call("set_device_parameter_by_display", {"track_id": track_id, "device_index": device_index, "values": values})
+
+        @mcp.tool(annotations=RW)
+        def apply_device_chain(track_id: str, chain_name: str) -> dict[str, Any]:
+            """Apply a ready-made native Live 12 chain (vocal, drum_bus, bass, pad, lead, master, master_club, sidechain_duck)."""
+            if chain_name not in DEVICE_CHAINS:
+                raise ValueError(f"Unknown chain '{chain_name}'. Available: {list_device_chains()}")
+            steps = [{"name": name, "params": params} for name, params in DEVICE_CHAINS[chain_name]["devices"]]
+            return bridge.call("apply_device_chain", {"track_id": track_id, "devices": steps})
+
+        @mcp.tool(annotations=RO)
+        def get_device_chains() -> dict[str, str]:
+            """List all built-in mixing, sound-design, and mastering chains."""
+            return list_device_chains()
+
+        @mcp.tool(annotations=RW)
+        def rack_control(track_id: str, action: str = "list_chains", device_index: int = 0, chain_index: int = 0, macro_index: int = 0, value: float = 0.0, note: int = 36, mute: bool | None = None, solo: bool | None = None) -> dict[str, Any]:
+            """Inspect or control Rack chains, Drum Rack pads, and macro knobs."""
+            if action == "list_chains":
+                return bridge.call("get_rack_chains", {"track_id": track_id, "device_index": device_index})
+            if action == "set_chain":
+                payload: dict[str, Any] = {"track_id": track_id, "device_index": device_index, "chain_index": chain_index}
+                if mute is not None:
+                    payload["mute"] = mute
+                if solo is not None:
+                    payload["solo"] = solo
+                return bridge.call("set_chain_mixer", payload)
+            if action == "list_pads":
+                return bridge.call("get_drum_pads", {"track_id": track_id, "device_index": device_index})
+            if action == "set_pad":
+                payload = {"track_id": track_id, "device_index": device_index, "note": note}
+                if mute is not None:
+                    payload["mute"] = mute
+                if solo is not None:
+                    payload["solo"] = solo
+                return bridge.call("set_drum_pad_mixer", payload)
+            if action == "set_macro":
+                return bridge.call("set_rack_macro", {"track_id": track_id, "device_index": device_index, "macro_index": macro_index, "value": value})
+            raise ValueError("action must be list_chains, set_chain, list_pads, set_pad, or set_macro")
+
+        @mcp.tool(annotations=RW)
+        def track_routing(track_id: str, action: str = "get", input_type: str | None = None, output_type: str | None = None, monitoring_state: int | None = None) -> dict[str, Any]:
+            """Read or set track input/output routing and monitoring state."""
+            if action == "get":
+                return bridge.call("get_track_routing", {"track_id": track_id})
+            payload: dict[str, Any] = {"track_id": track_id}
+            if input_type is not None:
+                payload["input_type"] = input_type
+            if output_type is not None:
+                payload["output_type"] = output_type
+            if monitoring_state is not None:
+                payload["monitoring_state"] = monitoring_state
+            return bridge.call("set_track_routing", payload)
+
+        @mcp.tool(annotations=RW)
+        def set_sidechain_source(track_id: str, source_track_name: str, device_index: int = 0) -> dict[str, Any]:
+            """Route a Compressor or Glue Compressor sidechain input to another track (e.g. 'Drums')."""
+            return bridge.call("set_sidechain_source", {"track_id": track_id, "device_index": device_index, "source_track_name": source_track_name})
+
+        @mcp.tool(annotations=RW)
+        def manage_scene(action: str = "list", index: int = -1, name: str | None = None) -> dict[str, Any]:
+            """List, create, delete, rename, or fire Session scenes."""
+            payload: dict[str, Any] = {"action": action, "index": index}
+            if name is not None:
+                payload["name"] = name
+            return bridge.call("manage_scene", payload)
+
+        @mcp.tool(annotations=RW)
+        def build_arrangement(sections: list[dict[str, Any]], beats_per_bar: int = 4) -> dict[str, Any]:
+            """Lay out full song sections ([{name, bars, scene_index, muted_tracks}]) onto Arrangement View with locators."""
+            plan = build_section_plan(sections, beats_per_bar=beats_per_bar)
+            live_res = bridge.call("build_arrangement", {"sections": plan["sections"]})
+            return {"plan": plan, "live": live_res}
+
+        @mcp.tool(annotations=RO)
+        def generate_transition(kind: str, start_beat: float = 0.0, beats: float = 4.0, start_value: float = 0.1, end_value: float = 1.0, steps: int = 16, curve: str = "exp") -> dict[str, Any]:
+            """Generate accelerating snare rolls or non-zero-duration filter/automation sweeps."""
+            if kind == "snare_roll":
+                notes = build_snare_roll(start_beat, beats=beats)
+                return {"kind": kind, "notation": encode_clip_notation(notes), "notes": notes}
+            if kind == "sweep":
+                pts = build_automation_sweep(start_beat, start_beat + beats, start_value, end_value, steps=steps, curve=curve)
+                return {"kind": kind, "points": pts}
+            raise ValueError("kind must be 'snare_roll' or 'sweep'")
+
+        @mcp.tool(annotations=RO)
+        def scan_vst3_plugins(query: str = "") -> dict[str, Any]:
+            """Scan installed Windows/macOS VST3 bundles (moduleinfo.json + class IDs) without executing binaries."""
+            plugins = scan_installed_vst3s(query=query)
+            return {"count": len(plugins), "plugins": plugins}
+
+        @mcp.tool(annotations=RO)
+        def lookup_plugin_param_map(plugin: str, group: str = "") -> dict[str, Any]:
+            """Query shipped MIT parameter maps (e.g. Serum 2: 541 params, Serum 2 FX) before generating an .adg rack."""
+            data = load_shipped_plugin_map(plugin)
+            if data is None:
+                return {"found": False, "plugin": plugin, "note": "No shipped map yet; run scan_vst3_plugins and expose via generate_vst3_rack."}
+            groups = data.get("groups", {})
+            if group:
+                return {"found": True, "plugin": data.get("plugin"), "class_id": data.get("class_id"), "group": group, "params": groups.get(group, [])}
+            return {"found": True, "plugin": data.get("plugin"), "class_id": data.get("class_id"), "count": data.get("count"), "groups": {k: len(v) for k, v in groups.items()}}
+
+        @mcp.tool(annotations=RO)
+        def inspect_plugin_preset(path: str) -> dict[str, Any]:
+            """Inspect .vstpreset, .vital, or .ffp preset metadata without mutating files."""
+            return inspect_preset_file(Path(path))
+
+        @mcp.tool(annotations=RW)
+        def edit_vital_patch(source_path: str, output_path: str, updates: dict[str, Any], preset_name: str | None = None) -> dict[str, Any]:
+            """Edit a .vital JSON synth preset safely and write to a new output file."""
+            return edit_vital_preset(Path(source_path), Path(output_path), updates, preset_name=preset_name)
+
+        @mcp.tool(annotations=RW)
+        def ableton_ui_hotkey(action: str, dry_run: bool = False) -> dict[str, Any]:
+            """Opt-in Windows hotkey bridge (requires ULTIMATE_ABLETON_ENABLE_UI_BRIDGE=1) for group_tracks, save_set, export_audio_dialog, toggle_browser, toggle_view."""
+            return send_ableton_hotkey(action, dry_run=dry_run)
 
     @mcp.prompt()
     def mix_and_verify(target_lufs: float = -14.0) -> str:

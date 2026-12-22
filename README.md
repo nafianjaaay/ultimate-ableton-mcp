@@ -89,6 +89,9 @@ Use `--profile default` to advertise a smaller core tool list, or `--profile ful
 | Windows capture | Native Rust `wasapi-tap.exe` targeting `Ableton Live 12 Suite.exe` PID trees without virtual audio cables. |
 | Music and offline tools | Lossless `bar|beat` MIDI notation, 7 drum styles, Euclidean rhythms, voice-led chords, basslines, humanize, Turkish makam `.ascl` export, offline `.als` inspect/diff/lint, and VST3 `.adg` rack generation. |
 | Memory and graph | Read-only Cypher-like `MATCH` queries over Live Set topology, project memory inside `.als` via `Song.set_data`, and a local A/B audition taste ledger. |
+| Arrangement and mixing (v0.2) | Browser search/load, device reorder/enable/delete/open window, display-unit parameter setting (`"800 Hz"`, `"-6 dB"`, `"High Pass 48dB"`), 8 native Live 12 chains (`vocal`, `drum_bus`, `bass`, `pad`, `lead`, `master`, `master_club`, `sidechain_duck`), Rack chains, Drum Rack pads, macros, track routing, sidechain source, scene control, section arrangement builder, and snare-roll/sweep transitions. |
+| VST3 and presets (v0.2) | Non-executing VST3 scanner (both `moduleinfo.json` layouts, trailing-comma tolerant, multi-class bundles), bundled MIT Serum 2 (541 params) and Serum 2 FX maps, Steinberg `.vstpreset` reader/writer, `.vital` JSON editor, and read-only `.ffp` header inspector. |
+| Opt-in Windows UI bridge (v0.2) | Foreground-verified hotkey bridge disabled by default (`ULTIMATE_ABLETON_ENABLE_UI_BRIDGE=1`) for Live actions blocked from Python (`group_tracks`, `ungroup_tracks`, `save_set`, `export_audio_dialog`, `toggle_browser`, `toggle_view`). |
 
 ## Quick comparison
 
@@ -122,6 +125,9 @@ uv run ultimate-ableton-mcp doctor --json
 uv run ultimate-ableton-mcp analyze path\to\mix.wav --bpm 124
 uv run ultimate-ableton-mcp als path\to\project.als --action lint
 uv run ultimate-ableton-mcp als v1.als --action diff --compare v2.als
+uv run ultimate-ableton-mcp vst3-scan --query serum
+uv run ultimate-ableton-mcp preset-inspect path\to\patch.vstpreset
+uv run ultimate-ableton-mcp chains
 ```
 
 ## Development
@@ -142,5 +148,9 @@ src/ultimate_ableton_mcp/           MCP server, bridge, ears, music, offline, gr
 tests/                              Unit tests and headless end-to-end evaluation scenarios
 docs/                               Design contract and generated demo media
 ```
+
+## Third-party attribution
+
+Bundled Serum 2 and Serum 2 FX parameter maps in `src/ultimate_ableton_mcp/plugin_maps/` originate from [valentijnh/livebridge-ableton-mcp](https://github.com/valentijnh/livebridge-ableton-mcp) under the MIT License (`LIVEBRIDGE_LICENSE.txt`).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Released under the [MIT License](LICENSE).

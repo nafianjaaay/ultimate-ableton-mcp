@@ -1,0 +1,404 @@
+"""Extended LOM handlers: browser, racks, drum pads, routing, sidechain, arrangement, display units, resampling."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from .display_values import find_parameter, solve_display_value
+from .protocol import CAPABILITIES, UNDO_EXCLUDED_FIELDS
+
+BROWSER_CATEGORIES = (
+    "instruments",
+    "audio_effects",
+    "midi_effects",
+    "drums",
+    "sounds",
+    "plugins",
+    "user_library",
+    "packs",
+    "samples",
+    "clips",
+)
+
+
+def _walk_browser(item: Any, query: str, results: list[dict[str, Any]], *, max_results: int = 30, depth: int = 0, max_depth: int = 5, path: str = "") -> None:
+    if len(results) >= max_results or depth > max_depth:
+        return
+    name = str(getattr(item, "name", ""))
+    cur_path = f"{path}/{name}" if path else name
+    is_loadable = bool(getattr(item, "is_loadable", False))
+    if is_loadable and (not query or query in name.lower() or query in cur_path.lower()):
+        results.append({
+            "name": name,
+            "path": cur_path,
+            "uri": str(getattr(item, "uri", cur_path)),
+            "is_device": bool(getattr(item, "is_device", False)),
+            "is_folder": bool(getattr(item, "is_folder", False)),
+        })
+    for child in getattr(item, "children", []):
+        _walk_browser(child, query, results, max_results=max_results, depth=depth + 1, max_depth=max_depth, path=cur_path)
+        if len(results) >= max_results:
+            return
+
+
+def _find_browser_item(browser: Any, *, uri: str | None = None, name: str | None = None) -> Any:
+    if browser is None:
+        raise RuntimeError("Browser API unavailable on this Live instance")
+    target_uri = uri.lower() if uri else None
+    target_name = name.lower() if name else None
+
+    def _search(item: Any, depth: int = 0) -> Any:
+        if depth > 6:
+            return None
+        is_loadable = bool(getattr(item, "is_loadable", False))
+        item_uri = str(getattr(item, "uri", "")).lower()
+        item_name = str(getattr(item, "name", "")).lower()
+        if is_loadable:
+            if target_uri and item_uri == target_uri:
+                return item
+            if target_name and item_name == target_name:
+                return item
+        for child in getattr(item, "children", []):
+            hit = _search(child, depth + 1)
+            if hit is not None:
+                return hit
+        return None
+
+    for cat in BROWSER_CATEGORIES:
+        root = getattr(browser, cat, None)
+        if root is not None:
+            hit = _search(root)
+            if hit is not None:
+                return hit
+    return None
+
+
+class ExtendedHandlersMixin:
+    """Mixin adding full arrangement, mixing, mastering, routing, rack, and browser commands."""
+
+    song: Any
+    app: Any
+    browser: Any
+
+    def _resolve_track_ext(self, params: dict[str, Any]) -> tuple[Any, str]:
+        from .handlers import _resolve_track
+
+        return _resolve_track(self.song, params)
+
+    def _resolve_device_ext(self, track: Any, params: dict[str, Any]) -> Any:
+        from .handlers import _resolve_device
+
+        return _resolve_device(track, params)
+
+    def _undo(self, fn: Any) -> Any:
+        from .handlers import _run_undo_step
+
+        return _run_undo_step(self.song, fn)
+
+    def cmd_capabilities(self, _params: dict[str, Any]) -> dict[str, Any]:
+        return {"capabilities": list(CAPABILITIES), "undo_excluded": sorted(UNDO_EXCLUDED_FIELDS)}
+
+    def cmd_browser_search(self, params: dict[str, Any]) -> dict[str, Any]:
+        if self.browser is None:
+            raise RuntimeError("Browser API unavailable on this Live instance")
+        query = str(params.get("query", "")).strip().lower()
+        category = str(params.get("category", "")).strip().lower()
+        max_results = max(1, min(100, int(params.get("max_results", 30))))
+        results: list[dict[str, Any]] = []
+        cats = (category,) if category in BROWSER_CATEGORIES else BROWSER_CATEGORIES
+        for cat in cats:
+            root = getattr(self.browser, cat, None)
+            if root is not None:
+                _walk_browser(root, query, results, max_results=max_results, path=cat)
+            if len(results) >= max_results:
+                break
+        return {"query": query, "count": len(results), "items": results}
+
+    def cmd_browser_load(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, label = self._resolve_track_ext(params)
+        item = _find_browser_item(self.browser, uri=params.get("uri"), name=params.get("name"))
+        if item is None:
+            raise ValueError(f"Browser item not found: uri={params.get('uri')} name={params.get('name')}")
+        before_count = len(getattr(track, "devices", []))
+
+        def _apply() -> None:
+            if hasattr(self.song, "view") and hasattr(self.song.view, "selected_track"):
+                self.song.view.selected_track = track
+            self.browser.load_item(item)
+
+        self._undo(_apply)
+        devices = list(getattr(track, "devices", []))
+        loaded = devices[-1].name if len(devices) > before_count else str(getattr(item, "name", ""))
+        return {"track": label, "loaded": loaded, "device_count_before": before_count, "device_count_after": len(devices)}
+
+    def cmd_delete_device(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, label = self._resolve_track_ext(params)
+        devices = list(getattr(track, "devices", []))
+        idx = int(params.get("device_index", -1))
+        if idx < 0 or idx >= len(devices):
+            raise ValueError(f"Invalid device_index {idx} on {label}")
+        removed_name = str(devices[idx].name)
+        self._undo(lambda: track.delete_device(idx))
+        return {"track": label, "deleted": removed_name, "device_count_after": len(track.devices)}
+
+    def cmd_move_device(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, label = self._resolve_track_ext(params)
+        src = int(params["from_index"])
+        dst = int(params["to_index"])
+        device = track.devices[src]
+        self._undo(lambda: self.song.move_device(device, track, dst))
+        return {"track": label, "device": str(device.name), "from_index": src, "to_index": dst}
+
+    def cmd_set_device_enabled(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, _ = self._resolve_track_ext(params)
+        device = self._resolve_device_ext(track, params)
+        enabled = bool(params.get("enabled", True))
+        on_param = find_parameter(device, "Device On")
+        self._undo(lambda: setattr(on_param, "value", 1.0 if enabled else 0.0))
+        return {"device": str(device.name), "enabled": enabled}
+
+    def cmd_show_plugin_window(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, _ = self._resolve_track_ext(params)
+        device = self._resolve_device_ext(track, params)
+        show = bool(params.get("visible", True))
+        if not hasattr(device, "is_window_visible"):
+            return {"supported": False, "device": str(device.name), "reason": "Not a plugin window or Live version lacks API."}
+        device.is_window_visible = show
+        return {"supported": True, "device": str(device.name), "visible": show}
+
+    def cmd_set_device_parameter_by_display(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, _ = self._resolve_track_ext(params)
+        device = self._resolve_device_ext(track, params)
+        values: dict[str, Any] = params.get("values", {})
+        applied: dict[str, Any] = {}
+
+        def _apply() -> None:
+            for pname, target in values.items():
+                p = find_parameter(device, pname)
+                solved = solve_display_value(p, target)
+                p.value = solved
+                disp = str(p.str_for_value(p.value)) if hasattr(p, "str_for_value") else str(p.value)
+                applied[p.name] = {"value": round(float(p.value), 6), "display": disp, "requested": target}
+
+        self._undo(_apply)
+        return {"device": str(device.name), "applied": applied}
+
+    def cmd_apply_device_chain(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, label = self._resolve_track_ext(params)
+        chain_steps: list[dict[str, Any]] = params.get("devices", [])
+        loaded_summary: list[dict[str, Any]] = []
+        for step in chain_steps:
+            dev_name = str(step["name"])
+            item = _find_browser_item(self.browser, name=dev_name)
+            if item is None:
+                loaded_summary.append({"name": dev_name, "loaded": False, "reason": "not found in browser"})
+                continue
+            self._undo(lambda it=item: (setattr(self.song.view, "selected_track", track) if hasattr(self.song, "view") else None, self.browser.load_item(it)))
+            dev = track.devices[-1]
+            param_results: dict[str, Any] = {}
+            for pname, target in (step.get("params") or {}).items():
+                try:
+                    p = find_parameter(dev, pname)
+                    solved = solve_display_value(p, target)
+                    p.value = solved
+                    param_results[p.name] = str(p.str_for_value(p.value)) if hasattr(p, "str_for_value") else p.value
+                except ValueError as exc:
+                    param_results[pname] = f"skipped: {exc}"
+            loaded_summary.append({"name": str(dev.name), "loaded": True, "params": param_results})
+        return {"track": label, "chain": loaded_summary}
+
+    def cmd_get_rack_chains(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, _ = self._resolve_track_ext(params)
+        device = self._resolve_device_ext(track, params)
+        chains = []
+        for i, ch in enumerate(getattr(device, "chains", [])):
+            chains.append({
+                "index": i,
+                "name": str(getattr(ch, "name", "")),
+                "mute": bool(getattr(ch, "mute", False)),
+                "solo": bool(getattr(ch, "solo", False)),
+                "devices": [str(getattr(d, "name", "")) for d in getattr(ch, "devices", [])],
+            })
+        return {"device": str(device.name), "chain_count": len(chains), "chains": chains}
+
+    def cmd_set_chain_mixer(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, _ = self._resolve_track_ext(params)
+        device = self._resolve_device_ext(track, params)
+        chain = device.chains[int(params["chain_index"])]
+        if "mute" in params:
+            chain.mute = bool(params["mute"])
+        if "solo" in params:
+            chain.solo = bool(params["solo"])
+        if "volume" in params and hasattr(chain, "mixer_device"):
+            chain.mixer_device.volume.value = max(0.0, min(1.0, float(params["volume"])))
+        return {"chain": str(chain.name), "mute": bool(chain.mute), "solo": bool(chain.solo)}
+
+    def cmd_get_drum_pads(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, _ = self._resolve_track_ext(params)
+        device = self._resolve_device_ext(track, params)
+        pads = []
+        for pad in getattr(device, "drum_pads", []):
+            chains = getattr(pad, "chains", [])
+            if chains or params.get("include_empty"):
+                pads.append({
+                    "note": int(getattr(pad, "note", 0)),
+                    "name": str(getattr(pad, "name", "")),
+                    "mute": bool(getattr(pad, "mute", False)),
+                    "solo": bool(getattr(pad, "solo", False)),
+                    "chain_count": len(chains),
+                })
+        return {"device": str(device.name), "pads": pads}
+
+    def cmd_set_drum_pad_mixer(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, _ = self._resolve_track_ext(params)
+        device = self._resolve_device_ext(track, params)
+        note = int(params["note"])
+        pad = next((p for p in getattr(device, "drum_pads", []) if int(p.note) == note), None)
+        if pad is None:
+            raise ValueError(f"Drum pad note {note} not found")
+        if "mute" in params:
+            pad.mute = bool(params["mute"])
+        if "solo" in params:
+            pad.solo = bool(params["solo"])
+        return {"note": note, "name": str(pad.name), "mute": bool(pad.mute), "solo": bool(pad.solo)}
+
+    def cmd_set_rack_macro(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, _ = self._resolve_track_ext(params)
+        device = self._resolve_device_ext(track, params)
+        idx = int(params["macro_index"])
+        val = max(0.0, min(127.0, float(params["value"])))
+        param = find_parameter(device, f"Macro {idx + 1}")
+        self._undo(lambda: setattr(param, "value", max(float(param.min), min(float(param.max), val))))
+        return {"device": str(device.name), "macro": param.name, "value": float(param.value)}
+
+    def cmd_get_track_routing(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, label = self._resolve_track_ext(params)
+        return {
+            "track": label,
+            "input_routing_type": getattr(getattr(track, "input_routing_type", None), "display_name", ""),
+            "input_routing_channel": getattr(getattr(track, "input_routing_channel", None), "display_name", ""),
+            "output_routing_type": getattr(getattr(track, "output_routing_type", None), "display_name", ""),
+            "output_routing_channel": getattr(getattr(track, "output_routing_channel", None), "display_name", ""),
+            "available_input_types": [x.display_name for x in getattr(track, "available_input_routing_types", [])],
+            "available_output_types": [x.display_name for x in getattr(track, "available_output_routing_types", [])],
+            "current_monitoring_state": int(getattr(track, "current_monitoring_state", 1)),
+        }
+
+    def cmd_set_track_routing(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, label = self._resolve_track_ext(params)
+        changed: dict[str, Any] = {}
+        if "input_type" in params:
+            want = str(params["input_type"]).lower()
+            match = next((x for x in getattr(track, "available_input_routing_types", []) if x.display_name.lower() == want or want in x.display_name.lower()), None)
+            if match is None:
+                raise ValueError(f"Input routing '{params['input_type']}' not available on {label}")
+            track.input_routing_type = match
+            changed["input_routing_type"] = match.display_name
+        if "output_type" in params:
+            want = str(params["output_type"]).lower()
+            match = next((x for x in getattr(track, "available_output_routing_types", []) if x.display_name.lower() == want or want in x.display_name.lower()), None)
+            if match is None:
+                raise ValueError(f"Output routing '{params['output_type']}' not available on {label}")
+            track.output_routing_type = match
+            changed["output_routing_type"] = match.display_name
+        if "monitoring_state" in params:
+            track.current_monitoring_state = int(params["monitoring_state"])
+            changed["monitoring_state"] = int(params["monitoring_state"])
+        return {"track": label, "changed": changed, "undo_excluded": ["monitoring_state"] if "monitoring_state" in changed else []}
+
+    def cmd_set_sidechain_source(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, label = self._resolve_track_ext(params)
+        device = self._resolve_device_ext(track, params)
+        source_name = str(params["source_track_name"]).lower()
+        avail = list(getattr(device, "available_input_routing_types", []))
+        if not avail:
+            raise ValueError(f"Device '{device.name}' does not expose sidechain routing")
+        match = next((x for x in avail if source_name == x.display_name.lower() or source_name in x.display_name.lower()), None)
+        if match is None:
+            raise ValueError(f"Sidechain source '{params['source_track_name']}' not found in {[x.display_name for x in avail]}")
+        device.input_routing_type = match
+        try:
+            sc_on = find_parameter(device, "S/C On")
+            sc_on.value = 1.0
+        except ValueError:
+            pass
+        return {"track": label, "device": str(device.name), "sidechain_source": match.display_name}
+
+    def cmd_manage_scene(self, params: dict[str, Any]) -> dict[str, Any]:
+        action = str(params.get("action", "list"))
+        if action == "create":
+            idx = int(params.get("index", -1))
+            self._undo(lambda: self.song.create_scene(idx))
+            scene = self.song.scenes[idx if idx >= 0 else -1]
+            if params.get("name"):
+                scene.name = str(params["name"])
+            return {"action": "create", "name": str(scene.name), "scene_count": len(self.song.scenes)}
+        if action == "delete":
+            idx = int(params["index"])
+            self._undo(lambda: self.song.delete_scene(idx))
+            return {"action": "delete", "scene_count": len(self.song.scenes)}
+        if action == "rename":
+            idx = int(params["index"])
+            self.song.scenes[idx].name = str(params["name"])
+            return {"action": "rename", "index": idx, "name": str(params["name"])}
+        if action == "fire":
+            idx = int(params["index"])
+            self.song.scenes[idx].fire()
+            return {"action": "fire", "index": idx}
+        return {"scenes": [{"index": i, "name": str(s.name)} for i, s in enumerate(self.song.scenes)]}
+
+    def cmd_set_crossfader(self, params: dict[str, Any]) -> dict[str, Any]:
+        val = max(-1.0, min(1.0, float(params["value"])))
+        self.song.master_track.mixer_device.crossfader.value = val
+        return {"crossfader": val}
+
+    def cmd_list_arrangement_clips(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, label = self._resolve_track_ext(params)
+        clips = []
+        for idx, c in enumerate(getattr(track, "arrangement_clips", [])):
+            clips.append({
+                "index": idx,
+                "name": str(getattr(c, "name", "")),
+                "start_time": float(getattr(c, "start_marker", getattr(c, "start_time", 0.0))),
+                "length": float(getattr(c, "length", 0.0)),
+                "is_midi": bool(getattr(c, "is_midi_clip", True)),
+            })
+        return {"track": label, "clips": clips}
+
+    def cmd_delete_arrangement_clips(self, params: dict[str, Any]) -> dict[str, Any]:
+        track, label = self._resolve_track_ext(params)
+        start = float(params["start_time"])
+        end = float(params["end_time"])
+        clips = list(getattr(track, "arrangement_clips", []))
+        removed = 0
+        for c in clips:
+            ct = float(getattr(c, "start_time", getattr(c, "start_marker", 0.0)))
+            ce = ct + float(getattr(c, "length", 0.0))
+            if ct >= start - 1e-6 and ce <= end + 1e-6:
+                track.delete_clip(c)
+                removed += 1
+        return {"track": label, "deleted_count": removed}
+
+    def cmd_build_arrangement(self, params: dict[str, Any]) -> dict[str, Any]:
+        sections: list[dict[str, Any]] = params.get("sections", [])
+        placed: list[dict[str, Any]] = []
+        for sec in sections:
+            scene_idx = int(sec.get("scene_index", 0))
+            start_beat = float(sec["start_beat"])
+            muted = {str(x).lower() for x in sec.get("muted_tracks", [])}
+            self.song.current_song_time = start_beat
+            self.song.set_or_delete_cue()
+            for cp in getattr(self.song, "cue_points", []):
+                if abs(float(cp.time) - start_beat) < 1e-4:
+                    cp.name = str(sec.get("name", "Section"))
+            sec_placed = 0
+            for t in self.song.tracks:
+                if str(t.name).lower() in muted:
+                    continue
+                slots = getattr(t, "clip_slots", [])
+                if scene_idx < len(slots) and slots[scene_idx].has_clip:
+                    t.duplicate_clip_to_arrangement(slots[scene_idx].clip, start_beat)
+                    sec_placed += 1
+            placed.append({"section": sec.get("name"), "start_beat": start_beat, "clips_placed": sec_placed})
+        self.song.back_to_arranger = False
+        return {"status": "ok", "sections_placed": placed}
