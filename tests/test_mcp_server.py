@@ -40,8 +40,14 @@ def test_cloud_audio_privacy_gate_fails_closed(tmp_path):
 
 
 def test_doctor_reports_real_machine_facts():
+    import sys
+
     report = run_doctor()
-    assert report["windows_build"] >= 20438
-    assert report["wasapi_process_loopback_supported"] is True
     assert report["remote_script_source_hash"] is not None
-    assert len(report["candidate_targets"]) >= 1
+    if sys.platform == "win32":
+        assert report["windows_build"] >= 20438
+        assert report["wasapi_process_loopback_supported"] is True
+        assert len(report["candidate_targets"]) >= 1
+    else:
+        assert report["windows_build"] == 0
+        assert report["wasapi_process_loopback_supported"] is False

@@ -68,7 +68,8 @@ def _port_open(host: str, port: int) -> bool:
 
 def run_doctor(settings: Settings | None = None) -> dict[str, Any]:
     cfg = settings or get_settings()
-    win_build = sys.getwindowsversion().build if sys.platform == "win32" else 0
+    get_win_ver = getattr(sys, "getwindowsversion", None)
+    win_build = int(get_win_ver().build) if (sys.platform == "win32" and get_win_ver is not None) else 0
     src_hash = _dir_digest(repo_remote_script_dir())
     targets = discover_remote_script_targets(cfg.user_library_override)
     installed = []
